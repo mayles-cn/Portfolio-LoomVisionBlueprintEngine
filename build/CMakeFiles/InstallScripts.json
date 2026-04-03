@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"D:/SomeCppProjects/ComputerVisionBlueprint/build/cmake_install.cmake",
-		"D:/SomeCppProjects/ComputerVisionBlueprint/build/3rdparty/nodeeditor/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
