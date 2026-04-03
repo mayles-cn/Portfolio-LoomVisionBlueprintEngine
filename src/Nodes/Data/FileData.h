@@ -7,6 +7,7 @@
 
 #include <QtNodes/internal/NodeData.hpp>
 
+#include <QFile>
 #include <QTemporaryFile>
 
 class FileData final : public QtNodes::NodeData {
@@ -16,28 +17,22 @@ public:
     }
 
     explicit FileData(const QString &filename) {
+        m_file.setAutoRemove(true);
         // if the file exists, load the content into the temp file
         if (QFile::exists(filename)) {
-            m_file.open();
             QFile file(filename);
-            file.open(QIODevice::ReadOnly);
-            m_file.write(file.readAll());
-            file.close();
-            m_file.close();
+            if (file.open(QIODevice::ReadOnly)) {
+                writeData(file.readAll());
+            }
         }
     }
 
     void setData(const QString &data) {
-        m_file.setAutoRemove(true);
-        m_file.open();
-        m_file.write(data.toUtf8());
-        m_file.close();
+        writeData(data.toUtf8());
     }
 
     void setData(const QByteArray &data) {
-        m_file.open();
-        m_file.write(data);
-        m_file.close();
+        writeData(data);
     }
 
     QtNodes::NodeDataType type() const override {
@@ -53,6 +48,18 @@ public:
     }
 
 private:
+    bool writeData(const QByteArray& data) {
+        m_file.setAutoRemove(true);
+        if (!m_file.open()) {
+            return false;
+        }
+
+        m_file.resize(0);
+        const qint64 written = m_file.write(data);
+        m_file.close();
+        return written == data.size();
+    }
+
     QTemporaryFile m_file;
 };
 

@@ -42,6 +42,8 @@ add_executable(ComputerVisionBlueprint
         #src/Nodes/OpenCV/RectangleModel.h
         src/CustomWidgets/CheckBoxReadOnly.cpp
         src/CustomWidgets/CheckBoxReadOnly.h
+        src/CustomWidgets/StartupWindow.cpp
+        src/CustomWidgets/StartupWindow.h
         src/Nodes/Basic/AdditionModel.h
         src/Nodes/Basic/DivisionModel.h
         src/Nodes/Basic/MathOperationDataModel.cpp
@@ -181,7 +183,7 @@ if (WIN32)
     find_program(WINDEPLOYQT_EXECUTABLE windeployqt HINTS ${_qt_hints})
     if (WINDEPLOYQT_EXECUTABLE)
         add_custom_command(TARGET ComputerVisionBlueprint POST_BUILD
-                COMMAND "${WINDEPLOYQT_EXECUTABLE}" --verbose 0 --no-translations "$<TARGET_FILE:ComputerVisionBlueprint>"
+                COMMAND "${WINDEPLOYQT_EXECUTABLE}" --verbose 0 --no-translations --no-system-dxc-compiler "$<TARGET_FILE:ComputerVisionBlueprint>"
                 COMMENT "Running windeployqt"
         )
     endif ()

@@ -1,5 +1,6 @@
 3rdparty/
 .conan*/
+build/
 cmake-build*/
 cmake_build*/
 .vscode/

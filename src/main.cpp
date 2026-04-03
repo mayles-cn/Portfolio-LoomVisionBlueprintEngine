@@ -1,7 +1,10 @@
 #include <QApplication>
+#include <QTimer>
+#include <memory>
 
 #include <QtNodes/internal/ConnectionStyle.h>
 #include "MainWindow.h"
+#include "CustomWidgets/StartupWindow.h"
 
 static void setStyle() {
     QtNodes::ConnectionStyle::setConnectionStyle(
@@ -29,9 +32,19 @@ int main(int argc, char* argv[]) {
     a.setWindowIcon(QIcon(":/images/logo.png"));
     setStyle();
 
-    MainWindow w;
-    w.show();
+    StartupWindow startupWindow;
+    startupWindow.show();
 
+    std::unique_ptr<MainWindow> mainWindow;
+    QObject::connect(&startupWindow, &StartupWindow::startupDelayFinished, &a, [&]() {
+        if (mainWindow) {
+            return;
+        }
+
+        mainWindow = std::make_unique<MainWindow>();
+        mainWindow->show();
+        startupWindow.close();
+    });
 
     return a.exec();
 }

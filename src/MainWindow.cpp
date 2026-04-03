@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/24/24.
-//
-
 #include "MainWindow.h"
 
 #include <QAction>
@@ -43,7 +39,7 @@ MainWindow::~MainWindow() = default;
 
 void MainWindow::setupUi() {
     setObjectName("MainWindow");
-    resize(1119, 746);
+    resize(800, 600);
     setWindowTitle(tr("Computer Vision Blueprint"));
 
     auto* centralWidget = new QWidget(this);
