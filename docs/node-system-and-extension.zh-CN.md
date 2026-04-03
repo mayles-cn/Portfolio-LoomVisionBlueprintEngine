@@ -46,7 +46,7 @@
 
 ## 4. 新增一个节点的完整步骤
 
-1. 新建节点类文件（示例：`src/Nodes/OpenCV/MyOpModel.h/.cpp`，有 UI 则加 `.ui`）。
+1. 新建节点类文件（示例：`src/Nodes/OpenCV/MyOpModel.h/.cpp`；若需要参数面板，则在 `embeddedWidget()` 里直接用代码创建控件）。
 2. （可选）新增数据类型文件（放在 `src/Nodes/Data/`）。
 3. 把新文件加入 `CMakeLists.txt` 的 `add_executable(...)` 源文件列表。
 4. 在 `src/Nodes/NodesInclude.h` 增加 `#include`，保证主窗口可见。

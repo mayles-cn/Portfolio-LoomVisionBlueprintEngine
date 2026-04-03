@@ -11,19 +11,18 @@
 ## 2. 技术栈与依赖
 
 - GUI：Qt 6（`Widgets / Concurrent / Multimedia / Network`）
-- 视觉算法：OpenCV（通过 Conan 拉取）
+- 视觉算法：OpenCV（通过 CMake `find_package(OpenCV CONFIG REQUIRED)` 接入）
 - 节点编辑框架：`paceholder/nodeeditor`（作为 `3rdparty/nodeeditor` 子目录）
 - 构建系统：CMake + Ninja
-- 依赖管理：Conan 2.x
+- 依赖发现：本机安装的 Qt 6 与 OpenCV CMake 包
 
 ## 3. 目录结构（重点）
 
 - `src/main.cpp`：应用入口，初始化 Qt、节点连线样式并打开主窗口。
-- `src/Widgets/`：主窗口与布局（左侧节点树 + 右侧画布）。
-- `src/CustomWidget/`：拖拽树组件与支持拖放创建节点的视图组件。
+- `src/MainWindow.*`：主窗口与布局（左侧节点树 + 右侧画布）。
+- `src/CustomWidgets/`：拖拽树组件与支持拖放创建节点的视图组件。
 - `src/Nodes/`：所有节点与数据类型的实现。
 - `resources/`：图标、截图、GIF 演示资源。
-- `scripts/`：Ubuntu 一键依赖安装、编译、AppImage 打包脚本。
 - `CMakeLists.txt`：目标、源文件清单、依赖链接配置。
 
 ## 4. 运行时主流程
@@ -66,14 +65,13 @@
 
 ## 7. 你需要优先知道的几个“当前状态”
 
-- `scripts/setup.sh` 生成 Conan 目录为 `.conan/Debug` 和 `.conan/Release`，但 `scripts/compile.sh` 使用的是 `.conan_debug/.conan_rel`，默认会对不上。
-- `CMakePresets.json` 已提供可直接使用的本地 preset（`local-debug`/`local-release`）和 Conan preset（`conan-debug`/`conan-release`）。
+- 主窗口已改为纯代码构建，不再依赖 Qt Designer 生成的 `MainWindow.ui`。
+- vendored `QtNodes` 头文件已经统一改为显式 `internal/*.hpp` 引用，顶层单行转发头已移除。
 - 代码里已有 `Pyr Up`、`RectangleModel`、`FacialDetectorModel` 等实现，但当前未在主窗口注册，因此 UI 里看不到这些节点。
 - `README` 示例中把 `Scale` 说成“比例因子”，但当前 `Scale Image` 节点输入类型是 `QSize`（目标尺寸），语义和旧描述有差异。
 
 ## 8. 建议的阅读顺序
 
-1. 先读 [构建与运行指南](build-and-run.zh-CN.md) 把程序跑起来。
-2. 再读 [示例工作流：人脸检测](face-detection-workflow.zh-CN.md) 熟悉节点连线方式。
-3. 最后读 [节点系统与扩展开发](node-system-and-extension.zh-CN.md) 开始加自己的节点。
+1. 先通读当前文档，建立目录结构和运行流程的全局认识。
+2. 再读 [节点系统与扩展开发](node-system-and-extension.zh-CN.md) 开始增加或改造节点。
 

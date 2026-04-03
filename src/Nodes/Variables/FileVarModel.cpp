@@ -3,7 +3,7 @@
 //
 
 #include "FileVarModel.h"
-#include "ui_FileVarForm.h"
+#include "Nodes/ManualNodeForms.h"
 #include <QFileDialog>
 
 FileVarModel::FileVarModel() {

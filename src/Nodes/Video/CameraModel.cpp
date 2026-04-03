@@ -3,7 +3,7 @@
 //
 
 #include "CameraModel.h"
-#include "ui_CameraForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 #include <QCamera>
 #include <QCameraDevice>

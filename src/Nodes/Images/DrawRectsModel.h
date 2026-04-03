@@ -5,7 +5,7 @@
 #ifndef DRAWRECTSMODEL_H
 #define DRAWRECTSMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
 
 #include "Nodes/Data/RectsData.h"
@@ -61,10 +61,10 @@ private:
     // 1
     std::weak_ptr<RectsData> m_inRectsData;
     // 2
-    QColor m_color;
+    QColor m_color = Qt::black;
     std::weak_ptr<VariantData> m_inColor;
     // 3
-    int m_thickness;
+    int m_thickness = 20;
     std::weak_ptr<VariantData> m_inThickness;
 
     // out

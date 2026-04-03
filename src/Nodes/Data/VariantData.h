@@ -5,7 +5,7 @@
 #ifndef VARIANTDATA_H
 #define VARIANTDATA_H
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 #include <QVariant>
 
 class VariantData final : public QtNodes::NodeData {

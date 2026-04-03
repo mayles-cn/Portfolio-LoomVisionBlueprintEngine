@@ -5,7 +5,7 @@
 #ifndef CASCADECLASSIFIERDATA_H
 #define CASCADECLASSIFIERDATA_H
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 #include <opencv2/opencv.hpp>
 
 class CascadeClassifierData final : public QtNodes::NodeData {

@@ -6,7 +6,7 @@
 #define PYRDOWN_H
 
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
 #include "Nodes/Data/ImageData.h"
 #include "Nodes/Data/VariantData.h"

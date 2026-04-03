@@ -6,7 +6,7 @@
 
 #include "GaussianBlurModel.h"
 #include "Nodes/Data/DataInclude.h"
-#include "ui_GaussianBlurForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 #include "Nodes/Conversor/MatQt.h"
 

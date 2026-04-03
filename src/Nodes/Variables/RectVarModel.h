@@ -7,7 +7,7 @@
 
 
 #include <opencv2/core/types.hpp>
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include "Nodes/Data/RectsData.h"
 #include "Nodes/Data/RectData.h"
 #include "Nodes/Data/PointData.h"

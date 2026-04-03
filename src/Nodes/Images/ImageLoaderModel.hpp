@@ -5,8 +5,8 @@
 #include <QtCore/QObject>
 #include <QtWidgets/QLabel>
 
-#include <QtNodes/NodeDelegateModel>
-#include <QtNodes/NodeDelegateModelRegistry>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
+#include <QtNodes/internal/NodeDelegateModelRegistry.hpp>
 
 #include "Nodes/Data/ImageData.h"
 

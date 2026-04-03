@@ -6,7 +6,7 @@
 #define HOUGHLINESP_H
 
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
 #include <opencv2/opencv.hpp>
 #include "Nodes/Data/LinesSegmentData.h"

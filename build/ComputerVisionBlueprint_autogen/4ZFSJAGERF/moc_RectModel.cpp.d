@@ -436,15 +436,13 @@ D:/SomeCppProjects/ComputerVisionBlueprint/build/ComputerVisionBlueprint_autogen
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/NodeData \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/NodeDelegateModel \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Compiler.hpp \
+  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Compiler.h \
   D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Definitions.hpp \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Export.hpp \
+  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Export.h \
   D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeData.hpp \
   D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeDelegateModel.hpp \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeStyle.hpp \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/OperatingSystem.hpp \
+  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeStyle.h \
+  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/OperatingSystem.h \
   D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Serializable.hpp \
   D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Style.hpp \
   D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/PointData.h \

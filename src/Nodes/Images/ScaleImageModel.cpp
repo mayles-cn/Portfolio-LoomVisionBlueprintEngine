@@ -3,7 +3,7 @@
 //
 
 #include "ScaleImageModel.h"
-#include "ui_ScaleImageForm.h"
+#include "Nodes/ManualNodeForms.h"
 #include <QElapsedTimer>
 #include <QtConcurrent/QtConcurrent>
 

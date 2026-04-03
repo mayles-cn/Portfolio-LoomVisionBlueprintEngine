@@ -1,7 +1,7 @@
 #include <QApplication>
 
-#include <QtNodes/DataFlowGraphicsScene>
-#include "Widgets/MainWindow.h"
+#include <QtNodes/internal/ConnectionStyle.h>
+#include "MainWindow.h"
 
 static void setStyle() {
     QtNodes::ConnectionStyle::setConnectionStyle(

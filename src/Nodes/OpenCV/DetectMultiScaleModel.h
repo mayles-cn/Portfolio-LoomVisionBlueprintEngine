@@ -5,7 +5,7 @@
 #ifndef DETECTMULTISCALEMODEL_H
 #define DETECTMULTISCALEMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include "Nodes/Data/FileData.h"
 #include "Nodes/Data/CascadeClassifierData.h"
 #include "Nodes/Data/VariantData.h"

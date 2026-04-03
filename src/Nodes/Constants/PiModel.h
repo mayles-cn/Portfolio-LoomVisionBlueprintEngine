@@ -6,7 +6,7 @@
 #define PIMODEL_H
 
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include "Nodes/Data/VariantData.h"
 
 class PiModel final : public QtNodes::NodeDelegateModel{

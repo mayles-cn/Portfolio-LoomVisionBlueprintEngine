@@ -3,7 +3,7 @@
 //
 
 #include "ConvertImageToModel.h"
-#include "ui_ConvertImageToForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 #include <QElapsedTimer>
 #include <QMetaEnum>
@@ -99,6 +99,7 @@ QWidget* ConvertImageToModel::embeddedWidget() {
         m_widget = new QWidget();
         m_ui->setupUi(m_widget);
         fillComboBoxFormats(m_ui->comboBox_format);
+        m_lastFormatToProcess = m_ui->comboBox_format->currentData().value<QImage::Format>();
         connect(m_ui->comboBox_format, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
                 &ConvertImageToModel::updateFormat);
         // connect the checkboxes to the flagsClicked();

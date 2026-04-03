@@ -3,7 +3,7 @@
 //
 
 #include "SizeVarModel.h"
-#include "ui_SizeVarForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 SizeVarModel::SizeVarModel() {
 }

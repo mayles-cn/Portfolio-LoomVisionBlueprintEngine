@@ -5,7 +5,7 @@
 #ifndef RECTDATA_H
 #define RECTDATA_H
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 #include <QRect>
 
 class RectData final : public QtNodes::NodeData {

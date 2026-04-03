@@ -5,7 +5,7 @@
 #ifndef FILEDATA_H
 #define FILEDATA_H
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 
 #include <QTemporaryFile>
 

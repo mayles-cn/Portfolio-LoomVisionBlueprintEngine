@@ -9,7 +9,7 @@
 #include <QElapsedTimer>
 #include <QtConcurrent/QtConcurrent>
 
-#include "ui_DrawLinesForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 DrawLinesModel::DrawLinesModel() {
     connect(&m_watcher, &QFutureWatcher<QPair<QImage, quint64>>::finished, this, &DrawLinesModel::processFinished);
@@ -99,6 +99,8 @@ QWidget* DrawLinesModel::embeddedWidget() {
         m_ui.reset(new Ui::DrawLinesForm);
         m_widget = new QWidget();
         m_ui->setupUi(m_widget);
+        m_lastColor = QColor(m_ui->sb_r->value(), m_ui->sb_g->value(), m_ui->sb_b->value());
+        m_lastThickness = m_ui->sb_thickness->value();
         // sb_r sb_g sb_b, sb_thickness
         connect(m_ui->sb_r, QOverload<int>::of(&QSpinBox::valueChanged), [this](int value) {
             m_lastColor.setRed(value);

@@ -6,7 +6,7 @@
 
 #include <opencv2/opencv.hpp>
 
-#include "ui_HoughLinesPForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 #include "Nodes/Data/DataInclude.h"
 

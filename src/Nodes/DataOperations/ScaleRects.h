@@ -5,7 +5,7 @@
 #ifndef SCALERECTS_H
 #define SCALERECTS_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include "Nodes/Data/VariantData.h"
 #include "Nodes/Data/RectsData.h"
 

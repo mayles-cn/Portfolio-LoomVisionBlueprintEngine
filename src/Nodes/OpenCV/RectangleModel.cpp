@@ -2,10 +2,8 @@
 // Created by pablo on 2/26/24.
 //
 
-// You may need to build the project (run Qt uic code generator) to get "ui_RectangleModel.h" resolved
-
 #include "RectangleModel.h"
-#include "ui_RectangleForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 
 RectangleModel::RectangleModel() {

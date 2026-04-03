@@ -3,7 +3,7 @@
 //
 
 #include "DetectMultiScaleModel.h"
-#include "ui_DetectMultiScaleForm.h"
+#include "Nodes/ManualNodeForms.h"
 #include "Nodes/Conversor/MatQt.h"
 
 #include <QtConcurrent/QtConcurrent>

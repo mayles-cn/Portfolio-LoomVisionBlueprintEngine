@@ -5,7 +5,7 @@
 #ifndef LINESSEGMENT_H
 #define LINESSEGMENT_H
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 #include <QVector>
 #include <QLine>
 

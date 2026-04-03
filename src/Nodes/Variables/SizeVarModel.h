@@ -5,7 +5,7 @@
 #ifndef SIZEVARMODEL_H
 #define SIZEVARMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include "Nodes/Data/VariantData.h"
 
 namespace Ui {

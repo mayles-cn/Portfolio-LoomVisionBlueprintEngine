@@ -5,7 +5,7 @@
 #ifndef RECTS_H
 #define RECTS_H
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 #include <QRect>
 #include <QList>
 

@@ -5,7 +5,7 @@
 #ifndef FILEVARMODEL_H
 #define FILEVARMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include "Nodes/Data/FileData.h"
 #include "Nodes/Data/CascadeClassifierData.h"
 

@@ -3,7 +3,7 @@
 //
 
 #include "CascadeClassifierModel.h"
-#include "ui_CascadeClassifierForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 CascadeClassifier::CascadeClassifier() {
 }

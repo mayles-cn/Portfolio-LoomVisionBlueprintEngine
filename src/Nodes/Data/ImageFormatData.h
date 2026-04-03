@@ -5,7 +5,7 @@
 #ifndef IMAGEFORMATDATA_H
 #define IMAGEFORMATDATA_H
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 #include <QImage>
 #include <QMetaType>
 #include <QMetaEnum>

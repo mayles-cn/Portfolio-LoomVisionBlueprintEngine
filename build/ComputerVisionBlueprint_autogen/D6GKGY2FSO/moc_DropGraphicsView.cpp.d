@@ -382,9 +382,8 @@ D:/SomeCppProjects/ComputerVisionBlueprint/build/ComputerVisionBlueprint_autogen
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h \
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/GraphicsView \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Compiler.hpp \
+  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Compiler.h \
   D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Definitions.hpp \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Export.hpp \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/GraphicsView.hpp \
-  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/OperatingSystem.hpp
+  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Export.h \
+  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/GraphicsView.h \
+  D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/OperatingSystem.h

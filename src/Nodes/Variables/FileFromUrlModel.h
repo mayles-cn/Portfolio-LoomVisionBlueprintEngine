@@ -10,7 +10,7 @@
 #include <QNetworkReply>
 
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
 #include "Nodes/Data/FileData.h"
 

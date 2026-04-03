@@ -5,7 +5,7 @@
 #ifndef COLORCV_H
 #define COLORCV_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QComboBox>
 #include <opencv2/opencv.hpp>
 

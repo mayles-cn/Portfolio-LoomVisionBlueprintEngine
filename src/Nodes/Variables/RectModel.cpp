@@ -3,7 +3,7 @@
 //
 
 #include "RectModel.h"
-#include "ui_RectForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 RectModel::RectModel() {
     m_outRect = QRect(0, 0, 0, 0);

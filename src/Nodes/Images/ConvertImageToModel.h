@@ -5,7 +5,7 @@
 #ifndef CONVERTIMAGETOMODEL_H
 #define CONVERTIMAGETOMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
 
 #include "Nodes/Data/ImageData.h"

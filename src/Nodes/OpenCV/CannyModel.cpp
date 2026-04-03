@@ -7,7 +7,7 @@
 #include <opencv2/opencv.hpp>
 #include "Nodes/Conversor/MatQt.h"
 #include <QtConcurrent/QtConcurrent>
-#include "ui_CannyForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 CannyModel::CannyModel() {
     connect(&m_watcher, &QFutureWatcher<QPixmap>::finished, this, &CannyModel::processFinished);
@@ -137,6 +137,10 @@ QWidget* CannyModel::embeddedWidget() {
         m_widget = new QWidget();
         m_ui = new Ui::CannyForm();
         m_ui->setupUi(m_widget);
+        m_lowThreshold = m_ui->sb_threshold->value();
+        m_highThreshold = m_ui->sb_threshold2->value();
+        m_apertureSize = m_ui->sb_apertureSize->value();
+        m_useL2Gradient = m_ui->cb_gradient->isChecked();
         // connect the QDoubleSpinBox sb_threshold, sb_threshold2
         connect(m_ui->sb_threshold, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, [this](double value) {
             m_lowThreshold = value;

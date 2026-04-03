@@ -5,7 +5,7 @@
 #ifndef IMAGEDATA_H
 #define IMAGEDATA_H
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 
 #include <QImage>
 #include <QPixmap>

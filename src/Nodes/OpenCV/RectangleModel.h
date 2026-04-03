@@ -5,7 +5,7 @@
 #ifndef RECTANGLEMODEL_H
 #define RECTANGLEMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 
 QT_BEGIN_NAMESPACE
 

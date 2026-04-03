@@ -818,19 +818,15 @@ ComputerVisionBlueprint_autogen/timestamp: \
 	C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
 	C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
 	C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/GraphicsView \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/NodeData \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/NodeDelegateModel \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/NodeDelegateModelRegistry \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Compiler.hpp \
+	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Compiler.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Definitions.hpp \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Export.hpp \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/GraphicsView.hpp \
+	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Export.h \
+	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/GraphicsView.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeData.hpp \
 	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeDelegateModel.hpp \
 	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeDelegateModelRegistry.hpp \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeStyle.hpp \
-	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/OperatingSystem.hpp \
+	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/NodeStyle.h \
+	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/OperatingSystem.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/QStringStdHash.hpp \
 	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Serializable.hpp \
 	D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal/Style.hpp \
@@ -841,12 +837,14 @@ ComputerVisionBlueprint_autogen/timestamp: \
 	D:/SomeCppProjects/ComputerVisionBlueprint/build/CMakeFiles/4.3.1/CMakeSystem.cmake \
 	D:/SomeCppProjects/ComputerVisionBlueprint/build/ComputerVisionBlueprint_autogen/moc_predefs.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/resources/images/images.qrc \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/CheckBoxReadOnly.cpp \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/CheckBoxReadOnly.h \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/DragableTreeOfNodes.cpp \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/DragableTreeOfNodes.h \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/DropGraphicsView.cpp \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/DropGraphicsView.h \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/CheckBoxReadOnly.cpp \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/CheckBoxReadOnly.h \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/DragableTreeOfNodes.cpp \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/DragableTreeOfNodes.h \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/DropGraphicsView.cpp \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/DropGraphicsView.h \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/MainWindow.cpp \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/MainWindow.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/AdditionModel.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/DivisionModel.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/MathOperationDataModel.cpp \
@@ -889,6 +887,7 @@ ComputerVisionBlueprint_autogen/timestamp: \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ImageShowModel.hpp \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ScaleImageModel.cpp \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ScaleImageModel.h \
+	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/ManualNodeForms.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/NodesInclude.cpp \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/NodesInclude.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/BlurModel.cpp \
@@ -925,8 +924,6 @@ ComputerVisionBlueprint_autogen/timestamp: \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Video/CameraModel.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Video/CaptureModel.cpp \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Video/CaptureModel.h \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Widgets/MainWindow.cpp \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Widgets/MainWindow.h \
 	D:/SomeCppProjects/ComputerVisionBlueprint/src/main.cpp \
 	D:/SomeLibrarys/OpenCV4.11mingw/include/opencv2/calib3d.hpp \
 	D:/SomeLibrarys/OpenCV4.11mingw/include/opencv2/core.hpp \
@@ -1041,21 +1038,4 @@ ComputerVisionBlueprint_autogen/timestamp: \
 	D:/SomeLibrarys/OpenCV4.11mingw/x64/mingw/lib/OpenCVConfig.cmake \
 	D:/SomeLibrarys/OpenCV4.11mingw/x64/mingw/lib/OpenCVModules-release.cmake \
 	D:/SomeLibrarys/OpenCV4.11mingw/x64/mingw/lib/OpenCVModules.cmake \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ConvertImageToForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/DrawLinesForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/DrawRectsForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ImageInfoForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ScaleImageForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/BlurForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/CannyForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/CascadeClassifierForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/DetectMultiScaleForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/GaussianBlurForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/HoughLinesPForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/FileFromUrlForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/FileVarForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/RectForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/SizeVarForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Video/CameraForm.ui \
-	D:/SomeCppProjects/ComputerVisionBlueprint/src/Widgets/MainWindow.ui \
 	C:/Program\ Files/CMake/bin/cmake.exe

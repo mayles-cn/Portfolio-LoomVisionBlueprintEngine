@@ -371,303 +371,309 @@
 	"HEADERS" : 
 	[
 		[
-			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/CheckBoxReadOnly.h",
-			"MU",
-			"D6GKGY2FSO/moc_CheckBoxReadOnly.cpp",
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/CheckBoxReadOnly.h",
+			"Mu",
+			"OLLNMSXWPB/moc_CheckBoxReadOnly.cpp",
 			null
 		],
 		[
-			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/DragableTreeOfNodes.h",
-			"MU",
-			"D6GKGY2FSO/moc_DragableTreeOfNodes.cpp",
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/DragableTreeOfNodes.h",
+			"Mu",
+			"OLLNMSXWPB/moc_DragableTreeOfNodes.cpp",
 			null
 		],
 		[
-			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/DropGraphicsView.h",
-			"MU",
-			"D6GKGY2FSO/moc_DropGraphicsView.cpp",
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/DropGraphicsView.h",
+			"Mu",
+			"OLLNMSXWPB/moc_DropGraphicsView.cpp",
+			null
+		],
+		[
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/MainWindow.h",
+			"Mu",
+			"UVLADIE3JM/moc_MainWindow.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/AdditionModel.h",
-			"MU",
+			"Mu",
 			"VN6D4E4W4M/moc_AdditionModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/DivisionModel.h",
-			"MU",
+			"Mu",
 			"VN6D4E4W4M/moc_DivisionModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/MathOperationDataModel.hpp",
-			"MU",
+			"Mu",
 			"VN6D4E4W4M/moc_MathOperationDataModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/MultiplicationModel.hpp",
-			"MU",
+			"Mu",
 			"VN6D4E4W4M/moc_MultiplicationModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/NumberDisplayDataModel.hpp",
-			"MU",
+			"Mu",
 			"VN6D4E4W4M/moc_NumberDisplayDataModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/NumberSourceDataModel.hpp",
-			"MU",
+			"Mu",
 			"VN6D4E4W4M/moc_NumberSourceDataModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/SubtractionModel.h",
-			"MU",
+			"Mu",
 			"VN6D4E4W4M/moc_SubtractionModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Constants/PiModel.h",
-			"MU",
+			"Mu",
 			"JE53UZHVWF/moc_PiModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Conversor/MatQt.h",
-			"MU",
+			"Mu",
 			"ZJTOB7FWJV/moc_MatQt.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/CascadeClassifierData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_CascadeClassifierData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/DataInclude.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_DataInclude.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/FileData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_FileData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/ImageData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_ImageData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/ImageFormatData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_ImageFormatData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/LinesSegmentData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_LinesSegmentData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/PointData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_PointData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/RectData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_RectData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/RectsData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_RectsData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Data/VariantData.h",
-			"MU",
+			"Mu",
 			"PG4WJJRXRG/moc_VariantData.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/DataOperations/ScaleRects.h",
-			"MU",
+			"Mu",
 			"3DWZQDTIRU/moc_ScaleRects.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ConvertImageToModel.h",
-			"MU",
+			"Mu",
 			"KNHVHD5KZ3/moc_ConvertImageToModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/CutImageModel.h",
-			"MU",
+			"Mu",
 			"KNHVHD5KZ3/moc_CutImageModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/DrawLinesModel.h",
-			"MU",
+			"Mu",
 			"KNHVHD5KZ3/moc_DrawLinesModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/DrawRectsModel.h",
-			"MU",
+			"Mu",
 			"KNHVHD5KZ3/moc_DrawRectsModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ImageInfoModel.h",
-			"MU",
+			"Mu",
 			"KNHVHD5KZ3/moc_ImageInfoModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ImageLoaderModel.hpp",
-			"MU",
+			"Mu",
 			"KNHVHD5KZ3/moc_ImageLoaderModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ImageShowModel.hpp",
-			"MU",
+			"Mu",
 			"KNHVHD5KZ3/moc_ImageShowModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ScaleImageModel.h",
-			"MU",
+			"Mu",
 			"KNHVHD5KZ3/moc_ScaleImageModel.cpp",
 			null
 		],
 		[
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/ManualNodeForms.h",
+			"Mu",
+			"AEKMCI5Y5T/moc_ManualNodeForms.cpp",
+			null
+		],
+		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/NodesInclude.h",
-			"MU",
+			"Mu",
 			"AEKMCI5Y5T/moc_NodesInclude.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/BlurModel.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_BlurModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/CannyModel.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_CannyModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/CascadeClassifierModel.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_CascadeClassifierModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/ColorCVModel.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_ColorCVModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/DetectMultiScaleModel.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_DetectMultiScaleModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/EqualizeHistModel.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_EqualizeHistModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/GaussianBlurModel.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_GaussianBlurModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/HoughLinesPModel.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_HoughLinesPModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/PyrDown.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_PyrDown.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/PyrUp.h",
-			"MU",
+			"Mu",
 			"5NH5BUGAEE/moc_PyrUp.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/FileFromUrlModel.h",
-			"MU",
+			"Mu",
 			"4ZFSJAGERF/moc_FileFromUrlModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/FileVarModel.h",
-			"MU",
+			"Mu",
 			"4ZFSJAGERF/moc_FileVarModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/RectModel.h",
-			"MU",
+			"Mu",
 			"4ZFSJAGERF/moc_RectModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/RectVarModel.h",
-			"MU",
+			"Mu",
 			"4ZFSJAGERF/moc_RectVarModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/SizeVarModel.h",
-			"MU",
+			"Mu",
 			"4ZFSJAGERF/moc_SizeVarModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Video/CameraModel.h",
-			"MU",
+			"Mu",
 			"7PM5DUIQ6A/moc_CameraModel.cpp",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Video/CaptureModel.h",
-			"MU",
+			"Mu",
 			"7PM5DUIQ6A/moc_CaptureModel.cpp",
-			null
-		],
-		[
-			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Widgets/MainWindow.h",
-			"MU",
-			"3ITBSYFC75/moc_MainWindow.cpp",
 			null
 		]
 	],
@@ -703,8 +709,6 @@
 	"MOC_INCLUDES" : 
 	[
 		"D:/SomeCppProjects/ComputerVisionBlueprint/src",
-		"D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/src",
-		"D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include/QtNodes/internal",
 		"D:/SomeCppProjects/ComputerVisionBlueprint/3rdparty/nodeeditor/include",
 		"C:/Qt/6.11.0/mingw_64/include/QtCore",
 		"C:/Qt/6.11.0/mingw_64/include",
@@ -750,198 +754,194 @@
 	"PARALLEL" : 6,
 	"PARSE_CACHE_FILE" : "D:/SomeCppProjects/ComputerVisionBlueprint/build/CMakeFiles/ComputerVisionBlueprint_autogen.dir/ParseCache.txt",
 	"QT_MOC_EXECUTABLE" : "C:/Qt/6.11.0/mingw_64/bin/moc.exe",
-	"QT_UIC_EXECUTABLE" : "C:/Qt/6.11.0/mingw_64/bin/uic.exe",
+	"QT_UIC_EXECUTABLE" : "",
 	"QT_VERSION_MAJOR" : 6,
 	"QT_VERSION_MINOR" : 11,
 	"SETTINGS_FILE" : "D:/SomeCppProjects/ComputerVisionBlueprint/build/CMakeFiles/ComputerVisionBlueprint_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
 		[
-			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/CheckBoxReadOnly.cpp",
-			"MU",
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/CheckBoxReadOnly.cpp",
+			"Mu",
 			null
 		],
 		[
-			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/DragableTreeOfNodes.cpp",
-			"MU",
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/DragableTreeOfNodes.cpp",
+			"Mu",
 			null
 		],
 		[
-			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidget/DropGraphicsView.cpp",
-			"MU",
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/CustomWidgets/DropGraphicsView.cpp",
+			"Mu",
+			null
+		],
+		[
+			"D:/SomeCppProjects/ComputerVisionBlueprint/src/MainWindow.cpp",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/MathOperationDataModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/NumberDisplayDataModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Basic/NumberSourceDataModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Constants/PiModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Conversor/MatQt.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/DataOperations/ScaleRects.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ConvertImageToModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/CutImageModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/DrawLinesModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/DrawRectsModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ImageInfoModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ImageLoaderModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ImageShowModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Images/ScaleImageModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/NodesInclude.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/BlurModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/CannyModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/CascadeClassifierModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/ColorCVModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/DetectMultiScaleModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/EqualizeHistModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/GaussianBlurModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/HoughLinesPModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/PyrDown.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/OpenCV/PyrUp.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/FileFromUrlModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/FileVarModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/RectModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/RectVarModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Variables/SizeVarModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Video/CameraModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
 		[
 			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Nodes/Video/CaptureModel.cpp",
-			"MU",
+			"Mu",
 			null
 		],
-		[
-			"D:/SomeCppProjects/ComputerVisionBlueprint/src/Widgets/MainWindow.cpp",
-			"MU",
-			null
-		],
-		[ "D:/SomeCppProjects/ComputerVisionBlueprint/src/main.cpp", "MU", null ]
+		[ "D:/SomeCppProjects/ComputerVisionBlueprint/src/main.cpp", "Mu", null ]
 	],
-	"UIC_OPTIONS" : [],
-	"UIC_SEARCH_PATHS" : [],
-	"UIC_SKIP" : [],
-	"UIC_UI_FILES" : [],
 	"USE_BETTER_GRAPH" : true,
 	"VERBOSITY" : 0
 }

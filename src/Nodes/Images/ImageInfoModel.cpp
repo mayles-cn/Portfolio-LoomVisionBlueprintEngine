@@ -3,7 +3,7 @@
 //
 
 #include "ImageInfoModel.h"
-#include "ui_ImageInfoForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 ImageInfoModel::ImageInfoModel() {
 }

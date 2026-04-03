@@ -3,7 +3,7 @@
 //
 
 #include "FileFromUrlModel.h"
-#include "ui_FileFromUrlForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 FileFromUrlModel::FileFromUrlModel() {
     m_networkManager = new QNetworkAccessManager(this);
@@ -52,6 +52,7 @@ QWidget* FileFromUrlModel::embeddedWidget() {
         m_widget = new QWidget();
         m_ui.reset(new Ui::FileFromUrlForm);
         m_ui->setupUi(m_widget);
+        m_ui->pb_request->setEnabled(m_url.isValid());
         connect(m_ui->le_url, &QLineEdit::textEdited, this, &FileFromUrlModel::onTextEdited);
         connect(m_ui->pb_request, &QPushButton::clicked, this, &FileFromUrlModel::onStartRequest);
     }

@@ -13,7 +13,7 @@
 #include "Nodes/Conversor/MatQt.h"
 #include <QtConcurrent/QtConcurrent>
 
-#include "ui_BlurForm.h"
+#include "Nodes/ManualNodeForms.h"
 
 
 BlurModel::BlurModel() {

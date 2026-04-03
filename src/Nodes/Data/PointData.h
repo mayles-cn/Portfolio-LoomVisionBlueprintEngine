@@ -6,7 +6,7 @@
 #define POINTDATA_H
 
 
-#include <QtNodes/NodeData>
+#include <QtNodes/internal/NodeData.hpp>
 #include <QPoint>
 
 class PointData final : public QtNodes::NodeData {

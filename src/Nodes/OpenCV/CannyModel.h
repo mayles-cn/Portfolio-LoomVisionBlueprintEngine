@@ -5,7 +5,7 @@
 #ifndef CANNYMODEL_H
 #define CANNYMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
 #include "Nodes/Data/ImageData.h"
 #include "Nodes/Data/VariantData.h"
@@ -55,7 +55,7 @@ private:
     // 0
     std::weak_ptr<ImageData> m_inImageData;
     // 1
-    double m_lowThreshold = 0.0;
+    double m_lowThreshold = 1.0;
     // 2
     double m_highThreshold = 0.0;
     // 3

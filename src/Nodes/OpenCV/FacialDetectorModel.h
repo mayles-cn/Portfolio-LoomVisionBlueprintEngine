@@ -5,7 +5,7 @@
 #ifndef FACIALDETECTORMODEL_H
 #define FACIALDETECTORMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 
 class FacialDetectorModel final : public QtNodes::NodeDelegateModel{
     Q_OBJECT

@@ -5,7 +5,7 @@
 #ifndef DRAWLINESMODEL_H
 #define DRAWLINESMODEL_H
 
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
 
 #include "Nodes/Data/LinesSegmentData.h"
@@ -65,7 +65,7 @@ private:
     // 1
     std::weak_ptr<LinesSegmentData> m_inLinesSegmentData;
     // 2
-    QColor m_lastColor;
+    QColor m_lastColor = Qt::black;
     std::weak_ptr<VariantData> m_inColor;
     // 3
     int m_lastThickness = 10;

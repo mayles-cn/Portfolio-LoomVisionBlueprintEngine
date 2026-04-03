@@ -1,7 +1,7 @@
 #include "ImageShowModel.hpp"
 
 
-#include <QtNodes/NodeDelegateModelRegistry>
+#include <QtNodes/internal/NodeDelegateModelRegistry.hpp>
 
 #include <QtCore/QDir>
 #include <QtCore/QEvent>

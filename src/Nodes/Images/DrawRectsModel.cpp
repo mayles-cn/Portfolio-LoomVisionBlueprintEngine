@@ -3,7 +3,7 @@
 //
 
 #include "DrawRectsModel.h"
-#include "ui_DrawRectsForm.h"
+#include "Nodes/ManualNodeForms.h"
 #include <QPainter>
 #include <QPen>
 #include <QElapsedTimer>
@@ -100,6 +100,8 @@ QWidget* DrawRectsModel::embeddedWidget() {
         m_ui.reset(new Ui::DrawRectsForm());
         m_widget = new QWidget();
         m_ui->setupUi(m_widget);
+        m_color = QColor(m_ui->sb_r->value(), m_ui->sb_g->value(), m_ui->sb_b->value());
+        m_thickness = m_ui->sb_thickness->value();
         // sb_r sb_g sb_b, sb_thickness
         connect(m_ui->sb_r, QOverload<int>::of(&QSpinBox::valueChanged), [this](int value) {
             m_color.setRed(value);

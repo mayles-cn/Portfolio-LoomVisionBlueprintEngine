@@ -1,7 +1,7 @@
 #pragma once
 
 #include "MathOperationDataModel.hpp"
-#include <QtNodes/NodeDelegateModel>
+#include <QtNodes/internal/NodeDelegateModel.hpp>
 
 #include <QtCore/QObject>
 
