@@ -13,7 +13,7 @@
 #include <QVBoxLayout>
 
 namespace {
-constexpr int kStartupDelayMs = 1000;
+constexpr int kStartupDelayMs = 7000;
 constexpr int kLogoSize = 132;
 constexpr int kProgressMax = 1000;
 constexpr int kProgressHeight = 6;

@@ -1,5 +1,7 @@
 <!DOCTYPE RCC><RCC version="1.0">
     <qresource prefix="/images">
         <file alias="logo.png">logo.png</file>
+        <file alias="exit.png">exit.png</file>
+        <file alias="minus.png">minus.png</file>
     </qresource>
 </RCC>

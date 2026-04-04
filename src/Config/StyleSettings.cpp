@@ -451,6 +451,35 @@ void apply(QApplication& app, const Settings& settings)
             background-color: %1;
             color: %2;
         }
+        QWidget#windowTitleBar {
+            background-color: %28;
+            border-bottom: 1px solid %4;
+        }
+        QLabel#windowTitleLabel {
+            color: %29;
+            font-family: "%10";
+            font-size: %11pt;
+            font-weight: %12;
+        }
+        QPushButton#titleBarButton,
+        QPushButton#titleBarCloseButton {
+            background-color: transparent;
+            border: none;
+            border-radius: 4px;
+            padding: 0;
+        }
+        QPushButton#titleBarButton:hover {
+            background-color: %23;
+        }
+        QPushButton#titleBarButton:pressed {
+            background-color: %24;
+        }
+        QPushButton#titleBarCloseButton:hover {
+            background-color: #c94f5d;
+        }
+        QPushButton#titleBarCloseButton:pressed {
+            background-color: #a13b47;
+        }
         QGroupBox {
             background-color: %3;
             color: %2;
@@ -495,6 +524,33 @@ void apply(QApplication& app, const Settings& settings)
             font-size: %11pt;
             font-weight: %12;
             font-style: %13;
+        }
+        QToolBar#mainToolBar {
+            background-color: %9;
+            color: %2;
+            border: 1px solid %4;
+            spacing: 4px;
+            padding: 4px 6px;
+        }
+        QToolBar#mainToolBar QToolButton {
+            background-color: transparent;
+            color: %2;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            padding: 4px;
+        }
+        QToolBar#mainToolBar QToolButton:hover {
+            background-color: %23;
+            border-color: %4;
+        }
+        QToolBar#mainToolBar QToolButton:pressed {
+            background-color: %24;
+            border-color: %4;
+        }
+        QToolBar#mainToolBar::separator {
+            background-color: %4;
+            width: 1px;
+            margin: 4px 6px;
         }
         QStatusBar {
             background-color: %16;
@@ -600,7 +656,9 @@ void apply(QApplication& app, const Settings& settings)
                                    .arg(colorToHex(settings.buttonPressedBackground))
                                    .arg(colorToHex(settings.secondaryText.darker(135)))
                                    .arg(colorToHex(settings.tooltipText))
-                                   .arg(colorToHex(settings.tooltipBackground));
+                                   .arg(colorToHex(settings.tooltipBackground))
+                                   .arg(colorToHex(settings.titleBarBackground))
+                                   .arg(colorToHex(settings.titleBarText));
 
     app.setStyleSheet(styleSheet);
     refreshNodeEditorWidgets(app);

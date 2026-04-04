@@ -54,6 +54,8 @@ add_executable(LoomVisionBlueprintEngine
         src/CustomWidgets/CheckBoxReadOnly.h
         src/CustomWidgets/StartupWindow.cpp
         src/CustomWidgets/StartupWindow.h
+        src/CustomWidgets/WindowTitleBar.cpp
+        src/CustomWidgets/WindowTitleBar.h
         src/Nodes/Basic/AdditionModel.h
         src/Nodes/Basic/DivisionModel.h
         src/Nodes/Basic/MathOperationDataModel.cpp

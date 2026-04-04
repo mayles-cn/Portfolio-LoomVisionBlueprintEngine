@@ -34,6 +34,7 @@ FontSettingsDialog::FontSettingsDialog(AppStyle::Settings settings, QWidget* par
     , m_settings(settings)
 {
     setWindowTitle(QStringLiteral(u"\u8bbe\u7f6e\u5b57\u4f53"));
+    setWindowFlag(Qt::FramelessWindowHint, true);
     resize(620, 420);
     AppStyle::applyWindowFrame(*this);
 
@@ -106,6 +107,7 @@ void FontSettingsDialog::addFontEditor(QFormLayout* formLayout,
     connect(selectButton, &QPushButton::clicked, this, [this, title, fontTarget, refresh]() {
         QFontDialog dialog(*fontTarget, this);
         dialog.setOption(QFontDialog::DontUseNativeDialog, true);
+        dialog.setWindowFlag(Qt::FramelessWindowHint, true);
         dialog.setWindowTitle(title);
         AppStyle::applyWindowFrame(dialog);
         if (dialog.exec() == QDialog::Accepted) {

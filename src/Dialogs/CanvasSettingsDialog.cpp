@@ -15,6 +15,7 @@ CanvasSettingsDialog::CanvasSettingsDialog(AppStyle::Settings settings, QWidget*
     , m_settings(settings)
 {
     setWindowTitle(QStringLiteral(u"\u8bbe\u7f6e\u753b\u5e03"));
+    setWindowFlag(Qt::FramelessWindowHint, true);
     resize(560, 520);
     AppStyle::applyWindowFrame(*this);
 
@@ -97,6 +98,7 @@ void CanvasSettingsDialog::addColorEditor(QFormLayout* formLayout,
     connect(colorButton, &QPushButton::clicked, this, [this, colorTarget, refresh]() {
         QColorDialog dialog(*colorTarget, this);
         dialog.setOption(QColorDialog::DontUseNativeDialog, true);
+        dialog.setWindowFlag(Qt::FramelessWindowHint, true);
         dialog.setWindowTitle(QStringLiteral(u"\u9009\u62e9\u989c\u8272"));
         AppStyle::applyWindowFrame(dialog);
         if (dialog.exec() == QDialog::Accepted) {

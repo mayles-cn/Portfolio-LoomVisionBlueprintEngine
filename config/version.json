@@ -3,9 +3,9 @@
     "applicationName": "loomvision-blueprint-engine",
     "company": "MTT",
     "displayName": "",
-    "showVersionInWindowTitle": false,
+    "showVersionInWindowTitle": true,
     "slogan": "织微成目，一瞬即真",
     "startupMessage": "欢迎使用织目视觉引擎！开发版本 ",
     "version": "0.1.0",
-    "windowTitle": "LoomVisionBlueprintEngine"
+    "windowTitle": "织目引擎 loomvision-blueprint-engine"
 }

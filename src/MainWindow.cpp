@@ -6,6 +6,7 @@
 #include <QColor>
 #include <QDialog>
 #include <QGroupBox>
+#include <QIcon>
 #include <QKeySequence>
 #include <QMenu>
 #include <QMenuBar>
@@ -16,6 +17,7 @@
 #include <QStatusBar>
 #include <QStringList>
 #include <QSysInfo>
+#include <QToolBar>
 #include <QVBoxLayout>
 #include <QWidget>
 
@@ -23,6 +25,7 @@
 #include "Config/VersionInfo.h"
 #include "CustomWidgets/DragableTreeOfNodes.h"
 #include "CustomWidgets/DropGraphicsView.h"
+#include "CustomWidgets/WindowTitleBar.h"
 #include "Dialogs/CanvasSettingsDialog.h"
 #include "Dialogs/FontSettingsDialog.h"
 #include "Dialogs/ThemeSettingsDialog.h"
@@ -91,6 +94,7 @@ void MainWindow::setupUi() {
     resize(1280, 800);
     setMinimumSize(1024, 680);
     setWindowTitle(AppVersion::mainWindowTitle());
+    setWindowFlag(Qt::FramelessWindowHint, true);
 
     auto* centralWidget = new QWidget(this);
     centralWidget->setObjectName("centralwidget");
@@ -112,9 +116,19 @@ void MainWindow::setupUi() {
     rootLayout->addWidget(splitter);
     setCentralWidget(centralWidget);
 
-    auto* mainMenuBar = new QMenuBar(this);
+    auto* topChromeWidget = new QWidget(this);
+    topChromeWidget->setObjectName("topChromeWidget");
+    auto* topChromeLayout = new QVBoxLayout(topChromeWidget);
+    topChromeLayout->setContentsMargins(0, 0, 0, 0);
+    topChromeLayout->setSpacing(0);
+
+    auto* titleBar = new WindowTitleBar(this, topChromeWidget);
+    topChromeLayout->addWidget(titleBar);
+
+    auto* mainMenuBar = new QMenuBar(topChromeWidget);
     mainMenuBar->setObjectName("menubar");
-    setMenuBar(mainMenuBar);
+    topChromeLayout->addWidget(mainMenuBar);
+    setMenuWidget(topChromeWidget);
 
     auto* fileMenu = mainMenuBar->addMenu(tr("文件"));
     auto* newAction = fileMenu->addAction(tr("新建工作流"));
@@ -336,6 +350,52 @@ void MainWindow::setupUi() {
 
     auto* aboutAction = helpMenu->addAction(tr("关于"));
     connect(aboutAction, &QAction::triggered, this, &MainWindow::onActionAboutTriggered);
+
+    auto* quickToolBar = new QToolBar(QStringLiteral(u"\u5feb\u6377\u5de5\u5177\u680f"), this);
+    quickToolBar->setObjectName("mainToolBar");
+    quickToolBar->setMovable(true);
+    quickToolBar->setFloatable(true);
+    quickToolBar->setAllowedAreas(Qt::AllToolBarAreas);
+    quickToolBar->setIconSize(QSize(18, 18));
+    quickToolBar->setToolButtonStyle(Qt::ToolButtonIconOnly);
+
+    const QIcon quickToolBarIcon(QStringLiteral(":/images/exit.png"));
+    auto prepareToolBarAction = [&quickToolBarIcon](QAction* action) {
+        if (!action) {
+            return;
+        }
+
+        QString toolTip = action->text();
+        toolTip.remove('&');
+        action->setIcon(quickToolBarIcon);
+        action->setToolTip(toolTip);
+        action->setStatusTip(toolTip);
+    };
+
+    prepareToolBarAction(newAction);
+    prepareToolBarAction(loadAction);
+    prepareToolBarAction(saveAction);
+    prepareToolBarAction(undoAction);
+    prepareToolBarAction(redoAction);
+    prepareToolBarAction(fitAllAction);
+    prepareToolBarAction(fitSelectedAction);
+    prepareToolBarAction(centerSceneAction);
+
+    quickToolBar->addAction(newAction);
+    quickToolBar->addAction(loadAction);
+    quickToolBar->addAction(saveAction);
+    quickToolBar->addSeparator();
+    quickToolBar->addAction(undoAction);
+    quickToolBar->addAction(redoAction);
+    quickToolBar->addSeparator();
+    quickToolBar->addAction(fitAllAction);
+    quickToolBar->addAction(fitSelectedAction);
+    quickToolBar->addAction(centerSceneAction);
+
+    addToolBar(Qt::TopToolBarArea, quickToolBar);
+    connect(quickToolBar, &QToolBar::topLevelChanged, this, [quickToolBar](bool) {
+        AppStyle::applyWindowFrame(*quickToolBar);
+    });
 
     auto* mainStatusBar = new QStatusBar(this);
     mainStatusBar->setObjectName("statusbar");

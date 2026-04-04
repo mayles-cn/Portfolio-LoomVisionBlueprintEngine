@@ -15,6 +15,7 @@ ThemeSettingsDialog::ThemeSettingsDialog(AppStyle::Settings settings, QWidget* p
     , m_settings(settings)
 {
     setWindowTitle(QStringLiteral(u"\u8bbe\u7f6e\u4e3b\u9898"));
+    setWindowFlag(Qt::FramelessWindowHint, true);
     resize(560, 620);
     AppStyle::applyWindowFrame(*this);
 
@@ -91,6 +92,7 @@ void ThemeSettingsDialog::addColorEditor(QFormLayout* formLayout,
     connect(colorButton, &QPushButton::clicked, this, [this, colorTarget, refresh]() {
         QColorDialog dialog(*colorTarget, this);
         dialog.setOption(QColorDialog::DontUseNativeDialog, true);
+        dialog.setWindowFlag(Qt::FramelessWindowHint, true);
         dialog.setWindowTitle(QStringLiteral(u"\u9009\u62e9\u989c\u8272"));
         AppStyle::applyWindowFrame(dialog);
         if (dialog.exec() == QDialog::Accepted) {
