@@ -2,11 +2,11 @@
 #include "Nodes/Data/VariantData.h"
 
 QString CutImageModel::caption() const {
-    return QStringLiteral("图像裁剪");
+    return QStringLiteral("Cut Image");
 }
 
 QString CutImageModel::name() const {
-    return QStringLiteral("图像裁剪");
+    return QStringLiteral("Cut Image");
 }
 
 unsigned CutImageModel::nPorts(QtNodes::PortType portType) const {

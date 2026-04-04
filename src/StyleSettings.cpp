@@ -268,9 +268,9 @@ Settings defaultSettings()
     settings.toolBarIconSize = 12;
     settings.mainWindowContentMargin = 8;
     settings.mainWindowSplitterHandleWidth = 6;
-    settings.mainWindowLeftPanelWidth = 280;
+    settings.mainWindowLeftPanelWidth = 268;
     settings.mainWindowRightPanelWidth = 900;
-    settings.nodeCategoryListWidth = 132;
+    settings.nodeCategoryListWidth = 124;
     settings.titleBarSearchWidth = 360;
     settings.titleBarSearchPlaceholder = QStringLiteral("搜索节点 / 功能");
     settings.titleBarSearchIconPath = QStringLiteral(":/images/find.png");

@@ -7,11 +7,11 @@ RectVarModel::~RectVarModel() {
 }
 
 QString RectVarModel::caption() const {
-    return QStringLiteral("矩形集合");
+    return QStringLiteral("Rectangles");
 }
 
 QString RectVarModel::name() const {
-    return QStringLiteral("矩形集合");
+    return QStringLiteral("Rectangles");
 }
 
 unsigned RectVarModel::nPorts(QtNodes::PortType portType) const {
@@ -100,16 +100,16 @@ QString RectVarModel::portCaption(QtNodes::PortType port, QtNodes::PortIndex por
         case QtNodes::PortType::In:
             switch (port_index) {
                 case 0:
-                    return QStringLiteral("矩形集合");
+                    return QStringLiteral("Rectangles");
                 default:
-                    return QStringLiteral("矩形");
+                    return QStringLiteral("Rectangle");
             }
         case QtNodes::PortType::Out:
             switch (port_index) {
                 case 0:
-                    return QStringLiteral("矩形集合");
+                    return QStringLiteral("Rectangles");
                 default:
-                    return QStringLiteral("矩形");
+                    return QStringLiteral("Rectangle");
             }
         default:
             return NodeDelegateModel::portCaption(port, port_index);

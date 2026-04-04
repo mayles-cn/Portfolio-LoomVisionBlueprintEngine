@@ -15,11 +15,11 @@ DrawLinesModel::~DrawLinesModel() {
 }
 
 QString DrawLinesModel::caption() const {
-    return QStringLiteral("绘制线段");
+    return QStringLiteral("Draw Lines");
 }
 
 QString DrawLinesModel::name() const {
-    return QStringLiteral("绘制线段");
+    return QStringLiteral("Draw Lines");
 }
 
 unsigned DrawLinesModel::nPorts(QtNodes::PortType portType) const {

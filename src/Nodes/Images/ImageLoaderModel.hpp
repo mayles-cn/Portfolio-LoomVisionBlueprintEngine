@@ -20,12 +20,12 @@ public:
     ~ImageLoaderModel() override = default;
 
 public:
-    QString caption() const override { return QStringLiteral("图像输入"); }
+    QString caption() const override { return QStringLiteral("Image Input"); }
 
-    QString name() const override { return QStringLiteral("图像输入"); }
+    QString name() const override { return QStringLiteral("Image Input"); }
 
 public:
-    virtual QString modelName() const { return QStringLiteral("源图像"); }
+    virtual QString modelName() const { return QStringLiteral("Source Image"); }
 
     unsigned int nPorts(QtNodes::PortType portType) const override;
 

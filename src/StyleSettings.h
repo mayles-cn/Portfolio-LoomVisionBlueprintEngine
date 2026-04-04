@@ -54,9 +54,9 @@ struct Settings {
     int toolBarIconSize = 12;
     int mainWindowContentMargin = 8;
     int mainWindowSplitterHandleWidth = 6;
-    int mainWindowLeftPanelWidth = 280;
+    int mainWindowLeftPanelWidth = 268;
     int mainWindowRightPanelWidth = 900;
-    int nodeCategoryListWidth = 132;
+    int nodeCategoryListWidth = 124;
     int titleBarSearchWidth = 360;
 
     QString titleBarSearchPlaceholder = QStringLiteral("搜索节点 / 功能");

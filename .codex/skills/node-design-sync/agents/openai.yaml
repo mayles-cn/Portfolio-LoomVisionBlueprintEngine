@@ -1,0 +1,3 @@
+interface:
+  display_name: "Node Design Sync"
+  short_description: "Guide node changes using root nodeplan.md"

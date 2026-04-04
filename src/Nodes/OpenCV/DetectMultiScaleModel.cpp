@@ -15,11 +15,11 @@ DetectMultiScaleModel::~DetectMultiScaleModel() {
 }
 
 QString DetectMultiScaleModel::caption() const {
-    return QStringLiteral("多尺度检测");
+    return QStringLiteral("Detect Multi-Scale");
 }
 
 QString DetectMultiScaleModel::name() const {
-    return QStringLiteral("多尺度检测");
+    return QStringLiteral("Detect Multi-Scale");
 }
 
 unsigned DetectMultiScaleModel::nPorts(QtNodes::PortType portType) const {
@@ -165,11 +165,11 @@ QWidget* DetectMultiScaleModel::embeddedWidget() {
 QString DetectMultiScaleModel::portCaption(QtNodes::PortType port, QtNodes::PortIndex port_index) const {
     switch (port) {
         case QtNodes::PortType::In:
-            return QStringLiteral("级联分类器");
+            return QStringLiteral("Cascade Classifier");
         case QtNodes::PortType::Out:
             switch (port_index) {
                 case 0:
-                    return QStringLiteral("输出");
+                    return QStringLiteral("Output");
                 default:
                     break;
             }

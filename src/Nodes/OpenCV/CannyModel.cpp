@@ -13,11 +13,11 @@ CannyModel::~CannyModel() {
 }
 
 QString CannyModel::caption() const {
-    return QStringLiteral("边缘检测");
+    return QStringLiteral("Canny");
 }
 
 QString CannyModel::name() const {
-    return QStringLiteral("边缘检测");
+    return QStringLiteral("Canny");
 }
 
 unsigned CannyModel::nPorts(QtNodes::PortType const portType) const {

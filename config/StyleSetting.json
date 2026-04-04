@@ -70,9 +70,9 @@
     },
     "mainWindow": {
         "contentMargin": 8,
-        "leftPanelWidth": 280,
+        "leftPanelWidth": 268,
         "nodeCategoryBackground": "#1f2329",
-        "nodeCategoryListWidth": 132,
+        "nodeCategoryListWidth": 124,
         "nodeCategorySelectedBackground": "#32465f",
         "nodeCategorySelectedText": "#ffffff",
         "nodeCategoryText": "#afb7c4",

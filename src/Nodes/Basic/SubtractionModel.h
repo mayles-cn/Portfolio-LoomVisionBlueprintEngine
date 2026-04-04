@@ -11,7 +11,7 @@ public:
     }
 
 public:
-    QString caption() const override { return QStringLiteral("减法"); }
+    QString caption() const override { return QStringLiteral("Subtraction"); }
 
     virtual bool portCaptionVisible(PortType portType, PortIndex portIndex) const override {
         Q_UNUSED(portType);
@@ -23,14 +23,14 @@ public:
         switch (portType) {
             case PortType::In:
                 if (portIndex == 0)
-                    return QStringLiteral("被减数");
+                    return QStringLiteral("Minuend");
                 else if (portIndex == 1)
-                    return QStringLiteral("减数");
+                    return QStringLiteral("Subtrahend");
 
                 break;
 
             case PortType::Out:
-                return QStringLiteral("结果");
+                return QStringLiteral("Result");
 
             default:
                 break;
@@ -38,7 +38,7 @@ public:
         return QString();
     }
 
-    QString name() const override { return QStringLiteral("减法"); }
+    QString name() const override { return QStringLiteral("Subtraction"); }
 
 private:
     const QMap<QMetaType::Type, QSet<QMetaType::Type>> _allowedTypes = {

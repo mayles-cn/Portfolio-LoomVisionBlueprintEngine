@@ -22,11 +22,11 @@ BlurModel::~BlurModel() {
 }
 
 QString BlurModel::caption() const {
-    return QStringLiteral("均值模糊");
+    return QStringLiteral("Blur");
 }
 
 QString BlurModel::name() const {
-    return QStringLiteral("均值模糊");
+    return QStringLiteral("Blur");
 }
 
 unsigned BlurModel::nPorts(QtNodes::PortType portType) const {
