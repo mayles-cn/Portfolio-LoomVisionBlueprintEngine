@@ -130,6 +130,7 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/Video/CameraModel.h
         src/Nodes/Video/CaptureModel.cpp
         src/Nodes/Video/CaptureModel.h
+        src/Nodes/Planned/PlannedPlaceholderModels.h
         src/CustomWidgets/DragableTreeOfNodes.cpp
         src/CustomWidgets/DragableTreeOfNodes.h
         src/CustomWidgets/DropGraphicsView.cpp

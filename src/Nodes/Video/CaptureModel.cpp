@@ -3,11 +3,11 @@
 #include <QPushButton>
 
 QString CaptureModel::caption() const {
-    return QStringLiteral("Capture");
+    return QStringLiteral("帧采样");
 }
 
 QString CaptureModel::name() const {
-    return QStringLiteral("Capture");
+    return QStringLiteral("帧采样");
 }
 
 unsigned CaptureModel::nPorts(QtNodes::PortType portType) const {
@@ -39,7 +39,7 @@ std::shared_ptr<QtNodes::NodeData> CaptureModel::outData(const QtNodes::PortInde
 
 QWidget* CaptureModel::embeddedWidget() {
     if (!m_button) {
-        m_button = new QPushButton("Capture");
+        m_button = new QPushButton(QStringLiteral("采样"));
         connect(m_button, &QPushButton::clicked, this, &CaptureModel::captureClicked);
     }
     return m_button;

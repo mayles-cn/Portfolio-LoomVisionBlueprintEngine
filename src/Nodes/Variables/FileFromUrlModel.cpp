@@ -9,11 +9,11 @@ FileFromUrlModel::~FileFromUrlModel() {
 }
 
 QString FileFromUrlModel::caption() const {
-    return QStringLiteral("File from URL");
+    return QStringLiteral("网络文件输入");
 }
 
 QString FileFromUrlModel::name() const {
-    return QStringLiteral("File from URL");
+    return QStringLiteral("网络文件输入");
 }
 
 unsigned FileFromUrlModel::nPorts(QtNodes::PortType portType) const {

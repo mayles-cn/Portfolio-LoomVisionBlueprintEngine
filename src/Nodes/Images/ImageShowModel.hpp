@@ -21,12 +21,12 @@ public:
     ~ImageShowModel() override = default;
 
 public:
-    QString caption() const override { return QStringLiteral("Image Display"); }
+    QString caption() const override { return QStringLiteral("结果预览"); }
 
-    QString name() const override { return QStringLiteral("Image Display"); }
+    QString name() const override { return QStringLiteral("结果预览"); }
 
 public:
-    virtual QString modelName() const { return QStringLiteral("Output Image"); }
+    virtual QString modelName() const { return QStringLiteral("预览图像"); }
 
     unsigned int nPorts(QtNodes::PortType portType) const override;
 

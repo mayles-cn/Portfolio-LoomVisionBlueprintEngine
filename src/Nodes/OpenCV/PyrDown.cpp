@@ -13,11 +13,11 @@ PyrDown::~PyrDown() {
 }
 
 QString PyrDown::caption() const {
-    return QStringLiteral("Pyr Down");
+    return QStringLiteral("金字塔下采样");
 }
 
 QString PyrDown::name() const {
-    return QStringLiteral("Pyr Down");
+    return QStringLiteral("金字塔下采样");
 }
 
 unsigned PyrDown::nPorts(QtNodes::PortType portType) const {
@@ -96,14 +96,14 @@ QString PyrDown::portCaption(QtNodes::PortType port, QtNodes::PortIndex port_ind
     switch (port) {
         case QtNodes::PortType::In:
             if (port_index == 0) {
-                return QStringLiteral("Image");
+                return QStringLiteral("图像");
             } else {
-                return QStringLiteral("[OPT]Scale factor (Size)");
+                return QStringLiteral("[可选]缩放因子（尺寸）");
             }
         case QtNodes::PortType::Out:
-            return QStringLiteral("Image");
+            return QStringLiteral("图像");
         default:
-            return QStringLiteral("Image");
+            return QStringLiteral("图像");
     }
 }
 

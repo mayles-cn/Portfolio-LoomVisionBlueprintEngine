@@ -8,11 +8,11 @@ ImageInfoModel::~ImageInfoModel() {
 }
 
 QString ImageInfoModel::caption() const {
-    return QStringLiteral("Image Info");
+    return QStringLiteral("图像信息面板");
 }
 
 QString ImageInfoModel::name() const {
-    return QStringLiteral("Image Info");
+    return QStringLiteral("图像信息面板");
 }
 
 unsigned ImageInfoModel::nPorts(QtNodes::PortType portType) const {

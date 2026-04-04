@@ -29,9 +29,9 @@ public:
     virtual ~NumberSourceDataModel() {}
 
 public:
-    QString caption() const override { return QStringLiteral("Number Source"); }
+    QString caption() const override { return QStringLiteral("数值输入"); }
 
-    QString name() const override { return QStringLiteral("Number Source"); }
+    QString name() const override { return QStringLiteral("数值输入"); }
 
 public:
     QJsonObject save() const override;

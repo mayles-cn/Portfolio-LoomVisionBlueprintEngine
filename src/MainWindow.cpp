@@ -874,47 +874,94 @@ void MainWindow::showPlaceholderMessage(const QString& featureName) const {
 
 std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataModels() {
     auto ret = std::make_shared<QtNodes::NodeDelegateModelRegistry>();
-    ret->registerModel<PiModel>(QStringLiteral(u"常量"));
-
+    // 4.1 输入源
+    ret->registerModel<CameraModel>(QStringLiteral(u"输入源"));
+    ret->registerModel<FileVarModel>(QStringLiteral(u"输入源"));
     ret->registerModel<NumberSourceDataModel>(QStringLiteral(u"输入源"));
+    ret->registerModel<FileFromUrlModel>(QStringLiteral(u"输入源"));
+    ret->registerModel<VideoSourceInputPlaceholderModel>(QStringLiteral(u"输入源"));
+    ret->registerModel<ImageLoaderModel>(QStringLiteral(u"输入源"));
+    ret->registerModel<ScreenSourceCapturePlaceholderModel>(QStringLiteral(u"输入源"));
 
-    ret->registerModel<NumberDisplayDataModel>(QStringLiteral(u"显示输出"));
+    // 4.2 输出源
+    ret->registerModel<ImageInfoModel>(QStringLiteral(u"输出源"));
+    ret->registerModel<ResultExportPlaceholderModel>(QStringLiteral(u"输出源"));
+    ret->registerModel<NumberDisplayDataModel>(QStringLiteral(u"输出源"));
+    ret->registerModel<ImageShowModel>(QStringLiteral(u"输出源"));
 
-    ret->registerModel<AdditionModel>(QStringLiteral(u"运算"));
-    ret->registerModel<SubtractionModel>(QStringLiteral(u"运算"));
-    ret->registerModel<MultiplicationModel>(QStringLiteral(u"运算"));
-    ret->registerModel<DivisionModel>(QStringLiteral(u"运算"));
+    // 4.3 变量输入
+    ret->registerModel<RectModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<RectVarModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<SizeVarModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<ScalarVariablePlaceholderModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<StringVariablePlaceholderModel>(QStringLiteral(u"变量输入"));
 
-    ret->registerModel<ImageLoaderModel>(QStringLiteral(u"图像处理"));
-    ret->registerModel<ImageShowModel>(QStringLiteral(u"图像处理"));
-    ret->registerModel<ImageInfoModel>(QStringLiteral(u"图像处理"));
-    ret->registerModel<DrawLinesModel>(QStringLiteral(u"图像处理"));
-    ret->registerModel<DrawRectsModel>(QStringLiteral(u"图像处理"));
-    ret->registerModel<ConvertImageToModel>(QStringLiteral(u"图像处理"));
-    ret->registerModel<ScaleImageModel>(QStringLiteral(u"图像处理"));
-    ret->registerModel<CutImageModel>(QStringLiteral(u"图像处理"));
+    // 4.4 函数体
+    ret->registerModel<LoopNodePlaceholderModel>(QStringLiteral(u"函数体"));
+    ret->registerModel<SubflowEntryPlaceholderModel>(QStringLiteral(u"函数体"));
+    ret->registerModel<SubflowExitPlaceholderModel>(QStringLiteral(u"函数体"));
+    ret->registerModel<CallSubflowPlaceholderModel>(QStringLiteral(u"函数体"));
+    ret->registerModel<ConditionalBranchPlaceholderModel>(QStringLiteral(u"函数体"));
 
-    ret->registerModel<ColorCVModel>(QStringLiteral(u"OpenCV"));
-    ret->registerModel<BlurModel>(QStringLiteral(u"OpenCV"));
-    ret->registerModel<CannyModel>(QStringLiteral(u"OpenCV"));
-    ret->registerModel<GaussianBlurModel>(QStringLiteral(u"OpenCV"));
-    ret->registerModel<HoughLinesPModel>(QStringLiteral(u"OpenCV"));
-    ret->registerModel<EqualizeHistModel>(QStringLiteral(u"OpenCV"));
-    ret->registerModel<PyrDown>(QStringLiteral(u"OpenCV"));
+    // 4.5 图像转换
+    ret->registerModel<CutImageModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<PyrDown>(QStringLiteral(u"图像转换"));
+    ret->registerModel<PyrUp>(QStringLiteral(u"图像转换"));
+    ret->registerModel<BlurModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<ScaleImageModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<RotateTransformPlaceholderModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<ConvertImageToModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<GaussianBlurModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<PerspectiveTransformPlaceholderModel>(QStringLiteral(u"图像转换"));
 
-    ret->registerModel<CascadeClassifier>(QStringLiteral(u"级联分类器"));
-    ret->registerModel<DetectMultiScaleModel>(QStringLiteral(u"级联分类器"));
+    // 4.6 颜色操作
+    ret->registerModel<EqualizeHistModel>(QStringLiteral(u"颜色操作"));
+    ret->registerModel<GammaCorrectionPlaceholderModel>(QStringLiteral(u"颜色操作"));
+    ret->registerModel<ColorCVModel>(QStringLiteral(u"颜色操作"));
+    ret->registerModel<ColorThresholdSegmentationPlaceholderModel>(QStringLiteral(u"颜色操作"));
 
-    ret->registerModel<SizeVarModel>(QStringLiteral(u"变量"));
-    ret->registerModel<FileVarModel>(QStringLiteral(u"变量"));
-    ret->registerModel<RectVarModel>(QStringLiteral(u"变量"));
-    ret->registerModel<RectModel>(QStringLiteral(u"变量"));
-    ret->registerModel<FileFromUrlModel>(QStringLiteral(u"变量"));
+    // 4.7 形态学操作
+    ret->registerModel<ErodePlaceholderModel>(QStringLiteral(u"形态学操作"));
+    ret->registerModel<DilatePlaceholderModel>(QStringLiteral(u"形态学操作"));
+    ret->registerModel<MorphOpenPlaceholderModel>(QStringLiteral(u"形态学操作"));
+    ret->registerModel<MorphClosePlaceholderModel>(QStringLiteral(u"形态学操作"));
+    ret->registerModel<MorphGradientPlaceholderModel>(QStringLiteral(u"形态学操作"));
 
-    ret->registerModel<CameraModel>(QStringLiteral(u"视频"));
-    ret->registerModel<CaptureModel>(QStringLiteral(u"视频"));
+    // 4.8 特征检测
+    ret->registerModel<CannyModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<HoughLinesPModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<DetectMultiScaleModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<CascadeClassifier>(QStringLiteral(u"特征检测"));
+    ret->registerModel<CornerDetectionPlaceholderModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<ContourExtractionPlaceholderModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<KeypointDescriptorPlaceholderModel>(QStringLiteral(u"特征检测"));
 
-    ret->registerModel<ScaleRects>(QStringLiteral(u"数据操作"));
+    // 4.9 神经网络
+    ret->registerModel<ModelLoadPlaceholderModel>(QStringLiteral(u"神经网络"));
+    ret->registerModel<ImagePreprocessPlaceholderModel>(QStringLiteral(u"神经网络"));
+    ret->registerModel<InferenceExecutePlaceholderModel>(QStringLiteral(u"神经网络"));
+    ret->registerModel<PostprocessPlaceholderModel>(QStringLiteral(u"神经网络"));
+    ret->registerModel<SegmentationInferencePlaceholderModel>(QStringLiteral(u"神经网络"));
+
+    // 4.10 图像绘制与几何
+    ret->registerModel<DrawLinesModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<DrawRectsModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<ScaleRects>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<DrawRectArrayPlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
+
+    // 4.11 视频处理
+    ret->registerModel<CaptureModel>(QStringLiteral(u"视频处理"));
+    ret->registerModel<VideoDecodePlaceholderModel>(QStringLiteral(u"视频处理"));
+    ret->registerModel<VideoEncodeOutputPlaceholderModel>(QStringLiteral(u"视频处理"));
+    ret->registerModel<CameraCapturePlaceholderModel>(QStringLiteral(u"视频处理"));
+
+    // 4.12 常量与基础运算
+    ret->registerModel<PiModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<AdditionModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<SubtractionModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<MultiplicationModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<DivisionModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<LogicComparePlaceholderModel>(QStringLiteral(u"常量与基础运算"));
 
     return ret;
 }

@@ -13,11 +13,11 @@ ConvertImageToModel::~ConvertImageToModel() {
 }
 
 QString ConvertImageToModel::caption() const {
-    return QStringLiteral("Convert Image To");
+    return QStringLiteral("图像格式转换");
 }
 
 QString ConvertImageToModel::name() const {
-    return QStringLiteral("Convert Image To");
+    return QStringLiteral("图像格式转换");
 }
 
 unsigned ConvertImageToModel::nPorts(QtNodes::PortType portType) const {

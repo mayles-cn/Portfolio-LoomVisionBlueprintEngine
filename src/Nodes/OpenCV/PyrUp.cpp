@@ -13,11 +13,11 @@ PyrUp::~PyrUp() {
 }
 
 QString PyrUp::caption() const {
-    return QStringLiteral("Pyr Up");
+    return QStringLiteral("金字塔上采样");
 }
 
 QString PyrUp::name() const {
-    return QStringLiteral("Pyr Up");
+    return QStringLiteral("金字塔上采样");
 }
 
 unsigned PyrUp::nPorts(QtNodes::PortType portType) const {
@@ -77,7 +77,7 @@ QWidget* PyrUp::embeddedWidget() {
         // Create inside the widget a horizontal layout with a label "Time ms:" and a spin box
         m_widget = new QWidget();
         auto verticalLayout = new QHBoxLayout(m_widget);
-        auto label = new QLabel("Time ms:", m_widget);
+        auto label = new QLabel("耗时(ms):", m_widget);
         verticalLayout->addWidget(label);
         m_spinBox = new QSpinBox(m_widget);
         m_spinBox->setRange(0, 999999999);
@@ -96,14 +96,14 @@ QString PyrUp::portCaption(QtNodes::PortType port, QtNodes::PortIndex port_index
     switch (port) {
         case QtNodes::PortType::In:
             if (port_index == 0) {
-                return QStringLiteral("Image");
+                return QStringLiteral("图像");
             } else {
-                return QStringLiteral("[OPT]Scale factor (Size)");
+                return QStringLiteral("[可选]缩放因子（尺寸）");
             }
         case QtNodes::PortType::Out:
-            return QStringLiteral("Image");
+            return QStringLiteral("图像");
         default:
-            return QStringLiteral("Image");
+            return QStringLiteral("图像");
     }
 }
 

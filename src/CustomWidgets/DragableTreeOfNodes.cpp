@@ -2,13 +2,36 @@
 #include "StyleSettings.h"
 
 #include <QDrag>
+#include <QCollator>
 #include <QHBoxLayout>
 #include <QListWidget>
 #include <QMimeData>
 #include <QPainter>
+#include <algorithm>
 #include <QtNodes/internal/NodeDelegateModelRegistry.hpp>
 
 namespace {
+
+const QStringList kNodeCategoryOrder = {
+    QStringLiteral("输入源"),
+    QStringLiteral("输出源"),
+    QStringLiteral("变量输入"),
+    QStringLiteral("函数体"),
+    QStringLiteral("图像转换"),
+    QStringLiteral("颜色操作"),
+    QStringLiteral("形态学操作"),
+    QStringLiteral("特征检测"),
+    QStringLiteral("神经网络"),
+    QStringLiteral("图像绘制与几何"),
+    QStringLiteral("视频处理"),
+    QStringLiteral("常量与基础运算"),
+};
+
+int categoryOrderIndex(const QString& category)
+{
+    const int index = kNodeCategoryOrder.indexOf(category);
+    return index >= 0 ? index : kNodeCategoryOrder.size();
+}
 
 class NodePaletteList final : public QListWidget {
 public:
@@ -125,11 +148,23 @@ void DragableTreeOfNodes::fillTreeWidget(
     }
 
     QStringList groups = m_mapGroupNames.keys();
-    groups.sort(Qt::CaseInsensitive);
+    QCollator collator;
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    std::sort(groups.begin(), groups.end(), [&collator](const QString& a, const QString& b) {
+        const int aIndex = categoryOrderIndex(a);
+        const int bIndex = categoryOrderIndex(b);
+        if (aIndex != bIndex) {
+            return aIndex < bIndex;
+        }
+        return collator.compare(a, b) < 0;
+    });
+
     for (const QString& group : groups) {
         QStringList& names = m_mapGroupNames[group];
         names.removeDuplicates();
-        names.sort(Qt::CaseInsensitive);
+        std::sort(names.begin(), names.end(), [&collator](const QString& a, const QString& b) {
+            return collator.compare(a, b) < 0;
+        });
 
         auto* groupItem = new QListWidgetItem(group, m_groupList);
         groupItem->setData(Qt::UserRole, group);

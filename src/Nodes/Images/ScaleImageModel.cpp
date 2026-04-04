@@ -10,11 +10,11 @@ ScaleImageModel::~ScaleImageModel() {
 }
 
 QString ScaleImageModel::caption() const {
-    return QStringLiteral("Scale Image");
+    return QStringLiteral("图像缩放");
 }
 
 QString ScaleImageModel::name() const {
-    return QStringLiteral("Scale Image");
+    return QStringLiteral("图像缩放");
 }
 
 unsigned ScaleImageModel::nPorts(QtNodes::PortType portType) const {

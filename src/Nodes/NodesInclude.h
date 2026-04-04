@@ -41,6 +41,7 @@
 #include "Nodes/OpenCV/EqualizeHistModel.h"
 #include "Nodes/OpenCV/DetectMultiScaleModel.h"
 #include "Nodes/OpenCV/PyrDown.h"
+#include "Nodes/OpenCV/PyrUp.h"
 
 // video
 #include "Nodes/Video/CameraModel.h"
@@ -51,6 +52,9 @@
 
 // Conversor
 #include "Nodes/Conversor/MatQt.h"
+
+// Planned placeholders
+#include "Nodes/Planned/PlannedPlaceholderModels.h"
 
 
 #endif //NODESINCLUDE_H

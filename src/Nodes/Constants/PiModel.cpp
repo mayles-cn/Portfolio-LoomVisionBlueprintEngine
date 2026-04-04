@@ -6,11 +6,11 @@ PiModel::PiModel() {
 }
 
 QString PiModel::caption() const {
-    return QStringLiteral("Pi");
+    return QStringLiteral("圆周率常量");
 }
 
 QString PiModel::name() const {
-    return QStringLiteral("Pi");
+    return QStringLiteral("圆周率常量");
 }
 
 unsigned PiModel::nPorts(QtNodes::PortType portType) const {

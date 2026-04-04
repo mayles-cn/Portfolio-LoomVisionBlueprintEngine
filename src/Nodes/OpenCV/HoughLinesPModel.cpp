@@ -27,11 +27,11 @@ HoughLinesPModel::~HoughLinesPModel() {
 }
 
 QString HoughLinesPModel::caption() const {
-    return QStringLiteral("Hough Lines P");
+    return QStringLiteral("直线检测");
 }
 
 QString HoughLinesPModel::name() const {
-    return QStringLiteral("Hough Lines P");
+    return QStringLiteral("直线检测");
 }
 
 unsigned HoughLinesPModel::nPorts(QtNodes::PortType portType) const {

@@ -28,11 +28,11 @@ public:
     ~NumberDisplayDataModel() = default;
 
 public:
-    QString caption() const override { return QStringLiteral("Number Display"); }
+    QString caption() const override { return QStringLiteral("数值显示"); }
 
     bool captionVisible() const override { return false; }
 
-    QString name() const override { return QStringLiteral("Number Display"); }
+    QString name() const override { return QStringLiteral("数值显示"); }
 
 public:
     unsigned int nPorts(PortType portType) const override;

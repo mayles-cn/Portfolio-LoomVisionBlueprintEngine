@@ -13,11 +13,11 @@ DrawRectsModel::~DrawRectsModel() {
 }
 
 QString DrawRectsModel::caption() const {
-    return QStringLiteral("Draw Rectangles");
+    return QStringLiteral("绘制矩形");
 }
 
 QString DrawRectsModel::name() const {
-    return QStringLiteral("Draw Rectangles");
+    return QStringLiteral("绘制矩形");
 }
 
 unsigned DrawRectsModel::nPorts(QtNodes::PortType portType) const {

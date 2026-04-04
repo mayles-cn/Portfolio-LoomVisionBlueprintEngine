@@ -8,11 +8,11 @@ SizeVarModel::~SizeVarModel() {
 }
 
 QString SizeVarModel::caption() const {
-    return QStringLiteral("Size");
+    return QStringLiteral("尺寸变量");
 }
 
 QString SizeVarModel::name() const {
-    return QStringLiteral("Size");
+    return QStringLiteral("尺寸变量");
 }
 
 unsigned SizeVarModel::nPorts(QtNodes::PortType portType) const {
