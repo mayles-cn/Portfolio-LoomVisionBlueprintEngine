@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/26/24.
-//
-
 #ifndef RECTANGLEMODEL_H
 #define RECTANGLEMODEL_H
 

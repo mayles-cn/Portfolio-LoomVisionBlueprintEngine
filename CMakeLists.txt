@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(OpenCVNodeEditor)
+project(LoomVisionBlueprintEngine)
 
 # 统一使用 C++17，避免各个目标各自声明造成配置分散。
 set(CMAKE_CXX_STANDARD 17)
@@ -32,9 +32,19 @@ find_package(OpenCV CONFIG REQUIRED)
 add_subdirectory(3rdparty/nodeeditor)
 
 # 收集主程序源文件；节点表单已经统一改为手写 QWidget 代码。
-add_executable(ComputerVisionBlueprint
+add_executable(LoomVisionBlueprintEngine
         resources/images/images.qrc
         src/main.cpp
+        src/Config/StyleSettings.cpp
+        src/Config/StyleSettings.h
+        src/Config/VersionInfo.cpp
+        src/Config/VersionInfo.h
+        src/Dialogs/CanvasSettingsDialog.cpp
+        src/Dialogs/CanvasSettingsDialog.h
+        src/Dialogs/FontSettingsDialog.cpp
+        src/Dialogs/FontSettingsDialog.h
+        src/Dialogs/ThemeSettingsDialog.cpp
+        src/Dialogs/ThemeSettingsDialog.h
         src/Nodes/ManualNodeForms.h
         #src/Nodes/OpenCV/FacialDetectorModel.cpp
         #src/Nodes/OpenCV/FacialDetectorModel.h
@@ -131,7 +141,7 @@ add_executable(ComputerVisionBlueprint
 )
 
 # 链接节点编辑器、OpenCV 与项目用到的 Qt 模块。
-target_link_libraries(ComputerVisionBlueprint PRIVATE
+target_link_libraries(LoomVisionBlueprintEngine PRIVATE
         QtNodes::QtNodes
         ${OpenCV_LIBS}
         Qt6::Concurrent
@@ -139,10 +149,14 @@ target_link_libraries(ComputerVisionBlueprint PRIVATE
         Qt6::Network
 )
 
+if (WIN32)
+    target_link_libraries(LoomVisionBlueprintEngine PRIVATE dwmapi)
+endif ()
+
 # Windows 下补齐运行目录和部署步骤，方便直接从构建产物启动。
 if (WIN32)
     # 统一把可执行文件放到 build/bin，便于后续复制依赖库。
-    set_target_properties(ComputerVisionBlueprint PROPERTIES
+    set_target_properties(LoomVisionBlueprintEngine PROPERTIES
             RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
     )
 
@@ -162,8 +176,8 @@ if (WIN32)
             endif ()
         endforeach ()
         if (OPENCV_BIN_DIR)
-            add_custom_command(TARGET ComputerVisionBlueprint POST_BUILD
-                    COMMAND ${CMAKE_COMMAND} -E copy_directory "${OPENCV_BIN_DIR}" "$<TARGET_FILE_DIR:ComputerVisionBlueprint>"
+            add_custom_command(TARGET LoomVisionBlueprintEngine POST_BUILD
+                    COMMAND ${CMAKE_COMMAND} -E copy_directory "${OPENCV_BIN_DIR}" "$<TARGET_FILE_DIR:LoomVisionBlueprintEngine>"
                     COMMENT "Copying OpenCV runtime files"
             )
         endif ()
@@ -182,12 +196,12 @@ if (WIN32)
     endif ()
     find_program(WINDEPLOYQT_EXECUTABLE windeployqt HINTS ${_qt_hints})
     if (WINDEPLOYQT_EXECUTABLE)
-        add_custom_command(TARGET ComputerVisionBlueprint POST_BUILD
-                COMMAND "${WINDEPLOYQT_EXECUTABLE}" --verbose 0 --no-translations --no-system-dxc-compiler "$<TARGET_FILE:ComputerVisionBlueprint>"
+        add_custom_command(TARGET LoomVisionBlueprintEngine POST_BUILD
+                COMMAND "${WINDEPLOYQT_EXECUTABLE}" --verbose 0 --no-translations --no-system-dxc-compiler "$<TARGET_FILE:LoomVisionBlueprintEngine>"
                 COMMENT "Running windeployqt"
         )
     endif ()
 endif ()
 
 # 暴露 src 作为私有头文件根目录，便于使用相对清晰的 include 路径。
-target_include_directories(ComputerVisionBlueprint PRIVATE src)
+target_include_directories(LoomVisionBlueprintEngine PRIVATE src)

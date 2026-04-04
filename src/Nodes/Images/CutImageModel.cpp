@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/9/24.
-//
-
 #include "CutImageModel.h"
 #include "Nodes/Data/VariantData.h"
 

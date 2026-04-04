@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/28/24.
-//
-
 #ifndef IMAGEDATA_H
 #define IMAGEDATA_H
 

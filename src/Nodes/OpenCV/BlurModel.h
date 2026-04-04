@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/24/24.
-//
-
 #ifndef BLURMODEL_H
 #define BLURMODEL_H
 

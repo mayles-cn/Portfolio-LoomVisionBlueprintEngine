@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/29/24.
-//
-
 #ifndef SIZEVARMODEL_H
 #define SIZEVARMODEL_H
 

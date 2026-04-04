@@ -1,14 +1,9 @@
-//
-// Created by pablo on 3/11/24.
-//
-
 #include "DropGraphicsView.h"
 #include <QtNodes/internal/DataFlowGraphicsScene.h>
 #include <QDragEnterEvent>
 #include <QDropEvent>
 #include <QMimeData>
 #include <QCursor>
-
 #include <QtNodes/internal/UndoCommands.h>
 
 DropGraphicsView::DropGraphicsView(QWidget* parent) : QtNodes::GraphicsView(parent) {

@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/29/24.
-//
-
 #ifndef CHECKBOXREADONLY_H
 #define CHECKBOXREADONLY_H
 

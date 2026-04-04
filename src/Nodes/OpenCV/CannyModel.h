@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/25/24.
-//
-
 #ifndef CANNYMODEL_H
 #define CANNYMODEL_H
 

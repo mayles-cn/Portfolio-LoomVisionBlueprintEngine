@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/9/24.
-//
-
 #include "RectModel.h"
 #include "Nodes/ManualNodeForms.h"
 

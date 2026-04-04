@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/1/24.
-//
-
 #include "DrawRectsModel.h"
 #include "Nodes/ManualNodeForms.h"
 #include <QPainter>

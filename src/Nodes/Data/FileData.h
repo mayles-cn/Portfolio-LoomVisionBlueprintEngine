@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/1/24.
-//
-
 #ifndef FILEDATA_H
 #define FILEDATA_H
 

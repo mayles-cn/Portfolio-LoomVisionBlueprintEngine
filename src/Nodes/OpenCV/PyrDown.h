@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/11/24.
-//
-
 #ifndef PYRDOWN_H
 #define PYRDOWN_H
 

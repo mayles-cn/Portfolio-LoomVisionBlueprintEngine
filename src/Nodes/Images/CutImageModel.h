@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/9/24.
-//
-
 #ifndef CUTIMAGEMODEL_H
 #define CUTIMAGEMODEL_H
 

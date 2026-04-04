@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/25/24.
-//
-
 #ifndef MATQT_H
 #define MATQT_H
 

@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/26/24.
-//
-
 #include "RectangleModel.h"
 #include "Nodes/ManualNodeForms.h"
 

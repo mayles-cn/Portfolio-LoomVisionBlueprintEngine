@@ -1,6 +1,3 @@
-//
-// Created by pablo on 2/26/24.
-//
 #include <QtConcurrent/QtConcurrent>
 #include <QElapsedTimer>
 

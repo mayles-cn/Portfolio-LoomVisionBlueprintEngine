@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/29/24.
-//
-
 #include "CheckBoxReadOnly.h"
 #include <QEvent>
 

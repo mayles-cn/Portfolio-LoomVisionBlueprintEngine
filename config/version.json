@@ -1,0 +1,11 @@
+{
+    "aboutDescription": "LoomVisionBlueprintEngine 是一个基于 Qt 与 QtNodes 的可视化流程编辑器。",
+    "applicationName": "loomvision-blueprint-engine",
+    "company": "MTT",
+    "displayName": "",
+    "showVersionInWindowTitle": false,
+    "slogan": "织微成目，一瞬即真",
+    "startupMessage": "欢迎使用织目视觉引擎！开发版本 ",
+    "version": "0.1.0",
+    "windowTitle": "LoomVisionBlueprintEngine"
+}

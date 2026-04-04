@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/5/24.
-//
-
 #ifndef SCALERECTS_H
 #define SCALERECTS_H
 

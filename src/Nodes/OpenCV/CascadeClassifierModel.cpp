@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/1/24.
-//
-
 #include "CascadeClassifierModel.h"
 #include "Nodes/ManualNodeForms.h"
 

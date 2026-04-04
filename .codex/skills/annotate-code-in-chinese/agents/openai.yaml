@@ -1,0 +1,7 @@
+interface:
+  display_name: "中文代码注释"
+  short_description: "为代码补充、改写与统一中文注释，强调最小必要与不改逻辑。"
+  default_prompt: "Use $annotate-code-in-chinese 为代码补充简洁、准确的中文注释，不修改逻辑。"
+
+policy:
+  allow_implicit_invocation: true

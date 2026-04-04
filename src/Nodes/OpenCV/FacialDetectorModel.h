@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/26/24.
-//
-
 #ifndef FACIALDETECTORMODEL_H
 #define FACIALDETECTORMODEL_H
 

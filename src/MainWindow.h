@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/24/24.
-//
-
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
@@ -10,6 +6,8 @@
 
 class QAction;
 class QMouseEvent;
+class QShowEvent;
+class QString;
 class QWidget;
 
 class DragableTreeOfNodes;
@@ -31,25 +29,55 @@ public:
 
 protected:
     void mouseMoveEvent(QMouseEvent* event) override;
+    void showEvent(QShowEvent* event) override;
 
 private slots:
+    void onActionNewTriggered();
     void onActionSaveTriggered();
-
     void onActionLoadTriggered();
+    void onActionImportGroupTriggered();
+    void onActionExportGroupTriggered();
+    void onActionUndoTriggered();
+    void onActionRedoTriggered();
+    void onActionCopyTriggered();
+    void onActionPasteTriggered();
+    void onActionDuplicateTriggered();
+    void onActionDeleteSelectionTriggered();
+    void onActionClearSelectionTriggered();
+    void onActionZoomInTriggered();
+    void onActionZoomOutTriggered();
+    void onActionZoomFitAllTriggered();
+    void onActionZoomFitSelectedTriggered();
+    void onActionCenterSceneTriggered();
+    void onActionCreateGroupTriggered();
+    void onActionToggleNodesPanelTriggered(bool checked);
+    void onActionToggleStatusBarTriggered(bool checked);
+    void onActionHorizontalLayoutTriggered();
+    void onActionVerticalLayoutTriggered();
+    void onActionShowQuickStartTriggered();
+    void onActionShowShortcutsTriggered();
+    void onActionShowSystemInfoTriggered();
+    void onActionAboutTriggered();
+    void onActionConfigureThemeTriggered();
+    void onActionConfigureFontTriggered();
+    void onActionConfigureCanvasTriggered();
+    void onPlaceholderActionTriggered();
 
 private:
+    void applyDarkTitleBar();
     void setupUi();
+    void showPlaceholderMessage(const QString& featureName) const;
     QWidget* createNodesPanel(QWidget* parent);
     QWidget* createScenePanel(QWidget* parent);
     std::shared_ptr<QtNodes::NodeDelegateModelRegistry> registerDataModels();
 
 private:
+    QWidget* m_nodesPanel = nullptr;
     DragableTreeOfNodes* m_nodesTree = nullptr;
     DropGraphicsView* m_graphicsView = nullptr;
-    QAction* m_saveAction = nullptr;
-    QAction* m_loadAction = nullptr;
     QtNodes::DataFlowGraphModel* m_model = nullptr;
     QtNodes::DataFlowGraphicsScene* m_scene = nullptr;
+    bool m_darkTitleBarApplied = false;
 };
 
 

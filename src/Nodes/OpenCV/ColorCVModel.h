@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/24/24.
-//
-
 #ifndef COLORCV_H
 #define COLORCV_H
 

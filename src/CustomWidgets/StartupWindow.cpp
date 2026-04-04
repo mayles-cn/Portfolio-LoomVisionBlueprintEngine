@@ -1,5 +1,7 @@
 #include "StartupWindow.h"
 
+#include "Config/VersionInfo.h"
+
 #include <QEasingCurve>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -15,13 +17,6 @@ constexpr int kStartupDelayMs = 1000;
 constexpr int kLogoSize = 132;
 constexpr int kProgressMax = 1000;
 constexpr int kProgressHeight = 6;
-constexpr float kVersion = 0.1f;
-
-const QString kProjectName = QStringLiteral("LoomVision Blueprint Engine");
-const QString kProjectSlogan =
-    QString::fromUtf8(u8"\u7ec7\u5fae\u6210\u76ee\uff0c\u4e00\u77ac\u5373\u771f");
-const QString kProjectSubtitle =
-    QString::fromUtf8(u8"\u6b22\u8fce\u4f7f\u7528\u7ec7\u76ee\u89c6\u89c9\u5f15\u64ce! \u5f00\u53d1\u7248\u672c ");
 }
 
 StartupWindow::StartupWindow(QWidget* parent)
@@ -46,9 +41,11 @@ void StartupWindow::showEvent(QShowEvent* event) {
 }
 
 void StartupWindow::setupUi() {
+    const auto& versionInfo = AppVersion::current();
+
     setObjectName("startupWindow");
     setFixedSize(800, 400);
-    setWindowTitle(kProjectName);
+    setWindowTitle(AppVersion::mainWindowTitle());
 
     setStyleSheet(R"(
         QWidget#startupWindow {
@@ -105,15 +102,15 @@ void StartupWindow::setupUi() {
     textLayout->setContentsMargins(0, 0, 0, 0);
     textLayout->setSpacing(6);
 
-    auto* nameLabel = new QLabel(kProjectName, this);
+    auto* nameLabel = new QLabel(versionInfo.displayName, this);
     nameLabel->setObjectName("nameLabel");
     nameLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
 
-    auto* titleLabel = new QLabel(kProjectSlogan, this);
+    auto* titleLabel = new QLabel(versionInfo.slogan, this);
     titleLabel->setObjectName("titleLabel");
     titleLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
 
-    auto* subtitleLabel = new QLabel(kProjectSubtitle + QString::number(kVersion, 'f', 1), this);
+    auto* subtitleLabel = new QLabel(AppVersion::startupSubtitle(), this);
     subtitleLabel->setObjectName("subtitleLabel");
     subtitleLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     subtitleLabel->setWordWrap(true);

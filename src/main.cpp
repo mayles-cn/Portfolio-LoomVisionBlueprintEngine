@@ -1,36 +1,23 @@
 #include <QApplication>
-#include <QTimer>
+#include <QCoreApplication>
+#include <QGuiApplication>
+#include <QIcon>
 #include <memory>
 
-#include <QtNodes/internal/ConnectionStyle.h>
+#include "Config/StyleSettings.h"
+#include "Config/VersionInfo.h"
 #include "MainWindow.h"
 #include "CustomWidgets/StartupWindow.h"
 
-static void setStyle() {
-    QtNodes::ConnectionStyle::setConnectionStyle(
-        R"(
-  {
-    "ConnectionStyle": {
-      "ConstructionColor": "gray",
-      "NormalColor": "black",
-      "SelectedColor": "gray",
-      "SelectedHaloColor": "deepskyblue",
-      "HoveredColor": "deepskyblue",
-
-      "LineWidth": 3.0,
-      "ConstructionLineWidth": 2.0,
-      "PointDiameter": 10.0,
-
-      "UseDataDefinedColors": true
-    }
-  }
-  )");
-}
-
 int main(int argc, char* argv[]) {
+    QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QApplication a(argc, argv);
     a.setWindowIcon(QIcon(":/images/logo.png"));
-    setStyle();
+    const auto versionInfo = AppVersion::load();
+    QCoreApplication::setApplicationName(versionInfo.applicationName);
+    QCoreApplication::setApplicationVersion(versionInfo.version);
+    QGuiApplication::setApplicationDisplayName(versionInfo.displayName);
+    AppStyle::apply(a, AppStyle::load());
 
     StartupWindow startupWindow;
     startupWindow.show();
@@ -42,7 +29,7 @@ int main(int argc, char* argv[]) {
         }
 
         mainWindow = std::make_unique<MainWindow>();
-        mainWindow->show();
+        mainWindow->showMaximized();
         startupWindow.close();
     });
 

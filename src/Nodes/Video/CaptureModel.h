@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/9/24.
-//
-
 #ifndef CAPTUREMODEL_H
 #define CAPTUREMODEL_H
 

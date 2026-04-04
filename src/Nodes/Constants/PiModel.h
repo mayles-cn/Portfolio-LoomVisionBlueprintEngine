@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/27/24.
-//
-
 #ifndef PIMODEL_H
 #define PIMODEL_H
 

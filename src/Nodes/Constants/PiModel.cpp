@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/27/24.
-//
-
 #include "PiModel.h"
 #include <opencv2/opencv.hpp>
 

@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/25/24.
-//
-
 #include "MatQt.h"
 #include <QDebug>
 QImage MatToQImage(const cv::Mat& mat) {

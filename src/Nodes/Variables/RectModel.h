@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/9/24.
-//
-
 #ifndef RECTMODEL_H
 #define RECTMODEL_H
 

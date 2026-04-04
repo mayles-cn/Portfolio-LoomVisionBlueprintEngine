@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/9/24.
-//
-
 #ifndef CAMERAMODEL_H
 #define CAMERAMODEL_H
 

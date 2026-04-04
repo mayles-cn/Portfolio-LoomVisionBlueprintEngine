@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/5/24.
-//
-
 #include "ScaleImageModel.h"
 #include "Nodes/ManualNodeForms.h"
 #include <QElapsedTimer>

@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/11/24.
-//
-
 #ifndef DROPGRAPHICSVIEW_H
 #define DROPGRAPHICSVIEW_H
 

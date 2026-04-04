@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/2/24.
-//
-
 #include "ConvertImageToModel.h"
 #include "Nodes/ManualNodeForms.h"
 

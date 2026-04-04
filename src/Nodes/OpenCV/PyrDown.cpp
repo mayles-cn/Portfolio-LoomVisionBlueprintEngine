@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/11/24.
-//
-
 #include "PyrDown.h"
 #include <QSpinBox>
 #include <QHBoxLayout>

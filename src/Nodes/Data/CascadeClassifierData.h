@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/26/24.
-//
-
 #ifndef CASCADECLASSIFIERDATA_H
 #define CASCADECLASSIFIERDATA_H
 

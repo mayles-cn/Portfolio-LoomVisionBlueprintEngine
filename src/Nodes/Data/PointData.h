@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/1/24.
-//
-
 #ifndef POINTDATA_H
 #define POINTDATA_H
 

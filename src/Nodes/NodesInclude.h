@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/24/24.
-//
-
 #ifndef NODESINCLUDE_H
 #define NODESINCLUDE_H
 

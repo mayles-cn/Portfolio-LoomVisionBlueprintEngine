@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/11/24.
-//
-
 #include "DragableTreeOfNodes.h"
 #include <QtNodes/internal/NodeDelegateModelRegistry.hpp>
 #include <QMimeData>

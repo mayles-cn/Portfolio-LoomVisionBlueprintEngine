@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/1/24.
-//
-
 #ifndef DETECTMULTISCALEMODEL_H
 #define DETECTMULTISCALEMODEL_H
 

@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/11/24.
-//
-
 #include "PyrUp.h"
 #include <QSpinBox>
 #include <QHBoxLayout>

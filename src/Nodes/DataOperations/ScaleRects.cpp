@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/5/24.
-//
-
 #include "ScaleRects.h"
 
 QString ScaleRects::caption() const {

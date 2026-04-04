@@ -1,0 +1,59 @@
+{
+    "canvas": {
+        "background": "#1f2329",
+        "coarseGrid": "#3a414b",
+        "connectionConstructionColor": "#7f8793",
+        "connectionHoveredColor": "#56b6c2",
+        "connectionNormalColor": "#8b949e",
+        "connectionSelectedColor": "#d7dae0",
+        "connectionSelectedHaloColor": "#3d8bfd",
+        "fineGrid": "#2b3139",
+        "nodeBackground": "#2f343f",
+        "nodeBorder": "#4b5263",
+        "nodeSelectedBorder": "#3d8bfd"
+    },
+    "fonts": {
+        "application": {
+            "family": "Microsoft YaHei",
+            "italic": false,
+            "pointSize": 10,
+            "weight": 400
+        },
+        "menu": {
+            "family": "Microsoft YaHei",
+            "italic": false,
+            "pointSize": 10,
+            "weight": 500
+        },
+        "panelTitle": {
+            "family": "Microsoft YaHei",
+            "italic": false,
+            "pointSize": 10,
+            "weight": 700
+        },
+        "statusBar": {
+            "family": "Microsoft YaHei",
+            "italic": false,
+            "pointSize": 9,
+            "weight": 400
+        }
+    },
+    "theme": {
+        "accentColor": "#3d8bfd",
+        "borderColor": "#3e4451",
+        "buttonBackground": "#3e4451",
+        "buttonHoverBackground": "#4b5263",
+        "buttonPressedBackground": "#2c313c",
+        "menuBackground": "#21252b",
+        "menuBarBackground": "#21252b",
+        "panelBackground": "#2f343f",
+        "primaryText": "#abb2bf",
+        "secondaryText": "#c8ccd4",
+        "statusBarBackground": "#21252b",
+        "titleBarBackground": "#8392aa",
+        "titleBarText": "#f3f4f6",
+        "tooltipBackground": "#21252b",
+        "tooltipText": "#abb2bf",
+        "windowBackground": "#282c34"
+    }
+}

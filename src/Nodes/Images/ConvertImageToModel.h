@@ -1,7 +1,3 @@
-//
-// Created by pablo on 3/2/24.
-//
-
 #ifndef CONVERTIMAGETOMODEL_H
 #define CONVERTIMAGETOMODEL_H
 

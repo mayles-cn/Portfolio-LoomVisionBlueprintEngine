@@ -1,7 +1,3 @@
-//
-// Created by pablo on 2/25/24.
-//
-
 #include "CannyModel.h"
 #include "Nodes/Data/DataInclude.h"
 #include <opencv2/opencv.hpp>
