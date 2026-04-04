@@ -4,6 +4,7 @@
 #include <QWidget>
 
 class QLabel;
+class QLineEdit;
 class QPushButton;
 
 class WindowTitleBar final : public QWidget {
@@ -22,6 +23,7 @@ private:
 private:
     QWidget* m_targetWindow = nullptr;
     QLabel* m_titleLabel = nullptr;
+    QLineEdit* m_searchEdit = nullptr;
     QPushButton* m_minimizeButton = nullptr;
     QPushButton* m_closeButton = nullptr;
     bool m_dragging = false;

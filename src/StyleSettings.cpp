@@ -1,5 +1,6 @@
 #include "StyleSettings.h"
 
+#include <algorithm>
 #include <QApplication>
 #include <QCoreApplication>
 #include <QDir>
@@ -52,6 +53,12 @@ QString colorToHex(const QColor& color)
     return color.name(QColor::HexRgb);
 }
 
+QString stringFromJson(const QJsonObject& json, const QString& key, const QString& fallback)
+{
+    const QString value = json.value(key).toString();
+    return value.isEmpty() ? fallback : value;
+}
+
 QString fontStyleValue(const QFont& font)
 {
     return font.italic() ? QStringLiteral("italic") : QStringLiteral("normal");
@@ -97,6 +104,15 @@ QFont fontFromJson(const QJsonObject& json, const QString& key, const QFont& fal
     font.setWeight(static_cast<QFont::Weight>(weight));
     font.setItalic(italic);
     return font;
+}
+
+int intFromJson(const QJsonObject& json, const QString& key, int fallback, int minValue, int maxValue)
+{
+    if (!json.contains(key)) {
+        return fallback;
+    }
+
+    return std::clamp(json.value(key).toInt(fallback), minValue, maxValue);
 }
 
 QString writableFallbackPath()
@@ -242,6 +258,38 @@ Settings defaultSettings()
     settings.menuFont = makeFont(QStringLiteral("Microsoft YaHei"), 10, QFont::Medium, false);
     settings.panelTitleFont = makeFont(QStringLiteral("Microsoft YaHei"), 10, QFont::Bold, false);
     settings.statusBarFont = makeFont(QStringLiteral("Microsoft YaHei"), 9, QFont::Normal, false);
+    settings.titleBarHeight = 30;
+    settings.titleBarButtonWidth = 32;
+    settings.titleBarButtonHeight = 24;
+    settings.titleBarIconSize = 12;
+    settings.menuBarHeight = 24;
+    settings.toolBarHeight = 28;
+    settings.toolBarButtonPadding = 2;
+    settings.toolBarIconSize = 12;
+    settings.mainWindowContentMargin = 8;
+    settings.mainWindowSplitterHandleWidth = 6;
+    settings.mainWindowLeftPanelWidth = 280;
+    settings.mainWindowRightPanelWidth = 900;
+    settings.nodeCategoryListWidth = 132;
+    settings.titleBarSearchWidth = 360;
+    settings.titleBarSearchPlaceholder = QStringLiteral("搜索节点 / 功能");
+    settings.titleBarSearchIconPath = QStringLiteral(":/images/find.png");
+    settings.topToolBarNewIconPath = QStringLiteral(":/images/exit.png");
+    settings.topToolBarLoadIconPath = QStringLiteral(":/images/exit.png");
+    settings.topToolBarSaveIconPath = QStringLiteral(":/images/exit.png");
+    settings.topToolBarUndoIconPath = QStringLiteral(":/images/exit.png");
+    settings.topToolBarRedoIconPath = QStringLiteral(":/images/exit.png");
+    settings.topToolBarFitAllIconPath = QStringLiteral(":/images/exit.png");
+    settings.topToolBarFitSelectedIconPath = QStringLiteral(":/images/exit.png");
+    settings.topToolBarCenterSceneIconPath = QStringLiteral(":/images/exit.png");
+    settings.nodeCategoryBackground = QColor("#1f2329");
+    settings.nodeEntryBackground = QColor("#252b33");
+    settings.nodeCategoryText = QColor("#afb7c4");
+    settings.nodeEntryText = QColor("#cbd2dc");
+    settings.nodeCategorySelectedBackground = QColor("#32465f");
+    settings.nodeEntrySelectedBackground = QColor("#3c597e");
+    settings.nodeCategorySelectedText = QColor("#ffffff");
+    settings.nodeEntrySelectedText = QColor("#ffffff");
     return settings;
 }
 
@@ -291,6 +339,9 @@ Settings load()
     const QJsonObject theme = root.value("theme").toObject();
     const QJsonObject fonts = root.value("fonts").toObject();
     const QJsonObject canvas = root.value("canvas").toObject();
+    const QJsonObject metrics = root.value("metrics").toObject();
+    const QJsonObject toolbarIcons = root.value("toolbarIcons").toObject();
+    const QJsonObject mainWindow = root.value("mainWindow").toObject();
 
     Settings settings = defaults;
     settings.windowBackground = colorFromJson(theme, "windowBackground", defaults.windowBackground);
@@ -336,6 +387,69 @@ Settings load()
     settings.menuFont = fontFromJson(fonts, "menu", defaults.menuFont);
     settings.panelTitleFont = fontFromJson(fonts, "panelTitle", defaults.panelTitleFont);
     settings.statusBarFont = fontFromJson(fonts, "statusBar", defaults.statusBarFont);
+    settings.titleBarHeight
+        = intFromJson(metrics, "titleBarHeight", defaults.titleBarHeight, 24, 80);
+    settings.titleBarButtonWidth = intFromJson(
+        metrics, "titleBarButtonWidth", defaults.titleBarButtonWidth, 20, 80);
+    settings.titleBarButtonHeight = intFromJson(
+        metrics, "titleBarButtonHeight", defaults.titleBarButtonHeight, 16, 64);
+    settings.titleBarIconSize
+        = intFromJson(metrics, "titleBarIconSize", defaults.titleBarIconSize, 10, 32);
+    settings.menuBarHeight = intFromJson(metrics, "menuBarHeight", defaults.menuBarHeight, 20, 56);
+    settings.toolBarHeight = intFromJson(metrics, "toolBarHeight", defaults.toolBarHeight, 22, 64);
+    settings.toolBarButtonPadding = intFromJson(
+        metrics, "toolBarButtonPadding", defaults.toolBarButtonPadding, 0, 12);
+    settings.toolBarIconSize
+        = intFromJson(metrics, "toolBarIconSize", defaults.toolBarIconSize, 10, 32);
+    settings.mainWindowContentMargin = intFromJson(
+        mainWindow, "contentMargin", defaults.mainWindowContentMargin, 0, 32);
+    settings.mainWindowSplitterHandleWidth = intFromJson(
+        mainWindow, "splitterHandleWidth", defaults.mainWindowSplitterHandleWidth, 2, 16);
+    settings.mainWindowLeftPanelWidth = intFromJson(
+        mainWindow, "leftPanelWidth", defaults.mainWindowLeftPanelWidth, 160, 680);
+    settings.mainWindowRightPanelWidth = intFromJson(
+        mainWindow, "rightPanelWidth", defaults.mainWindowRightPanelWidth, 360, 2200);
+    settings.nodeCategoryListWidth = intFromJson(
+        mainWindow, "nodeCategoryListWidth", defaults.nodeCategoryListWidth, 96, 260);
+    settings.titleBarSearchWidth = intFromJson(
+        mainWindow, "titleBarSearchWidth", defaults.titleBarSearchWidth, 220, 680);
+    settings.titleBarSearchPlaceholder = stringFromJson(
+        mainWindow, "titleBarSearchPlaceholder", defaults.titleBarSearchPlaceholder);
+    settings.titleBarSearchIconPath = stringFromJson(
+        mainWindow, "titleBarSearchIconPath", defaults.titleBarSearchIconPath);
+    settings.nodeCategoryBackground = colorFromJson(
+        mainWindow, "nodeCategoryBackground", defaults.nodeCategoryBackground);
+    settings.nodeEntryBackground
+        = colorFromJson(mainWindow, "nodeEntryBackground", defaults.nodeEntryBackground);
+    settings.nodeCategoryText
+        = colorFromJson(mainWindow, "nodeCategoryText", defaults.nodeCategoryText);
+    settings.nodeEntryText = colorFromJson(mainWindow, "nodeEntryText", defaults.nodeEntryText);
+    settings.nodeCategorySelectedBackground = colorFromJson(
+        mainWindow,
+        "nodeCategorySelectedBackground",
+        defaults.nodeCategorySelectedBackground);
+    settings.nodeEntrySelectedBackground = colorFromJson(
+        mainWindow, "nodeEntrySelectedBackground", defaults.nodeEntrySelectedBackground);
+    settings.nodeCategorySelectedText = colorFromJson(
+        mainWindow, "nodeCategorySelectedText", defaults.nodeCategorySelectedText);
+    settings.nodeEntrySelectedText = colorFromJson(
+        mainWindow, "nodeEntrySelectedText", defaults.nodeEntrySelectedText);
+    settings.topToolBarNewIconPath = stringFromJson(
+        toolbarIcons, "top.newWorkflow", defaults.topToolBarNewIconPath);
+    settings.topToolBarLoadIconPath = stringFromJson(
+        toolbarIcons, "top.loadWorkflow", defaults.topToolBarLoadIconPath);
+    settings.topToolBarSaveIconPath = stringFromJson(
+        toolbarIcons, "top.saveWorkflow", defaults.topToolBarSaveIconPath);
+    settings.topToolBarUndoIconPath
+        = stringFromJson(toolbarIcons, "top.undo", defaults.topToolBarUndoIconPath);
+    settings.topToolBarRedoIconPath
+        = stringFromJson(toolbarIcons, "top.redo", defaults.topToolBarRedoIconPath);
+    settings.topToolBarFitAllIconPath
+        = stringFromJson(toolbarIcons, "top.fitAll", defaults.topToolBarFitAllIconPath);
+    settings.topToolBarFitSelectedIconPath = stringFromJson(
+        toolbarIcons, "top.fitSelected", defaults.topToolBarFitSelectedIconPath);
+    settings.topToolBarCenterSceneIconPath = stringFromJson(
+        toolbarIcons, "top.centerScene", defaults.topToolBarCenterSceneIconPath);
 
     setCurrent(settings);
     return settings;
@@ -384,10 +498,81 @@ bool save(const Settings& settings)
     fonts["panelTitle"] = fontToJson(settings.panelTitleFont);
     fonts["statusBar"] = fontToJson(settings.statusBarFont);
 
+    QJsonObject metrics;
+    metrics["titleBarHeight"] = settings.titleBarHeight;
+    metrics["titleBarButtonWidth"] = settings.titleBarButtonWidth;
+    metrics["titleBarButtonHeight"] = settings.titleBarButtonHeight;
+    metrics["titleBarIconSize"] = settings.titleBarIconSize;
+    metrics["menuBarHeight"] = settings.menuBarHeight;
+    metrics["toolBarHeight"] = settings.toolBarHeight;
+    metrics["toolBarButtonPadding"] = settings.toolBarButtonPadding;
+    metrics["toolBarIconSize"] = settings.toolBarIconSize;
+
+    QJsonObject toolbarIcons;
+    toolbarIcons["top.newWorkflow"] = settings.topToolBarNewIconPath;
+    toolbarIcons["top.loadWorkflow"] = settings.topToolBarLoadIconPath;
+    toolbarIcons["top.saveWorkflow"] = settings.topToolBarSaveIconPath;
+    toolbarIcons["top.undo"] = settings.topToolBarUndoIconPath;
+    toolbarIcons["top.redo"] = settings.topToolBarRedoIconPath;
+    toolbarIcons["top.fitAll"] = settings.topToolBarFitAllIconPath;
+    toolbarIcons["top.fitSelected"] = settings.topToolBarFitSelectedIconPath;
+    toolbarIcons["top.centerScene"] = settings.topToolBarCenterSceneIconPath;
+
+    QJsonObject toolbarIconComment;
+    toolbarIconComment["top.newWorkflow"] = QStringLiteral("顶部工具栏：新建工作流");
+    toolbarIconComment["top.loadWorkflow"] = QStringLiteral("顶部工具栏：打开工作流");
+    toolbarIconComment["top.saveWorkflow"] = QStringLiteral("顶部工具栏：保存工作流");
+    toolbarIconComment["top.undo"] = QStringLiteral("顶部工具栏：撤销");
+    toolbarIconComment["top.redo"] = QStringLiteral("顶部工具栏：重做");
+    toolbarIconComment["top.fitAll"] = QStringLiteral("顶部工具栏：适配全部");
+    toolbarIconComment["top.fitSelected"] = QStringLiteral("顶部工具栏：适配选中");
+    toolbarIconComment["top.centerScene"] = QStringLiteral("顶部工具栏：场景居中");
+
+    QJsonObject mainWindow;
+    mainWindow["contentMargin"] = settings.mainWindowContentMargin;
+    mainWindow["splitterHandleWidth"] = settings.mainWindowSplitterHandleWidth;
+    mainWindow["leftPanelWidth"] = settings.mainWindowLeftPanelWidth;
+    mainWindow["rightPanelWidth"] = settings.mainWindowRightPanelWidth;
+    mainWindow["nodeCategoryListWidth"] = settings.nodeCategoryListWidth;
+    mainWindow["titleBarSearchWidth"] = settings.titleBarSearchWidth;
+    mainWindow["titleBarSearchPlaceholder"] = settings.titleBarSearchPlaceholder;
+    mainWindow["titleBarSearchIconPath"] = settings.titleBarSearchIconPath;
+    mainWindow["nodeCategoryBackground"] = colorToHex(settings.nodeCategoryBackground);
+    mainWindow["nodeEntryBackground"] = colorToHex(settings.nodeEntryBackground);
+    mainWindow["nodeCategoryText"] = colorToHex(settings.nodeCategoryText);
+    mainWindow["nodeEntryText"] = colorToHex(settings.nodeEntryText);
+    mainWindow["nodeCategorySelectedBackground"] = colorToHex(settings.nodeCategorySelectedBackground);
+    mainWindow["nodeEntrySelectedBackground"] = colorToHex(settings.nodeEntrySelectedBackground);
+    mainWindow["nodeCategorySelectedText"] = colorToHex(settings.nodeCategorySelectedText);
+    mainWindow["nodeEntrySelectedText"] = colorToHex(settings.nodeEntrySelectedText);
+
+    QJsonObject mainWindowComment;
+    mainWindowComment["contentMargin"] = QStringLiteral("主窗口内容边距");
+    mainWindowComment["splitterHandleWidth"] = QStringLiteral("左右分割条宽度");
+    mainWindowComment["leftPanelWidth"] = QStringLiteral("左侧节点面板默认宽度");
+    mainWindowComment["rightPanelWidth"] = QStringLiteral("右侧画布面板默认宽度");
+    mainWindowComment["nodeCategoryListWidth"] = QStringLiteral("节点分类列宽度");
+    mainWindowComment["titleBarSearchWidth"] = QStringLiteral("标题栏搜索框宽度");
+    mainWindowComment["titleBarSearchPlaceholder"] = QStringLiteral("标题栏搜索框占位文案");
+    mainWindowComment["titleBarSearchIconPath"] = QStringLiteral("标题栏搜索图标路径");
+    mainWindowComment["nodeCategoryBackground"] = QStringLiteral("节点分类列背景色（左）");
+    mainWindowComment["nodeEntryBackground"] = QStringLiteral("节点条目列背景色（右）");
+    mainWindowComment["nodeCategoryText"] = QStringLiteral("节点分类文字颜色");
+    mainWindowComment["nodeEntryText"] = QStringLiteral("节点条目文字颜色");
+    mainWindowComment["nodeCategorySelectedBackground"] = QStringLiteral("节点分类选中背景（左轻）");
+    mainWindowComment["nodeEntrySelectedBackground"] = QStringLiteral("节点条目选中背景（右重）");
+    mainWindowComment["nodeCategorySelectedText"] = QStringLiteral("节点分类选中文字颜色");
+    mainWindowComment["nodeEntrySelectedText"] = QStringLiteral("节点条目选中文字颜色");
+
     QJsonObject root;
     root["theme"] = theme;
     root["canvas"] = canvas;
     root["fonts"] = fonts;
+    root["metrics"] = metrics;
+    root["toolbarIcons"] = toolbarIcons;
+    root["toolbarIconComment"] = toolbarIconComment;
+    root["mainWindow"] = mainWindow;
+    root["mainWindowComment"] = mainWindowComment;
 
     QSaveFile file(path);
     if (!file.open(QIODevice::WriteOnly)) {
@@ -432,6 +617,8 @@ void apply(QApplication& app, const Settings& settings)
 
     setCurrent(settings);
     applyNodeEditorStyles(settings);
+    const int menuBarItemVPadding = std::clamp((settings.menuBarHeight - 16) / 2, 1, 8);
+    const int toolBarPadding = std::clamp(settings.toolBarButtonPadding, 0, 12);
 
     const QString styleSheet = QStringLiteral(R"(
         QMainWindow#MainWindow,
@@ -460,6 +647,25 @@ void apply(QApplication& app, const Settings& settings)
             font-family: "%10";
             font-size: %11pt;
             font-weight: %12;
+        }
+        QWidget#windowTitleSearchWrap {
+            background-color: %15;
+            border: 1px solid %4;
+            border-radius: 10px;
+        }
+        QLabel#windowTitleSearchIcon {
+            background: transparent;
+        }
+        QLineEdit#windowTitleSearchEdit {
+            background: transparent;
+            border: none;
+            color: %2;
+            selection-background-color: %14;
+            selection-color: #ffffff;
+            padding: 0 2px;
+        }
+        QLineEdit#windowTitleSearchEdit::placeholder {
+            color: %17;
         }
         QPushButton#titleBarButton,
         QPushButton#titleBarCloseButton {
@@ -498,6 +704,45 @@ void apply(QApplication& app, const Settings& settings)
             left: 10px;
             padding: 0 6px;
         }
+        QWidget#nodesPanelContainer,
+        QWidget#scenePanelContainer,
+        QWidget#nodesLibraryWidget {
+            background: transparent;
+            border: none;
+        }
+        QListWidget#nodesCategoryList,
+        QListWidget#nodesEntryList {
+            border: none;
+            outline: none;
+        }
+        QListWidget#nodesCategoryList {
+            background-color: %34;
+        }
+        QListWidget#nodesEntryList {
+            background-color: %35;
+        }
+        QListWidget#nodesCategoryList::item {
+            color: %36;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin: 2px 0;
+        }
+        QListWidget#nodesCategoryList::item:selected {
+            background-color: %38;
+            color: %40;
+        }
+        QListWidget#nodesEntryList::item {
+            color: %37;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 10px;
+            margin: 1px 0;
+        }
+        QListWidget#nodesEntryList::item:selected {
+            background-color: %39;
+            color: %41;
+        }
         QMenuBar {
             background-color: %9;
             color: %2;
@@ -505,10 +750,11 @@ void apply(QApplication& app, const Settings& settings)
             font-size: %11pt;
             font-weight: %12;
             font-style: %13;
+            min-height: %30px;
         }
         QMenuBar::item {
             background-color: transparent;
-            padding: 6px 10px;
+            padding: %31px 10px;
         }
         QMenuBar::item:selected,
         QMenu::item:selected,
@@ -530,14 +776,15 @@ void apply(QApplication& app, const Settings& settings)
             color: %2;
             border: 1px solid %4;
             spacing: 4px;
-            padding: 4px 6px;
+            min-height: %32px;
+            padding: %33px 6px;
         }
         QToolBar#mainToolBar QToolButton {
             background-color: transparent;
             color: %2;
             border: 1px solid transparent;
             border-radius: 4px;
-            padding: 4px;
+            padding: %33px;
         }
         QToolBar#mainToolBar QToolButton:hover {
             background-color: %23;
@@ -658,7 +905,19 @@ void apply(QApplication& app, const Settings& settings)
                                    .arg(colorToHex(settings.tooltipText))
                                    .arg(colorToHex(settings.tooltipBackground))
                                    .arg(colorToHex(settings.titleBarBackground))
-                                   .arg(colorToHex(settings.titleBarText));
+                                   .arg(colorToHex(settings.titleBarText))
+                                   .arg(settings.menuBarHeight)
+                                   .arg(menuBarItemVPadding)
+                                   .arg(settings.toolBarHeight)
+                                   .arg(toolBarPadding)
+                                   .arg(colorToHex(settings.nodeCategoryBackground))
+                                   .arg(colorToHex(settings.nodeEntryBackground))
+                                   .arg(colorToHex(settings.nodeCategoryText))
+                                   .arg(colorToHex(settings.nodeEntryText))
+                                   .arg(colorToHex(settings.nodeCategorySelectedBackground))
+                                   .arg(colorToHex(settings.nodeEntrySelectedBackground))
+                                   .arg(colorToHex(settings.nodeCategorySelectedText))
+                                   .arg(colorToHex(settings.nodeEntrySelectedText));
 
     app.setStyleSheet(styleSheet);
     refreshNodeEditorWidgets(app);

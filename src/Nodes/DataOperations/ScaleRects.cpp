@@ -1,11 +1,11 @@
 #include "ScaleRects.h"
 
 QString ScaleRects::caption() const {
-    return QString("Scale Rects");
+    return QStringLiteral("矩形缩放");
 }
 
 QString ScaleRects::name() const {
-    return QString("Scale Rects");
+    return QStringLiteral("矩形缩放");
 }
 
 unsigned ScaleRects::nPorts(QtNodes::PortType portType) const {

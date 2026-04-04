@@ -5,7 +5,6 @@
 #include <QApplication>
 #include <QColor>
 #include <QDialog>
-#include <QGroupBox>
 #include <QIcon>
 #include <QKeySequence>
 #include <QMenu>
@@ -21,8 +20,8 @@
 #include <QVBoxLayout>
 #include <QWidget>
 
-#include "Config/StyleSettings.h"
-#include "Config/VersionInfo.h"
+#include "StyleSettings.h"
+#include "VersionInfo.h"
 #include "CustomWidgets/DragableTreeOfNodes.h"
 #include "CustomWidgets/DropGraphicsView.h"
 #include "CustomWidgets/WindowTitleBar.h"
@@ -90,6 +89,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
 MainWindow::~MainWindow() = default;
 
 void MainWindow::setupUi() {
+    const auto& style = AppStyle::current();
+
     setObjectName("MainWindow");
     resize(1280, 800);
     setMinimumSize(1024, 680);
@@ -101,7 +102,10 @@ void MainWindow::setupUi() {
 
     auto* rootLayout = new QVBoxLayout(centralWidget);
     rootLayout->setObjectName("rootLayout");
-    rootLayout->setContentsMargins(8, 8, 8, 8);
+    rootLayout->setContentsMargins(style.mainWindowContentMargin,
+                                   style.mainWindowContentMargin,
+                                   style.mainWindowContentMargin,
+                                   style.mainWindowContentMargin);
 
     auto* splitter = new QSplitter(Qt::Horizontal, centralWidget);
     splitter->setObjectName("splitter");
@@ -111,7 +115,8 @@ void MainWindow::setupUi() {
     splitter->addWidget(createScenePanel(splitter));
     splitter->setStretchFactor(0, 0);
     splitter->setStretchFactor(1, 1);
-    splitter->setSizes({280, 900});
+    splitter->setHandleWidth(style.mainWindowSplitterHandleWidth);
+    splitter->setSizes({style.mainWindowLeftPanelWidth, style.mainWindowRightPanelWidth});
 
     rootLayout->addWidget(splitter);
     setCentralWidget(centralWidget);
@@ -351,35 +356,36 @@ void MainWindow::setupUi() {
     auto* aboutAction = helpMenu->addAction(tr("关于"));
     connect(aboutAction, &QAction::triggered, this, &MainWindow::onActionAboutTriggered);
 
-    auto* quickToolBar = new QToolBar(QStringLiteral(u"\u5feb\u6377\u5de5\u5177\u680f"), this);
-    quickToolBar->setObjectName("mainToolBar");
-    quickToolBar->setMovable(true);
-    quickToolBar->setFloatable(true);
-    quickToolBar->setAllowedAreas(Qt::AllToolBarAreas);
-    quickToolBar->setIconSize(QSize(18, 18));
-    quickToolBar->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    const QSize toolBarIconSize(style.toolBarIconSize, style.toolBarIconSize);
 
-    const QIcon quickToolBarIcon(QStringLiteral(":/images/exit.png"));
-    auto prepareToolBarAction = [&quickToolBarIcon](QAction* action) {
+    auto applyToolBarActionStyle = [](QAction* action, const QString& iconPath) {
         if (!action) {
             return;
         }
 
         QString toolTip = action->text();
         toolTip.remove('&');
-        action->setIcon(quickToolBarIcon);
+        action->setIcon(QIcon(iconPath));
+        action->setIconVisibleInMenu(false);
         action->setToolTip(toolTip);
         action->setStatusTip(toolTip);
     };
 
-    prepareToolBarAction(newAction);
-    prepareToolBarAction(loadAction);
-    prepareToolBarAction(saveAction);
-    prepareToolBarAction(undoAction);
-    prepareToolBarAction(redoAction);
-    prepareToolBarAction(fitAllAction);
-    prepareToolBarAction(fitSelectedAction);
-    prepareToolBarAction(centerSceneAction);
+    applyToolBarActionStyle(newAction, style.topToolBarNewIconPath);
+    applyToolBarActionStyle(loadAction, style.topToolBarLoadIconPath);
+    applyToolBarActionStyle(saveAction, style.topToolBarSaveIconPath);
+    applyToolBarActionStyle(undoAction, style.topToolBarUndoIconPath);
+    applyToolBarActionStyle(redoAction, style.topToolBarRedoIconPath);
+    applyToolBarActionStyle(fitAllAction, style.topToolBarFitAllIconPath);
+    applyToolBarActionStyle(fitSelectedAction, style.topToolBarFitSelectedIconPath);
+    applyToolBarActionStyle(centerSceneAction, style.topToolBarCenterSceneIconPath);
+    auto* quickToolBar = new QToolBar(QStringLiteral(u"\u5feb\u6377\u5de5\u5177\u680f"), this);
+    quickToolBar->setObjectName("mainToolBar");
+    quickToolBar->setMovable(true);
+    quickToolBar->setFloatable(true);
+    quickToolBar->setAllowedAreas(Qt::AllToolBarAreas);
+    quickToolBar->setIconSize(toolBarIconSize);
+    quickToolBar->setToolButtonStyle(Qt::ToolButtonIconOnly);
 
     quickToolBar->addAction(newAction);
     quickToolBar->addAction(loadAction);
@@ -405,33 +411,34 @@ void MainWindow::setupUi() {
 }
 
 QWidget* MainWindow::createNodesPanel(QWidget* parent) {
-    auto* groupBox = new QGroupBox(tr("节点库"), parent);
-    groupBox->setObjectName("groupBoxNodes");
+    auto* panel = new QWidget(parent);
+    panel->setObjectName("nodesPanelContainer");
 
-    auto* layout = new QVBoxLayout(groupBox);
+    auto* layout = new QVBoxLayout(panel);
     layout->setObjectName("nodesPanelLayout");
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(8);
 
-    m_nodesTree = new DragableTreeOfNodes(groupBox);
+    m_nodesTree = new DragableTreeOfNodes(panel);
     m_nodesTree->setObjectName("tw_nodes");
-    m_nodesTree->setColumnCount(2);
-    m_nodesTree->setHeaderLabels({tr("分类"), tr("节点")});
+    layout->addWidget(m_nodesTree, 1);
 
-    layout->addWidget(m_nodesTree);
-    return groupBox;
+    return panel;
 }
 
 QWidget* MainWindow::createScenePanel(QWidget* parent) {
-    auto* groupBox = new QGroupBox(tr("场景画布"), parent);
-    groupBox->setObjectName("gb_scene");
+    auto* panel = new QWidget(parent);
+    panel->setObjectName("scenePanelContainer");
 
-    auto* layout = new QVBoxLayout(groupBox);
+    auto* layout = new QVBoxLayout(panel);
     layout->setObjectName("scenePanelLayout");
+    layout->setContentsMargins(0, 0, 0, 0);
 
-    m_graphicsView = new DropGraphicsView(groupBox);
+    m_graphicsView = new DropGraphicsView(panel);
     m_graphicsView->setObjectName("nodes_graphicsView");
     layout->addWidget(m_graphicsView);
 
-    return groupBox;
+    return panel;
 }
 
 void MainWindow::mouseMoveEvent(QMouseEvent* event) {
@@ -867,47 +874,47 @@ void MainWindow::showPlaceholderMessage(const QString& featureName) const {
 
 std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataModels() {
     auto ret = std::make_shared<QtNodes::NodeDelegateModelRegistry>();
-    ret->registerModel<PiModel>("Constants");
+    ret->registerModel<PiModel>(QStringLiteral(u"常量"));
 
-    ret->registerModel<NumberSourceDataModel>("Sources");
+    ret->registerModel<NumberSourceDataModel>(QStringLiteral(u"输入源"));
 
-    ret->registerModel<NumberDisplayDataModel>("Displays");
+    ret->registerModel<NumberDisplayDataModel>(QStringLiteral(u"显示输出"));
 
-    ret->registerModel<AdditionModel>("Operators");
-    ret->registerModel<SubtractionModel>("Operators");
-    ret->registerModel<MultiplicationModel>("Operators");
-    ret->registerModel<DivisionModel>("Operators");
+    ret->registerModel<AdditionModel>(QStringLiteral(u"运算"));
+    ret->registerModel<SubtractionModel>(QStringLiteral(u"运算"));
+    ret->registerModel<MultiplicationModel>(QStringLiteral(u"运算"));
+    ret->registerModel<DivisionModel>(QStringLiteral(u"运算"));
 
-    ret->registerModel<ImageLoaderModel>("Images");
-    ret->registerModel<ImageShowModel>("Images");
-    ret->registerModel<ImageInfoModel>("Images");
-    ret->registerModel<DrawLinesModel>("Images");
-    ret->registerModel<DrawRectsModel>("Images");
-    ret->registerModel<ConvertImageToModel>("Images");
-    ret->registerModel<ScaleImageModel>("Images");
-    ret->registerModel<CutImageModel>("Images");
+    ret->registerModel<ImageLoaderModel>(QStringLiteral(u"图像处理"));
+    ret->registerModel<ImageShowModel>(QStringLiteral(u"图像处理"));
+    ret->registerModel<ImageInfoModel>(QStringLiteral(u"图像处理"));
+    ret->registerModel<DrawLinesModel>(QStringLiteral(u"图像处理"));
+    ret->registerModel<DrawRectsModel>(QStringLiteral(u"图像处理"));
+    ret->registerModel<ConvertImageToModel>(QStringLiteral(u"图像处理"));
+    ret->registerModel<ScaleImageModel>(QStringLiteral(u"图像处理"));
+    ret->registerModel<CutImageModel>(QStringLiteral(u"图像处理"));
 
-    ret->registerModel<ColorCVModel>("OpenCV");
-    ret->registerModel<BlurModel>("OpenCV");
-    ret->registerModel<CannyModel>("OpenCV");
-    ret->registerModel<GaussianBlurModel>("OpenCV");
-    ret->registerModel<HoughLinesPModel>("OpenCV");
-    ret->registerModel<EqualizeHistModel>("OpenCV");
-    ret->registerModel<PyrDown>("OpenCV");
+    ret->registerModel<ColorCVModel>(QStringLiteral(u"OpenCV"));
+    ret->registerModel<BlurModel>(QStringLiteral(u"OpenCV"));
+    ret->registerModel<CannyModel>(QStringLiteral(u"OpenCV"));
+    ret->registerModel<GaussianBlurModel>(QStringLiteral(u"OpenCV"));
+    ret->registerModel<HoughLinesPModel>(QStringLiteral(u"OpenCV"));
+    ret->registerModel<EqualizeHistModel>(QStringLiteral(u"OpenCV"));
+    ret->registerModel<PyrDown>(QStringLiteral(u"OpenCV"));
 
-    ret->registerModel<CascadeClassifier>("CascadeClassifier");
-    ret->registerModel<DetectMultiScaleModel>("CascadeClassifier");
+    ret->registerModel<CascadeClassifier>(QStringLiteral(u"级联分类器"));
+    ret->registerModel<DetectMultiScaleModel>(QStringLiteral(u"级联分类器"));
 
-    ret->registerModel<SizeVarModel>("Variables");
-    ret->registerModel<FileVarModel>("Variables");
-    ret->registerModel<RectVarModel>("Variables");
-    ret->registerModel<RectModel>("Variables");
-    ret->registerModel<FileFromUrlModel>("Variables");
+    ret->registerModel<SizeVarModel>(QStringLiteral(u"变量"));
+    ret->registerModel<FileVarModel>(QStringLiteral(u"变量"));
+    ret->registerModel<RectVarModel>(QStringLiteral(u"变量"));
+    ret->registerModel<RectModel>(QStringLiteral(u"变量"));
+    ret->registerModel<FileFromUrlModel>(QStringLiteral(u"变量"));
 
-    ret->registerModel<CameraModel>("Video");
-    ret->registerModel<CaptureModel>("Video");
+    ret->registerModel<CameraModel>(QStringLiteral(u"视频"));
+    ret->registerModel<CaptureModel>(QStringLiteral(u"视频"));
 
-    ret->registerModel<ScaleRects>("Data Operations");
+    ret->registerModel<ScaleRects>(QStringLiteral(u"数据操作"));
 
     return ret;
 }

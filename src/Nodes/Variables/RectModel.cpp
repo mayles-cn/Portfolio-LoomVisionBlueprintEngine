@@ -10,11 +10,11 @@ RectModel::~RectModel() {
 }
 
 QString RectModel::caption() const {
-    return QString("Rect");
+    return QStringLiteral("矩形");
 }
 
 QString RectModel::name() const {
-    return QString("Rect");
+    return QStringLiteral("矩形");
 }
 
 unsigned RectModel::nPorts(QtNodes::PortType portType) const {
@@ -127,16 +127,16 @@ QString RectModel::portCaption(QtNodes::PortType port, QtNodes::PortIndex port_i
         case QtNodes::PortType::In:
             switch (port_index) {
                 case 0:
-                    return "Rect";
+                    return QStringLiteral("矩形");
                 default:
                     return QString();
             }
         case QtNodes::PortType::Out:
             switch (port_index) {
                 case 0:
-                    return "Rect";
+                    return QStringLiteral("矩形");
                 case 1:
-                    return "Center";
+                    return QStringLiteral("中心点");
                 default:
                     return QString();
             }

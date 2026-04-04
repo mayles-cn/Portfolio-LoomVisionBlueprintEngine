@@ -8,11 +8,11 @@ CascadeClassifier::~CascadeClassifier() {
 }
 
 QString CascadeClassifier::caption() const {
-    return QString("Cascade Classifier");
+    return QStringLiteral("级联分类器");
 }
 
 QString CascadeClassifier::name() const {
-    return QString("Cascade Classifier");
+    return QStringLiteral("级联分类器");
 }
 
 unsigned CascadeClassifier::nPorts(QtNodes::PortType portType) const {

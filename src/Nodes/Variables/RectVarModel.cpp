@@ -7,11 +7,11 @@ RectVarModel::~RectVarModel() {
 }
 
 QString RectVarModel::caption() const {
-    return "Rects";
+    return QStringLiteral("矩形集合");
 }
 
 QString RectVarModel::name() const {
-    return "Rects";
+    return QStringLiteral("矩形集合");
 }
 
 unsigned RectVarModel::nPorts(QtNodes::PortType portType) const {
@@ -100,16 +100,16 @@ QString RectVarModel::portCaption(QtNodes::PortType port, QtNodes::PortIndex por
         case QtNodes::PortType::In:
             switch (port_index) {
                 case 0:
-                    return "Rects";
+                    return QStringLiteral("矩形集合");
                 default:
-                    return "Rect";
+                    return QStringLiteral("矩形");
             }
         case QtNodes::PortType::Out:
             switch (port_index) {
                 case 0:
-                    return "Rects";
+                    return QStringLiteral("矩形集合");
                 default:
-                    return "Rect";
+                    return QStringLiteral("矩形");
             }
         default:
             return NodeDelegateModel::portCaption(port, port_index);

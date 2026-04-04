@@ -27,11 +27,11 @@ HoughLinesPModel::~HoughLinesPModel() {
 }
 
 QString HoughLinesPModel::caption() const {
-    return QString("Hough Lines Probabilistic");
+    return QStringLiteral("概率霍夫直线");
 }
 
 QString HoughLinesPModel::name() const {
-    return QString("Hough Lines Probabilistic");
+    return QStringLiteral("概率霍夫直线");
 }
 
 unsigned HoughLinesPModel::nPorts(QtNodes::PortType portType) const {

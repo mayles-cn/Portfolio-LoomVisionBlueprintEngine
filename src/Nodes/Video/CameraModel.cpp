@@ -20,11 +20,11 @@ CameraModel::~CameraModel() {
 }
 
 QString CameraModel::caption() const {
-    return QString("Camera");
+    return QStringLiteral("摄像头");
 }
 
 QString CameraModel::name() const {
-    return QString("Camera");
+    return QStringLiteral("摄像头");
 }
 
 unsigned CameraModel::nPorts(QtNodes::PortType portType) const {

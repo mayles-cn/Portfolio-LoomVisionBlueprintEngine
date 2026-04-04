@@ -28,7 +28,7 @@
         "panelTitle": {
             "family": "Microsoft YaHei",
             "italic": false,
-            "pointSize": 10,
+            "pointSize": 4,
             "weight": 700
         },
         "statusBar": {
@@ -37,6 +37,72 @@
             "pointSize": 9,
             "weight": 400
         }
+    },
+    "metrics": {
+        "menuBarHeight": 24,
+        "titleBarButtonHeight": 24,
+        "titleBarButtonWidth": 32,
+        "titleBarHeight": 30,
+        "titleBarIconSize": 12,
+        "toolBarButtonPadding": 2,
+        "toolBarHeight": 28,
+        "toolBarIconSize": 12
+    },
+    "toolbarIconComment": {
+        "top.centerScene": "顶部工具栏：场景居中",
+        "top.fitAll": "顶部工具栏：适配全部",
+        "top.fitSelected": "顶部工具栏：适配选中",
+        "top.loadWorkflow": "顶部工具栏：打开工作流",
+        "top.newWorkflow": "顶部工具栏：新建工作流",
+        "top.redo": "顶部工具栏：重做",
+        "top.saveWorkflow": "顶部工具栏：保存工作流",
+        "top.undo": "顶部工具栏：撤销"
+    },
+    "toolbarIcons": {
+        "top.centerScene": ":/images/exit.png",
+        "top.fitAll": ":/images/exit.png",
+        "top.fitSelected": ":/images/exit.png",
+        "top.loadWorkflow": ":/images/exit.png",
+        "top.newWorkflow": ":/images/exit.png",
+        "top.redo": ":/images/exit.png",
+        "top.saveWorkflow": ":/images/exit.png",
+        "top.undo": ":/images/exit.png"
+    },
+    "mainWindow": {
+        "contentMargin": 8,
+        "leftPanelWidth": 280,
+        "nodeCategoryBackground": "#1f2329",
+        "nodeCategoryListWidth": 132,
+        "nodeCategorySelectedBackground": "#32465f",
+        "nodeCategorySelectedText": "#ffffff",
+        "nodeCategoryText": "#afb7c4",
+        "nodeEntryBackground": "#252b33",
+        "nodeEntrySelectedBackground": "#3c597e",
+        "nodeEntrySelectedText": "#ffffff",
+        "nodeEntryText": "#cbd2dc",
+        "rightPanelWidth": 900,
+        "splitterHandleWidth": 6,
+        "titleBarSearchIconPath": ":/images/find.png",
+        "titleBarSearchPlaceholder": "搜索节点 / 功能",
+        "titleBarSearchWidth": 360
+    },
+    "mainWindowComment": {
+        "contentMargin": "主窗口内容边距",
+        "leftPanelWidth": "左侧节点面板默认宽度",
+        "nodeCategoryBackground": "节点分类列背景色（左）",
+        "nodeCategoryListWidth": "节点分类列宽度",
+        "nodeCategorySelectedBackground": "节点分类选中背景（左轻）",
+        "nodeCategorySelectedText": "节点分类选中文字颜色",
+        "nodeCategoryText": "节点分类文字颜色",
+        "nodeEntryBackground": "节点条目列背景色（右）",
+        "nodeEntrySelectedBackground": "节点条目选中背景（右重）",
+        "nodeEntrySelectedText": "节点条目选中文字颜色",
+        "nodeEntryText": "节点条目文字颜色",
+        "rightPanelWidth": "右侧画布面板默认宽度",
+        "splitterHandleWidth": "左右分割条宽度",
+        "titleBarSearchIconPath": "标题栏搜索图标路径",
+        "titleBarSearchPlaceholder": "标题栏搜索框占位文案",
+        "titleBarSearchWidth": "标题栏搜索框宽度"
     },
     "theme": {
         "accentColor": "#3d8bfd",

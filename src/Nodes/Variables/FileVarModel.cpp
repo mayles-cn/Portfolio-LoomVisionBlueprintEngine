@@ -9,11 +9,11 @@ FileVarModel::~FileVarModel() {
 }
 
 QString FileVarModel::caption() const {
-    return "File";
+    return QStringLiteral("文件");
 }
 
 QString FileVarModel::name() const {
-    return "File";
+    return QStringLiteral("文件");
 }
 
 unsigned FileVarModel::nPorts(QtNodes::PortType portType) const {

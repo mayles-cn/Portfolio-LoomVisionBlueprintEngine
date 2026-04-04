@@ -9,11 +9,11 @@ RectangleModel::~RectangleModel() {
 }
 
 QString RectangleModel::caption() const {
-    return QStringLiteral("Rectangle");
+    return QStringLiteral("矩形");
 }
 
 QString RectangleModel::name() const {
-    return QStringLiteral("Rectangle");
+    return QStringLiteral("矩形");
 }
 
 unsigned RectangleModel::nPorts(QtNodes::PortType portType) const {

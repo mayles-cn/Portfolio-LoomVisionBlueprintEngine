@@ -35,10 +35,10 @@ add_subdirectory(3rdparty/nodeeditor)
 add_executable(LoomVisionBlueprintEngine
         resources/images/images.qrc
         src/main.cpp
-        src/Config/StyleSettings.cpp
-        src/Config/StyleSettings.h
-        src/Config/VersionInfo.cpp
-        src/Config/VersionInfo.h
+        src/StyleSettings.cpp
+        src/StyleSettings.h
+        src/VersionInfo.cpp
+        src/VersionInfo.h
         src/Dialogs/CanvasSettingsDialog.cpp
         src/Dialogs/CanvasSettingsDialog.h
         src/Dialogs/FontSettingsDialog.cpp

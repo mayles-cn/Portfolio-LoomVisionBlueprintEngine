@@ -1,62 +1,167 @@
 #include "DragableTreeOfNodes.h"
-#include <QtNodes/internal/NodeDelegateModelRegistry.hpp>
-#include <QMimeData>
-#include <QDrag>
-#include <QPainter>
+#include "StyleSettings.h"
 
-DragableTreeOfNodes::DragableTreeOfNodes(QWidget* parent) : QTreeWidget(parent) {
-    setDragEnabled(true);
-    setSelectionMode(QAbstractItemView::SingleSelection);
+#include <QDrag>
+#include <QHBoxLayout>
+#include <QListWidget>
+#include <QMimeData>
+#include <QPainter>
+#include <QtNodes/internal/NodeDelegateModelRegistry.hpp>
+
+namespace {
+
+class NodePaletteList final : public QListWidget {
+public:
+    explicit NodePaletteList(QWidget* parent = nullptr)
+        : QListWidget(parent)
+    {
+        setDragEnabled(true);
+        setSelectionMode(QAbstractItemView::SingleSelection);
+        setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+        setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setFrameShape(QFrame::NoFrame);
+    }
+
+protected:
+    void startDrag(Qt::DropActions supportedActions) override
+    {
+        QListWidgetItem* item = currentItem();
+        if (!item) {
+            return;
+        }
+
+        const QString nodeName = item->data(Qt::UserRole).toString().trimmed();
+        if (nodeName.isEmpty()) {
+            return;
+        }
+
+        auto* mimeData = new QMimeData();
+        mimeData->setText(nodeName);
+
+        auto* drag = new QDrag(this);
+        drag->setMimeData(mimeData);
+
+        const int horizontalPadding = 12;
+        const int verticalPadding = 6;
+        const QSize textSize = fontMetrics().size(Qt::TextSingleLine, nodeName);
+        QPixmap dragPixmap(textSize.width() + horizontalPadding * 2,
+                           textSize.height() + verticalPadding * 2);
+        dragPixmap.fill(Qt::transparent);
+
+        QPainter painter(&dragPixmap);
+        painter.setRenderHint(QPainter::Antialiasing, true);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(QColor(61, 139, 253, 220));
+        painter.drawRoundedRect(dragPixmap.rect().adjusted(0, 0, -1, -1), 8, 8);
+        painter.setPen(QColor("#ffffff"));
+        painter.drawText(dragPixmap.rect(), Qt::AlignCenter, nodeName);
+        painter.end();
+
+        drag->setPixmap(dragPixmap);
+        drag->setHotSpot(QPoint(dragPixmap.width() / 2, dragPixmap.height() / 2));
+        drag->exec(supportedActions);
+    }
+};
+
+} // namespace
+
+DragableTreeOfNodes::DragableTreeOfNodes(QWidget* parent)
+    : QWidget(parent)
+{
+    const auto& style = AppStyle::current();
+
+    setObjectName("nodesLibraryWidget");
+
+    auto* rootLayout = new QHBoxLayout(this);
+    rootLayout->setContentsMargins(0, 0, 0, 0);
+    rootLayout->setSpacing(12);
+
+    m_groupList = new QListWidget(this);
+    m_groupList->setObjectName("nodesCategoryList");
+    m_groupList->setSelectionMode(QAbstractItemView::SingleSelection);
+    m_groupList->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+    m_groupList->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_groupList->setFrameShape(QFrame::NoFrame);
+    m_groupList->setFixedWidth(style.nodeCategoryListWidth);
+    rootLayout->addWidget(m_groupList);
+
+    auto* rightPanel = new QWidget(this);
+    auto* rightPanelLayout = new QVBoxLayout(rightPanel);
+    rightPanelLayout->setContentsMargins(0, 0, 0, 0);
+    rightPanelLayout->setSpacing(0);
+
+    m_nodeList = new NodePaletteList(rightPanel);
+    m_nodeList->setObjectName("nodesEntryList");
+    rightPanelLayout->addWidget(m_nodeList, 1);
+
+    rootLayout->addWidget(rightPanel, 1);
+
+    connect(m_groupList,
+            &QListWidget::currentItemChanged,
+            this,
+            [this](QListWidgetItem* current, QListWidgetItem*) {
+        if (!current) {
+            m_nodeList->clear();
+            return;
+        }
+        showGroup(current->data(Qt::UserRole).toString());
+    });
 }
 
 DragableTreeOfNodes::~DragableTreeOfNodes() = default;
 
-void DragableTreeOfNodes::fillTreeWidget(const std::shared_ptr<QtNodes::NodeDelegateModelRegistry>& registers) {
+void DragableTreeOfNodes::fillTreeWidget(
+    const std::shared_ptr<QtNodes::NodeDelegateModelRegistry>& registers)
+{
+    m_mapGroupNames.clear();
+    m_groupList->clear();
+    m_nodeList->clear();
+
     const auto mapRegister = registers->registeredModelsCategoryAssociation();
-    // print the categories from map
     for (auto it = mapRegister.begin(); it != mapRegister.end(); ++it) {
         const QString group = it->second;
         const QString name = it->first;
         m_mapGroupNames[group].append(name);
     }
-    // now sort the names
-    for (auto it = m_mapGroupNames.begin(); it != m_mapGroupNames.end(); ++it) {
-        it.value().sort();
-    }
-    for (auto it = m_mapGroupNames.begin(); it != m_mapGroupNames.end(); ++it) {
-        QTreeWidgetItem* parent = new QTreeWidgetItem(this);
-        parent->setText(0, it.key());
-        for (auto name: it.value()) {
-            auto child = new QTreeWidgetItem(parent);
-            child->setText(1, name);
-        }
+
+    QStringList groups = m_mapGroupNames.keys();
+    groups.sort(Qt::CaseInsensitive);
+    for (const QString& group : groups) {
+        QStringList& names = m_mapGroupNames[group];
+        names.removeDuplicates();
+        names.sort(Qt::CaseInsensitive);
+
+        auto* groupItem = new QListWidgetItem(group, m_groupList);
+        groupItem->setData(Qt::UserRole, group);
     }
 
-    // show all the items
-    expandAll();
-    // resize columns to contents
-    resizeColumnToContents(0);
-    resizeColumnToContents(1);
+    if (!groups.isEmpty()) {
+        m_groupList->setCurrentRow(0);
+        showGroup(groups.first());
+    }
 }
 
-void DragableTreeOfNodes::startDrag(Qt::DropActions supportedActions) {
-    // only the childs nodes with the name filled will be dragged
-    if (!currentItem() || currentItem()->text(1).isEmpty()) {
+int DragableTreeOfNodes::topLevelItemCount() const
+{
+    return m_mapGroupNames.size();
+}
+
+void DragableTreeOfNodes::showGroup(const QString& groupName)
+{
+    m_nodeList->clear();
+
+    const auto it = m_mapGroupNames.constFind(groupName);
+    if (it == m_mapGroupNames.constEnd()) {
         return;
     }
-    const QString name = currentItem()->text(1);
-    QMimeData* mimeData = new QMimeData;
-    mimeData->setText(name);
-    // create a drag object
-    QDrag* drag = new QDrag(this);
-    drag->setMimeData(mimeData);
-    // Create a pixmap to display the text being dragged
-    QPixmap pixmap(100, 30); // Adjust size as needed
-    pixmap.fill(Qt::white); // Background color
-    QPainter painter(&pixmap);
-    painter.setPen(Qt::black); // Text color
-    painter.drawText(pixmap.rect(), Qt::AlignCenter, name); // Draw the text on the pixmap
-    drag->setPixmap(pixmap);
 
-    drag->exec(supportedActions);
+    for (const QString& nodeName : it.value()) {
+        auto* item = new QListWidgetItem(nodeName, m_nodeList);
+        item->setData(Qt::UserRole, nodeName);
+        item->setToolTip(nodeName);
+    }
+
+    if (m_nodeList->count() > 0) {
+        m_nodeList->setCurrentRow(0);
+    }
 }

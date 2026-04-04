@@ -5,7 +5,7 @@
 #include <functional>
 #include <vector>
 
-#include "Config/StyleSettings.h"
+#include "StyleSettings.h"
 
 class QFormLayout;
 class QPushButton;

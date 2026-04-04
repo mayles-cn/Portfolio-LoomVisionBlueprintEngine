@@ -3,11 +3,11 @@
 #include <QPushButton>
 
 QString CaptureModel::caption() const {
-    return QString("Capture");
+    return QStringLiteral("抓帧");
 }
 
 QString CaptureModel::name() const {
-    return QString("Capture");
+    return QStringLiteral("抓帧");
 }
 
 unsigned CaptureModel::nPorts(QtNodes::PortType portType) const {

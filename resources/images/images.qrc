@@ -3,5 +3,6 @@
         <file alias="logo.png">logo.png</file>
         <file alias="exit.png">exit.png</file>
         <file alias="minus.png">minus.png</file>
+        <file alias="find.png">find.png</file>
     </qresource>
 </RCC>

@@ -12,11 +12,11 @@ EqualizeHistModel::~EqualizeHistModel() {
 }
 
 QString EqualizeHistModel::caption() const {
-    return "Equalize Hist";
+    return QStringLiteral("直方图均衡");
 }
 
 QString EqualizeHistModel::name() const {
-    return "Equalize Hist";
+    return QStringLiteral("直方图均衡");
 }
 
 unsigned EqualizeHistModel::nPorts(QtNodes::PortType portType) const {
@@ -58,7 +58,7 @@ QWidget* EqualizeHistModel::embeddedWidget() {
 QString EqualizeHistModel::portCaption(QtNodes::PortType portType, QtNodes::PortIndex portIndex) const {
     switch (portType) {
         case QtNodes::PortType::In:
-            return QStringLiteral("Image 8-bit");
+            return QStringLiteral("8位图像");
         default:
             break;
     }

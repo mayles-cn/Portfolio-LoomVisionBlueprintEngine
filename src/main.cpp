@@ -4,8 +4,8 @@
 #include <QIcon>
 #include <memory>
 
-#include "Config/StyleSettings.h"
-#include "Config/VersionInfo.h"
+#include "StyleSettings.h"
+#include "VersionInfo.h"
 #include "MainWindow.h"
 #include "CustomWidgets/StartupWindow.h"
 

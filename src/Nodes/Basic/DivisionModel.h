@@ -11,7 +11,7 @@ public:
     }
 
 public:
-    QString caption() const override { return QStringLiteral("Division"); }
+    QString caption() const override { return QStringLiteral("除法"); }
 
     bool portCaptionVisible(QtNodes::PortType portType, QtNodes::PortIndex portIndex) const override {
         Q_UNUSED(portType);
@@ -23,13 +23,13 @@ public:
         switch (portType) {
             case QtNodes::PortType::In:
                 if (portIndex == 0)
-                    return QStringLiteral("Dividend");
+                    return QStringLiteral("被除数");
                 else if (portIndex == 1)
-                    return QStringLiteral("Divisor");
+                    return QStringLiteral("除数");
                 break;
 
             case QtNodes::PortType::Out:
-                return QStringLiteral("Result");
+                return QStringLiteral("结果");
 
             default:
                 break;
@@ -37,7 +37,7 @@ public:
         return QString();
     }
 
-    QString name() const override { return QStringLiteral("Division"); }
+    QString name() const override { return QStringLiteral("除法"); }
 
 private:
     const QMap<QMetaType::Type, QSet<QMetaType::Type>> _allowedTypes = {

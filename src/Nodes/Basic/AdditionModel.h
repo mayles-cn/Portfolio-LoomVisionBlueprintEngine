@@ -8,9 +8,9 @@ public:
     ~AdditionModel() override = default;
 
 public:
-    QString caption() const override { return QStringLiteral("Addition"); }
+    QString caption() const override { return QStringLiteral("加法"); }
 
-    QString name() const override { return QStringLiteral("Addition"); }
+    QString name() const override { return QStringLiteral("加法"); }
 
 private:
 

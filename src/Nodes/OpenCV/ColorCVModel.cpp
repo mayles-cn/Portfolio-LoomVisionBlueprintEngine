@@ -13,11 +13,11 @@ ColorCVModel::~ColorCVModel() {
 }
 
 QString ColorCVModel::caption() const {
-    return "Color OpenCV";
+    return QStringLiteral("颜色空间转换");
 }
 
 QString ColorCVModel::name() const {
-    return "Color OpenCV";
+    return QStringLiteral("颜色空间转换");
 }
 
 unsigned ColorCVModel::nPorts(QtNodes::PortType portType) const {

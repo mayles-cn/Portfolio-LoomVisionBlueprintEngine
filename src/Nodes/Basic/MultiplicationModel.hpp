@@ -11,9 +11,9 @@ public:
     virtual ~MultiplicationModel() override {}
 
 public:
-    QString caption() const override { return QStringLiteral("Multiplication"); }
+    QString caption() const override { return QStringLiteral("乘法"); }
 
-    QString name() const override { return QStringLiteral("Multiplication"); }
+    QString name() const override { return QStringLiteral("乘法"); }
 
 private:
     const QMap<QMetaType::Type, QSet<QMetaType::Type>> _allowedTypes = {

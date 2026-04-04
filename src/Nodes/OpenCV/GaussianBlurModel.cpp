@@ -18,11 +18,11 @@ GaussianBlurModel::~GaussianBlurModel() {
 }
 
 QString GaussianBlurModel::caption() const {
-    return "Gaussian Blur";
+    return QStringLiteral("高斯模糊");
 }
 
 QString GaussianBlurModel::name() const {
-    return "Gaussian Blur";
+    return QStringLiteral("高斯模糊");
 }
 
 unsigned GaussianBlurModel::nPorts(QtNodes::PortType portType) const {

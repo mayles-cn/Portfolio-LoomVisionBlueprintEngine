@@ -1,6 +1,6 @@
 #include "StartupWindow.h"
 
-#include "Config/VersionInfo.h"
+#include "VersionInfo.h"
 
 #include <QEasingCurve>
 #include <QHBoxLayout>

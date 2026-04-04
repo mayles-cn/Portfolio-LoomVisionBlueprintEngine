@@ -1,13 +1,18 @@
 #ifndef DRAGABLETREEOFNODES_H
 #define DRAGABLETREEOFNODES_H
 
-#include <QTreeWidget>
+#include <QMap>
+#include <QStringList>
+#include <QWidget>
+#include <memory>
 
 namespace QtNodes {
     class NodeDelegateModelRegistry;
 }
 
-class DragableTreeOfNodes final : public QTreeWidget {
+class QListWidget;
+
+class DragableTreeOfNodes final : public QWidget {
     Q_OBJECT
 
 public:
@@ -18,10 +23,14 @@ public:
     void fillTreeWidget(const std::shared_ptr<QtNodes::NodeDelegateModelRegistry>& registers);
 
     QMap<QString, QStringList> getMapGroupNames() const { return m_mapGroupNames; }
+    int topLevelItemCount() const;
 
-protected:
-    void startDrag(Qt::DropActions supportedActions) override;
 private:
+    void showGroup(const QString& groupName);
+
+private:
+    QListWidget* m_groupList = nullptr;
+    QListWidget* m_nodeList = nullptr;
     QMap<QString, QStringList> m_mapGroupNames;
 };
 
