@@ -3,7 +3,10 @@
 #include <iostream>
 
 #include <QtCore/QObject>
+#include <QtCore/QStringList>
 #include <QtWidgets/QLabel>
+#include <QtWidgets/QPushButton>
+#include <QtWidgets/QWidget>
 
 #include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QtNodes/internal/NodeDelegateModelRegistry.hpp>
@@ -35,7 +38,7 @@ public:
 
     void setInData(std::shared_ptr<QtNodes::NodeData>, QtNodes::PortIndex const portIndex) override {}
 
-    QWidget *embeddedWidget() override { return _label; }
+    QWidget *embeddedWidget() override;
 
     bool resizable() const override { return true; }
 
@@ -47,10 +50,26 @@ protected:
     bool eventFilter(QObject *object, QEvent *event) override;
 
 private:
-    void loadImage();
+    void loadImageAt(int index);
+    void refreshMeta();
+    QStringList collectImagesInDir(const QString& dirPath) const;
+    void chooseSingleImage();
+    void chooseDirectoryImages();
+    void showPreviousImage();
+    void showNextImage();
 
 private:
-    QLabel *_label;
+    QWidget* m_widget = nullptr;
+    QLabel* m_previewLabel = nullptr;
+    QLabel* m_nameLabel = nullptr;
+    QLabel* m_countLabel = nullptr;
+    QLabel* m_indexLabel = nullptr;
+    QPushButton* m_openFileButton = nullptr;
+    QPushButton* m_openDirButton = nullptr;
+    QPushButton* m_prevButton = nullptr;
+    QPushButton* m_nextButton = nullptr;
+    QStringList m_imagePaths;
+    int m_currentIndex = -1;
 
     QString m_path;
     std::shared_ptr<ImageData> m_outImageData;

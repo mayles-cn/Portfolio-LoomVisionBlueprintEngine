@@ -724,7 +724,7 @@ void apply(QApplication& app, const Settings& settings)
         QListWidget#nodesCategoryList::item {
             color: %36;
             border: none;
-            border-radius: 10px;
+            border-radius: 0px;
             padding: 8px 10px;
             margin: 2px 0;
         }

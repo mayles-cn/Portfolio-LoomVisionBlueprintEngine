@@ -1,15 +1,14 @@
 #pragma once
 
-#include <iostream>
+#include <memory>
 
 #include <QtCore/QObject>
 #include <QtWidgets/QLabel>
 
 #include <QtNodes/internal/NodeDelegateModel.hpp>
-#include <QtNodes/internal/NodeDelegateModelRegistry.hpp>
-
 
 #include "Nodes/Data/ImageData.h"
+#include "Nodes/Data/VariantData.h"
 
 class ImageShowModel final : public QtNodes::NodeDelegateModel
 {
@@ -17,34 +16,28 @@ class ImageShowModel final : public QtNodes::NodeDelegateModel
 
 public:
     ImageShowModel();
-
     ~ImageShowModel() override = default;
 
-public:
     QString caption() const override { return QStringLiteral("结果预览"); }
-
     QString name() const override { return QStringLiteral("结果预览"); }
 
-public:
-    virtual QString modelName() const { return QStringLiteral("预览图像"); }
-
     unsigned int nPorts(QtNodes::PortType portType) const override;
-
     QtNodes::NodeDataType dataType(QtNodes::PortType portType, QtNodes::PortIndex portIndex) const override;
 
     std::shared_ptr<QtNodes::NodeData> outData(QtNodes::PortIndex port) override;
-
     void setInData(std::shared_ptr<QtNodes::NodeData> nodeData, QtNodes::PortIndex port) override;
 
-    QWidget *embeddedWidget() override { return _label; }
-
+    QWidget* embeddedWidget() override { return m_label; }
     bool resizable() const override { return true; }
 
 protected:
-    bool eventFilter(QObject *object, QEvent *event) override;
+    bool eventFilter(QObject* object, QEvent* event) override;
 
 private:
-    QLabel *_label;
+    void updatePreview();
 
-    std::weak_ptr<ImageData> m_outData;
+private:
+    QLabel* m_label = nullptr;
+    std::weak_ptr<ImageData> m_imageData;
+    std::weak_ptr<VariantData> m_variantData;
 };

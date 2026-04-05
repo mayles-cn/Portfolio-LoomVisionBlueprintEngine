@@ -16,7 +16,7 @@
         "application": {
             "family": "Microsoft YaHei",
             "italic": false,
-            "pointSize": 10,
+            "pointSize": 8,
             "weight": 400
         },
         "menu": {
@@ -39,7 +39,7 @@
         }
     },
     "metrics": {
-        "menuBarHeight": 24,
+        "menuBarHeight": 20,
         "titleBarButtonHeight": 24,
         "titleBarButtonWidth": 32,
         "titleBarHeight": 30,
@@ -84,7 +84,7 @@
         "splitterHandleWidth": 6,
         "titleBarSearchIconPath": ":/images/find.png",
         "titleBarSearchPlaceholder": "搜索节点 / 功能",
-        "titleBarSearchWidth": 360
+        "titleBarSearchWidth": 460
     },
     "mainWindowComment": {
         "contentMargin": "主窗口内容边距",

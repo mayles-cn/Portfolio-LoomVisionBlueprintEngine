@@ -51,14 +51,16 @@ void SizeVarModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData, const 
     const auto lockSize = m_inSizeData.lock();
     if (lockSize && lockSize->metaType() == QMetaType::QSize){
         setOutSize(lockSize->variant().toSize());
-        // disable the spinboxes
-        m_ui->sb_width->setEnabled(false);
-        m_ui->sb_height->setEnabled(false);
+        if (m_ui) {
+            m_ui->sb_width->setEnabled(false);
+            m_ui->sb_height->setEnabled(false);
+        }
     } else {
         setOutSize(m_outSize);
-        // enable the spinboxes
-        m_ui->sb_width->setEnabled(true);
-        m_ui->sb_height->setEnabled(true);
+        if (m_ui) {
+            m_ui->sb_width->setEnabled(true);
+            m_ui->sb_height->setEnabled(true);
+        }
     }
 }
 
@@ -108,16 +110,16 @@ void SizeVarModel::load(QJsonObject const& jsonObj) {
 }
 
 void SizeVarModel::setOutSize(const QSize& size) {
-    // updates the size from incoming data
     m_outSize = size;
     m_outSizeData = std::make_shared<VariantData>(m_outSize);
     m_outWidthData = std::make_shared<VariantData>(m_outSize.width());
     m_outHeightData = std::make_shared<VariantData>(m_outSize.height());
-    // block signals to avoid infinite loop
-    QSignalBlocker blocker(m_ui->sb_width);
-    QSignalBlocker blocker2(m_ui->sb_height);
-    m_ui->sb_width->setValue(m_outSize.width());
-    m_ui->sb_height->setValue(m_outSize.height());
+    if (m_ui) {
+        QSignalBlocker blocker(m_ui->sb_width);
+        QSignalBlocker blocker2(m_ui->sb_height);
+        m_ui->sb_width->setValue(m_outSize.width());
+        m_ui->sb_height->setValue(m_outSize.height());
+    }
 
     emit dataUpdated(0);
     emit dataUpdated(1);

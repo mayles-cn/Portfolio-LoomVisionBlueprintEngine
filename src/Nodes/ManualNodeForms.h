@@ -246,6 +246,12 @@ public:
 class ImageInfoForm {
 public:
     QLineEdit* le_format = nullptr;
+    QLineEdit* le_size = nullptr;
+    QLineEdit* le_depth = nullptr;
+    QLineEdit* le_channels = nullptr;
+    QLineEdit* le_bytesPerLine = nullptr;
+    QLineEdit* le_totalBytes = nullptr;
+    QLineEdit* le_colorSpace = nullptr;
     CheckBoxReadOnly* cb_isGrayScale = nullptr;
     CheckBoxReadOnly* cb_isNull = nullptr;
     CheckBoxReadOnly* cb_hasAlpha = nullptr;
@@ -258,18 +264,48 @@ public:
         le_format->setReadOnly(true);
         layout->addWidget(le_format, 0, 1);
 
-        layout->addWidget(detail::makeLabel(QStringLiteral("Is Null"), parent), 1, 0);
+        layout->addWidget(detail::makeLabel(QStringLiteral("Size"), parent), 1, 0);
+        le_size = new QLineEdit(parent);
+        le_size->setReadOnly(true);
+        layout->addWidget(le_size, 1, 1);
+
+        layout->addWidget(detail::makeLabel(QStringLiteral("Depth(bits/pixel)"), parent), 2, 0);
+        le_depth = new QLineEdit(parent);
+        le_depth->setReadOnly(true);
+        layout->addWidget(le_depth, 2, 1);
+
+        layout->addWidget(detail::makeLabel(QStringLiteral("Channels"), parent), 3, 0);
+        le_channels = new QLineEdit(parent);
+        le_channels->setReadOnly(true);
+        layout->addWidget(le_channels, 3, 1);
+
+        layout->addWidget(detail::makeLabel(QStringLiteral("Bytes/Line"), parent), 4, 0);
+        le_bytesPerLine = new QLineEdit(parent);
+        le_bytesPerLine->setReadOnly(true);
+        layout->addWidget(le_bytesPerLine, 4, 1);
+
+        layout->addWidget(detail::makeLabel(QStringLiteral("Total Bytes"), parent), 5, 0);
+        le_totalBytes = new QLineEdit(parent);
+        le_totalBytes->setReadOnly(true);
+        layout->addWidget(le_totalBytes, 5, 1);
+
+        layout->addWidget(detail::makeLabel(QStringLiteral("Color Space"), parent), 6, 0);
+        le_colorSpace = new QLineEdit(parent);
+        le_colorSpace->setReadOnly(true);
+        layout->addWidget(le_colorSpace, 6, 1);
+
+        layout->addWidget(detail::makeLabel(QStringLiteral("Is Null"), parent), 7, 0);
         cb_isNull = detail::makeReadOnlyCheckBox(QString(), parent);
         cb_isNull->setFocusPolicy(Qt::StrongFocus);
-        layout->addWidget(cb_isNull, 1, 1);
+        layout->addWidget(cb_isNull, 7, 1);
 
-        layout->addWidget(detail::makeLabel(QStringLiteral("Is Grayscale"), parent), 2, 0);
+        layout->addWidget(detail::makeLabel(QStringLiteral("Is Grayscale"), parent), 8, 0);
         cb_isGrayScale = detail::makeReadOnlyCheckBox(QString(), parent);
-        layout->addWidget(cb_isGrayScale, 2, 1);
+        layout->addWidget(cb_isGrayScale, 8, 1);
 
-        layout->addWidget(detail::makeLabel(QStringLiteral("Has Alpha channel"), parent), 3, 0);
+        layout->addWidget(detail::makeLabel(QStringLiteral("Has Alpha channel"), parent), 9, 0);
         cb_hasAlpha = detail::makeReadOnlyCheckBox(QString(), parent);
-        layout->addWidget(cb_hasAlpha, 3, 1);
+        layout->addWidget(cb_hasAlpha, 9, 1);
     }
 };
 

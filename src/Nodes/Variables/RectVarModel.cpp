@@ -1,10 +1,8 @@
 #include "RectVarModel.h"
 
-RectVarModel::RectVarModel() {
-}
+#include <QtWidgets/QLabel>
 
-RectVarModel::~RectVarModel() {
-}
+RectVarModel::RectVarModel() = default;
 
 QString RectVarModel::caption() const {
     return QStringLiteral("矩形集合变量");
@@ -14,167 +12,109 @@ QString RectVarModel::name() const {
     return QStringLiteral("矩形集合变量");
 }
 
-unsigned RectVarModel::nPorts(QtNodes::PortType portType) const {
+unsigned RectVarModel::nPorts(const QtNodes::PortType portType) const {
     switch (portType) {
         case QtNodes::PortType::In:
             return 2;
         case QtNodes::PortType::Out:
-            return m_outRectsDataList.size() + 1;
-            return m_outRectsData ? m_outRectsData->rects().size() : 0;
+            return 2;
         default:
             return 0;
     }
 }
 
-QtNodes::NodeDataType RectVarModel::dataType(QtNodes::PortType portType, QtNodes::PortIndex portIndex) const {
+QtNodes::NodeDataType RectVarModel::dataType(const QtNodes::PortType portType,
+                                             const QtNodes::PortIndex portIndex) const {
     switch (portType) {
         case QtNodes::PortType::In:
-            switch (portIndex) {
-                case 0:
-                    return RectsData().type();
-                case 1:
-                    return RectData().type();
-                default:
-                    return VariantData().type();
-            }
+            return portIndex == 0 ? RectsData().type() : RectData().type();
         case QtNodes::PortType::Out:
-            switch (portIndex) {
-                case 0:
-                    return RectsData().type();
-                default:
-                    return RectData().type();
-            }
+            return portIndex == 0 ? RectsData().type() : RectData().type();
         default:
             return VariantData().type();
     }
 }
 
-void RectVarModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData, const QtNodes::PortIndex portIndex) {
-    switch (portIndex) {
-        case 0: {
-            // detect in the map which value is expired and update it inserting the new value
-            for (auto it = m_inVRectsDataMap.begin(); it != m_inVRectsDataMap.end(); ++it) {
-                if (it.value().expired()) {
-                    m_inVRectsDataMap.insert(it.key(), std::dynamic_pointer_cast<RectsData>(nodeData));
-                    break;
-                }
-            }
-        }
-        break;
-        case 1: {
-            // detect in the map which value is expired and update it
-            for (auto it = m_inRectDataMap.begin(); it != m_inRectDataMap.end(); ++it) {
-                if (it.value().expired()) {
-                    const int key = it.key();
-                    const auto lock = std::dynamic_pointer_cast<RectData>(nodeData);
-                    if (lock) {
-                        m_inRectDataMap.insert(key, lock);
-                    }
-                    break;
-                }
-            }
-        }
-        default:
-            break;
+void RectVarModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData,
+                             const QtNodes::PortIndex portIndex) {
+    if (portIndex == 0) {
+        m_rectsIn = std::dynamic_pointer_cast<RectsData>(nodeData);
+    } else if (portIndex == 1) {
+        m_rectIn = std::dynamic_pointer_cast<RectData>(nodeData);
     }
-    updateRect();
+
+    recomputeOutputs();
 }
 
 std::shared_ptr<QtNodes::NodeData> RectVarModel::outData(const QtNodes::PortIndex port) {
-    switch (port) {
-        case 0:
-            return m_outRectsData;
-        default:
-            return m_outRectsDataList.at(port - 1);
+    if (port == 0) {
+        return m_rectsOut;
     }
+    if (port == 1) {
+        return m_rectOut;
+    }
+    return nullptr;
 }
 
 QWidget* RectVarModel::embeddedWidget() {
     if (!m_widget) {
+        m_infoLabel = new QLabel(QStringLiteral("集合: 0 | 当前: 无"));
+        m_widget = m_infoLabel;
     }
     return m_widget;
 }
 
-QString RectVarModel::portCaption(QtNodes::PortType port, QtNodes::PortIndex port_index) const {
+QString RectVarModel::portCaption(const QtNodes::PortType port, const QtNodes::PortIndex port_index) const {
     switch (port) {
         case QtNodes::PortType::In:
-            switch (port_index) {
-                case 0:
-                    return QStringLiteral("矩形集合");
-                default:
-                    return QStringLiteral("矩形");
-            }
+            return port_index == 0 ? QStringLiteral("输入集合") : QStringLiteral("输入矩形");
         case QtNodes::PortType::Out:
-            switch (port_index) {
-                case 0:
-                    return QStringLiteral("矩形集合");
-                default:
-                    return QStringLiteral("矩形");
-            }
+            return port_index == 0 ? QStringLiteral("输出集合") : QStringLiteral("输出矩形");
         default:
-            return NodeDelegateModel::portCaption(port, port_index);
+            return QString();
     }
 }
 
-
-QtNodes::ConnectionPolicy RectVarModel::portConnectionPolicy(QtNodes::PortType port,
-                                                             QtNodes::PortIndex port_index) const {
-    return QtNodes::ConnectionPolicy::Many;
+QtNodes::ConnectionPolicy RectVarModel::portConnectionPolicy(QtNodes::PortType,
+                                                             QtNodes::PortIndex) const {
+    return QtNodes::ConnectionPolicy::One;
 }
 
-void RectVarModel::updateRect() {
-    QList<QRect> rects;
-    // take all the inVRectsData and inRectData and create a new m_outRectsData
-    for (auto it = m_inVRectsDataMap.begin(); it != m_inVRectsDataMap.end(); ++it) {
-        if (const auto lock = it.value().lock()) {
-            rects.append(lock->rects());
+void RectVarModel::recomputeOutputs()
+{
+    QList<QRect> merged;
+
+    if (const auto rectsLock = m_rectsIn.lock()) {
+        merged.append(rectsLock->rects());
+    }
+
+    if (const auto rectLock = m_rectIn.lock()) {
+        merged.append(rectLock->rect());
+    }
+
+    if (!merged.isEmpty()) {
+        m_rectsOut = std::make_shared<RectsData>(merged);
+        m_rectOut = std::make_shared<RectData>(merged.first());
+    } else {
+        m_rectsOut.reset();
+        m_rectOut.reset();
+    }
+
+    if (m_infoLabel) {
+        if (merged.isEmpty()) {
+            m_infoLabel->setText(QStringLiteral("集合: 0 | 当前: 无"));
+        } else {
+            const QRect r = merged.first();
+            m_infoLabel->setText(
+                QStringLiteral("集合: %1 | 当前: (%2,%3,%4,%5)")
+                    .arg(merged.size())
+                    .arg(r.x())
+                    .arg(r.y())
+                    .arg(r.width())
+                    .arg(r.height()));
         }
     }
-    // take all the inRectData and append it to the list
-    for (auto it = m_inRectDataMap.begin(); it != m_inRectDataMap.end(); ++it) {
-        if (const auto lock = it.value().lock()) {
-            rects.append(lock->rect());
-        }
-    }
-    m_outRectsDataList.clear();
-    m_outRectsData.reset();
-    if (!rects.isEmpty()) {
-        m_outRectsData = std::make_shared<RectsData>(rects);
-        for (const auto& rect: rects) {
-            m_outRectsDataList.append(std::make_shared<RectData>(rect));
-        }
-    }
-    // debug the outRectsData count and the outRectsDataList count
-    //qDebug() << "RectVarModel::updateRect outRectsData count: " << m_outRectsDataList.size();
-    //qDebug() << "RectVarModel::updateRect outRectsDataList count: " << m_outRectsDataList.size();
 
-    // for each out node, emit dataUpdated
-    for (int i = 0; i < nPorts(QtNodes::PortType::Out); ++i) {
-        emit dataUpdated(i);
-    }
-}
-
-void RectVarModel::inputConnectionDeleted(QtNodes::ConnectionId const& connection_id) {
-    //qDebug() << "RectVarModel::inputConnectionDeleted connection_id in: " << connection_id.inNodeId;
-    //qDebug() << "RectVarModel::inputConnectionDeleted connection_id out: " << connection_id.outNodeId;
-    if (connection_id.inPortIndex == 0) {
-        m_inVRectsDataMap.remove(connection_id.outNodeId);
-    } else if (connection_id.inPortIndex == 1) {
-        m_inRectDataMap.remove(connection_id.outNodeId);
-    }
-}
-
-void RectVarModel::inputConnectionCreated(QtNodes::ConnectionId const& connection_id) {
-    //qDebug() << "RectVarModel::inputConnectionCreated IN nodeID: " << connection_id.inNodeId;
-    //qDebug() << "RectVarModel::inputConnectionCreated IN port index: " << connection_id.inPortIndex;
-    //qDebug() << "RectVarModel::inputConnectionCreated OUT nodeID: " << connection_id.outNodeId;
-    //qDebug() << "RectVarModel::inputConnectionCreated OUT port index: " << connection_id.outPortIndex;
-    //qDebug() << "----------";
-    // insert the outNodeID in the map m_inRectsData
-    // the inNodeId is the port of the current node, where the connection is created
-    if (connection_id.inPortIndex == 0) {
-        m_inVRectsDataMap.insert(connection_id.outNodeId, std::weak_ptr<RectsData>());
-    } else if (connection_id.inPortIndex == 1) {
-        m_inRectDataMap.insert(connection_id.outNodeId, std::weak_ptr<RectData>());
-    }
+    emit dataUpdated(0);
+    emit dataUpdated(1);
 }

@@ -77,6 +77,9 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/Data/ImageFormatData.h
         src/Nodes/Data/LinesSegmentData.h
         src/Nodes/Data/RectsData.h
+        src/Nodes/Data/PointsData.h
+        src/Nodes/Data/ContoursData.h
+        src/Nodes/Data/FeatureVectorData.h
         src/Nodes/Data/VariantData.h
         src/Nodes/Images/DrawLinesModel.cpp
         src/Nodes/Images/DrawLinesModel.h
@@ -84,6 +87,8 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/Images/DrawRectsModel.h
         src/Nodes/Images/ImageInfoModel.cpp
         src/Nodes/Images/ImageInfoModel.h
+        src/Nodes/Images/ResultExportModel.cpp
+        src/Nodes/Images/ResultExportModel.h
         src/Nodes/Images/ImageLoaderModel.cpp
         src/Nodes/Images/ImageLoaderModel.hpp
         src/Nodes/Images/ImageShowModel.cpp
@@ -98,8 +103,22 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/OpenCV/CascadeClassifierModel.h
         src/Nodes/OpenCV/ColorCVModel.cpp
         src/Nodes/OpenCV/ColorCVModel.h
+        src/Nodes/OpenCV/BinaryThresholdModel.cpp
+        src/Nodes/OpenCV/BinaryThresholdModel.h
+        src/Nodes/OpenCV/ColorThresholdSegmentationModel.cpp
+        src/Nodes/OpenCV/ColorThresholdSegmentationModel.h
+        src/Nodes/OpenCV/GammaCorrectionModel.cpp
+        src/Nodes/OpenCV/GammaCorrectionModel.h
         src/Nodes/OpenCV/DetectMultiScaleModel.cpp
         src/Nodes/OpenCV/DetectMultiScaleModel.h
+        src/Nodes/OpenCV/MorphologyModels.cpp
+        src/Nodes/OpenCV/MorphologyModels.h
+        src/Nodes/OpenCV/CornerDetectionModel.cpp
+        src/Nodes/OpenCV/CornerDetectionModel.h
+        src/Nodes/OpenCV/ContourExtractionModel.cpp
+        src/Nodes/OpenCV/ContourExtractionModel.h
+        src/Nodes/OpenCV/KeypointDescriptorModel.cpp
+        src/Nodes/OpenCV/KeypointDescriptorModel.h
         src/Nodes/OpenCV/EqualizeHistModel.cpp
         src/Nodes/OpenCV/EqualizeHistModel.h
         src/Nodes/OpenCV/GaussianBlurModel.cpp
@@ -114,6 +133,10 @@ add_executable(LoomVisionBlueprintEngine
         src/MainWindow.h
         src/Nodes/Variables/RectVarModel.cpp
         src/Nodes/Variables/RectVarModel.h
+        src/Nodes/Variables/ScalarVariableModel.cpp
+        src/Nodes/Variables/ScalarVariableModel.h
+        src/Nodes/Variables/StringVariableModel.cpp
+        src/Nodes/Variables/StringVariableModel.h
         src/Nodes/Data/PointData.h
         src/Nodes/Data/RectData.h
         src/Nodes/Images/ConvertImageToModel.cpp
@@ -130,7 +153,13 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/Video/CameraModel.h
         src/Nodes/Video/CaptureModel.cpp
         src/Nodes/Video/CaptureModel.h
+        src/Nodes/Video/VideoSourceInputModel.cpp
+        src/Nodes/Video/VideoSourceInputModel.h
+        src/Nodes/Video/ScreenSourceCaptureModel.cpp
+        src/Nodes/Video/ScreenSourceCaptureModel.h
         src/Nodes/Planned/PlannedPlaceholderModels.h
+        src/Nodes/Planned/ImplementedPlannedModels.h
+        src/Nodes/Planned/ImplementedPlannedModels.cpp
         src/CustomWidgets/DragableTreeOfNodes.cpp
         src/CustomWidgets/DragableTreeOfNodes.h
         src/CustomWidgets/DropGraphicsView.cpp
@@ -153,7 +182,7 @@ target_link_libraries(LoomVisionBlueprintEngine PRIVATE
 )
 
 if (WIN32)
-    target_link_libraries(LoomVisionBlueprintEngine PRIVATE dwmapi)
+    target_link_libraries(LoomVisionBlueprintEngine PRIVATE dwmapi d3d11 dxgi)
 endif ()
 
 # Windows 下补齐运行目录和部署步骤，方便直接从构建产物启动。

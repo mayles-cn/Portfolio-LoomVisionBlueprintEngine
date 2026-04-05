@@ -16,6 +16,7 @@ using QtNodes::PortIndex;
 using QtNodes::PortType;
 
 class QLineEdit;
+class QComboBox;
 
 /// The model dictates the number of inputs and outputs for the Node.
 /// In this example it has no logic.
@@ -54,9 +55,20 @@ public:
 private Q_SLOTS:
 
     void onTextEdited(QString const &string);
+    void onTypeChanged(int index);
 
 private:
-    std::shared_ptr<VariantData> m_number;
+    enum class NumberKind {
+        Int = 0,
+        Float = 1,
+        Double = 2
+    };
 
+    QVariant parseByKind(QString const& str, bool& ok) const;
+
+    std::shared_ptr<VariantData> m_number;
+    NumberKind m_kind = NumberKind::Double;
+
+    QComboBox* _typeCombo;
     QLineEdit *_lineEdit;
 };

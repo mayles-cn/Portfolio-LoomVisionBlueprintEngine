@@ -37,6 +37,8 @@ private:
     void updateData();
 
     static QString formatToString(QImage::Format format);
+    static int channelCount(QImage::Format format);
+    static QString colorSpaceString(const QImage& image);
 
 private:
     std::unique_ptr<Ui::ImageInfoForm> m_ui;
