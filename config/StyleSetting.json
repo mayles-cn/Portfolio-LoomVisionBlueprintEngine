@@ -25,10 +25,16 @@
             "pointSize": 10,
             "weight": 500
         },
+        "titleBar": {
+            "family": "Microsoft YaHei",
+            "italic": false,
+            "pointSize": 8,
+            "weight": 600
+        },
         "panelTitle": {
             "family": "Microsoft YaHei",
             "italic": false,
-            "pointSize": 4,
+            "pointSize": 8,
             "weight": 700
         },
         "statusBar": {
@@ -38,6 +44,13 @@
             "weight": 400
         }
     },
+    "fontsComment": {
+        "application": "应用全局字体（family/pointSize/weight/italic）",
+        "menu": "菜单字体（family/pointSize/weight/italic）",
+        "titleBar": "标题栏标题字体（family/pointSize/weight/italic）",
+        "panelTitle": "面板标题字体（family/pointSize/weight/italic）",
+        "statusBar": "状态栏字体（family/pointSize/weight/italic）"
+    },
     "metrics": {
         "menuBarHeight": 20,
         "titleBarButtonHeight": 24,
@@ -46,7 +59,19 @@
         "titleBarIconSize": 12,
         "toolBarButtonPadding": 2,
         "toolBarHeight": 28,
-        "toolBarIconSize": 12
+        "toolBarIconSize": 14,
+        "toolBarWidth": 30
+    },
+    "metricsComment": {
+        "titleBarHeight": "标题栏高度",
+        "titleBarButtonWidth": "标题栏按钮宽度",
+        "titleBarButtonHeight": "标题栏按钮高度",
+        "titleBarIconSize": "标题栏按钮图标尺寸",
+        "menuBarHeight": "菜单栏高度",
+        "toolBarHeight": "工具栏按钮高度",
+        "toolBarWidth": "左侧工具栏宽度",
+        "toolBarButtonPadding": "工具栏按钮内边距",
+        "toolBarIconSize": "工具栏图标尺寸"
     },
     "toolbarIconComment": {
         "top.centerScene": "顶部工具栏：场景居中",
@@ -59,14 +84,14 @@
         "top.undo": "顶部工具栏：撤销"
     },
     "toolbarIcons": {
-        "top.centerScene": ":/images/exit.png",
-        "top.fitAll": ":/images/exit.png",
-        "top.fitSelected": ":/images/exit.png",
-        "top.loadWorkflow": ":/images/exit.png",
-        "top.newWorkflow": ":/images/exit.png",
-        "top.redo": ":/images/exit.png",
-        "top.saveWorkflow": ":/images/exit.png",
-        "top.undo": ":/images/exit.png"
+        "top.centerScene": ":/images/changjing.png",
+        "top.fitAll": ":/images/quanlan.png",
+        "top.fitSelected": ":/images/xuanzhong.png",
+        "top.loadWorkflow": ":/images/open.png",
+        "top.newWorkflow": ":/images/new.png",
+        "top.redo": ":/images/chongzuo.png",
+        "top.saveWorkflow": ":/images/save.png",
+        "top.undo": ":/images/chexiao.png"
     },
     "mainWindow": {
         "contentMargin": 8,
@@ -121,5 +146,9 @@
         "tooltipBackground": "#21252b",
         "tooltipText": "#abb2bf",
         "windowBackground": "#282c34"
+    },
+    "themeComment": {
+        "titleBarBackground": "标题栏背景色",
+        "titleBarText": "标题栏标题文字颜色"
     }
 }

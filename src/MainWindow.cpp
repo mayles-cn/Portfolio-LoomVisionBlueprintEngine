@@ -3,20 +3,42 @@
 #include <QAction>
 #include <QActionGroup>
 #include <QApplication>
+#include <QCheckBox>
 #include <QColor>
+#include <QDesktopServices>
 #include <QDialog>
+#include <QDialogButtonBox>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QFormLayout>
 #include <QIcon>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QKeySequence>
+#include <QKeyEvent>
+#include <QLabel>
 #include <QMenu>
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QMouseEvent>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QPushButton>
+#include <QSaveFile>
+#include <QSpinBox>
+#include <QTextEdit>
+#include <QTextBrowser>
+#include <QPlainTextEdit>
+#include <QAbstractSpinBox>
+#include <QComboBox>
 #include <QShowEvent>
 #include <QSplitter>
 #include <QStatusBar>
 #include <QStringList>
 #include <QSysInfo>
 #include <QToolBar>
+#include <QUrl>
 #include <QVBoxLayout>
 #include <QWidget>
 
@@ -33,6 +55,7 @@
 #include <QtNodes/internal/DataFlowGraphicsScene.h>
 #include <QtNodes/internal/DataFlowGraphModel.hpp>
 #include <QtNodes/internal/GroupGraphicsObject.hpp>
+#include <opencv2/core/version.hpp>
 
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -63,27 +86,92 @@ COLORREF colorToColorRef(const QColor& color)
 }
 #endif
 
+QString colorToHex(const QColor& color)
+{
+    return color.name(QColor::HexRgb);
+}
+
+QString projectRootPath()
+{
+    const QFileInfo styleFileInfo(AppStyle::settingsFilePath());
+    QDir configDir = styleFileInfo.absoluteDir();
+    if (configDir.dirName().compare(QStringLiteral("config"), Qt::CaseInsensitive) == 0) {
+        configDir.cdUp();
+    }
+    return configDir.absolutePath();
+}
+
+QString docsFilePath()
+{
+    return QDir(projectRootPath()).filePath(QStringLiteral("docs/使用文档.md"));
+}
+
+QString nodePlanFilePath()
+{
+    return QDir(projectRootPath()).filePath(QStringLiteral("nodeplan.md"));
+}
+
+QString logsDirectoryPath()
+{
+    return QDir(projectRootPath()).filePath(QStringLiteral("logs"));
+}
+
+QString openCvConfigPath()
+{
+    return QDir(projectRootPath()).filePath(QStringLiteral("config/opencv_runtime.json"));
+}
+
+QJsonObject readJsonObject(const QString& path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return {};
+    }
+
+    const QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+    return doc.isObject() ? doc.object() : QJsonObject{};
+}
+
+bool writeJsonObject(const QString& path, const QJsonObject& object)
+{
+    const QFileInfo fileInfo(path);
+    QDir().mkpath(fileInfo.absolutePath());
+
+    QSaveFile file(path);
+    if (!file.open(QIODevice::WriteOnly)) {
+        return false;
+    }
+
+    file.write(QJsonDocument(object).toJson(QJsonDocument::Indented));
+    return file.commit();
+}
+
+bool openLocalPath(QWidget* parent, const QString& path, const QString& title)
+{
+    const bool opened = QDesktopServices::openUrl(QUrl::fromLocalFile(path));
+    if (!opened) {
+        QMessageBox::warning(parent,
+                             title,
+                             QObject::tr("无法打开路径：\n%1").arg(QDir::toNativeSeparators(path)));
+    }
+    return opened;
+}
+
+QJsonObject defaultOpenCvConfig()
+{
+    QJsonObject root;
+    root["preferOpenCL"] = false;
+    root["threadCount"] = -1;
+    root["faceCascadePath"] = QString();
+    root["ocrPageSegMode"] = 6;
+    return root;
+}
+
 } // namespace
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     setupUi();
-
-    const auto registers = registerDataModels();
-    m_nodesTree->fillTreeWidget(registers);
-
-    m_model = new QtNodes::DataFlowGraphModel(registers);
-    m_scene = new QtNodes::DataFlowGraphicsScene(*m_model);
-    m_model->setParent(m_scene);
-
-    m_graphicsView->setMapGroupNames(m_nodesTree->getMapGroupNames());
-    m_graphicsView->setDataFlowScene(m_scene);
-    m_graphicsView->setScene(m_scene);
-
-    connect(m_scene, &QtNodes::DataFlowGraphicsScene::sceneLoaded, this, [this]() {
-        m_scene->undoStack().clear();
-        m_graphicsView->zoomFitAll();
-        statusBar()->showMessage(tr("已加载工作流"), 3000);
-    });
+    initializeGraphModelAndScene(registerDataModels());
 }
 
 MainWindow::~MainWindow() = default;
@@ -129,6 +217,11 @@ void MainWindow::setupUi() {
 
     auto* titleBar = new WindowTitleBar(this, topChromeWidget);
     topChromeLayout->addWidget(titleBar);
+    connect(titleBar, &WindowTitleBar::searchTextChanged, this, [this](const QString& text) {
+        if (m_nodesTree) {
+            m_nodesTree->filterNodes(text);
+        }
+    });
 
     auto* mainMenuBar = new QMenuBar(topChromeWidget);
     mainMenuBar->setObjectName("menubar");
@@ -279,36 +372,54 @@ void MainWindow::setupUi() {
     connect(systemInfoAction, &QAction::triggered, this, &MainWindow::onActionShowSystemInfoTriggered);
 
     auto* reloadRegistryAction = systemMenu->addAction(tr("重新加载节点库"));
-    connect(reloadRegistryAction, &QAction::triggered, this, &MainWindow::onPlaceholderActionTriggered);
+    connect(reloadRegistryAction,
+            &QAction::triggered,
+            this,
+            &MainWindow::onActionReloadNodeLibraryTriggered);
 
     auto* runtimeCheckAction = systemMenu->addAction(tr("运行环境检查"));
-    connect(runtimeCheckAction, &QAction::triggered, this, &MainWindow::onPlaceholderActionTriggered);
+    connect(runtimeCheckAction,
+            &QAction::triggered,
+            this,
+            &MainWindow::onActionRuntimeCheckTriggered);
 
     auto* openLogAction = systemMenu->addAction(tr("打开日志目录"));
-    connect(openLogAction, &QAction::triggered, this, &MainWindow::onPlaceholderActionTriggered);
+    connect(openLogAction,
+            &QAction::triggered,
+            this,
+            &MainWindow::onActionOpenLogDirectoryTriggered);
 
     auto* resetSystemStateAction = systemMenu->addAction(tr("重置系统状态"));
     connect(resetSystemStateAction,
             &QAction::triggered,
             this,
-            &MainWindow::onPlaceholderActionTriggered);
+            &MainWindow::onActionResetSystemStateTriggered);
 
     auto* configMenu = mainMenuBar->addMenu(tr("配置"));
 
     auto* generalConfigAction = configMenu->addAction(tr("常规配置..."));
-    connect(generalConfigAction, &QAction::triggered, this, &MainWindow::onPlaceholderActionTriggered);
+    connect(generalConfigAction,
+            &QAction::triggered,
+            this,
+            &MainWindow::onActionConfigureGeneralTriggered);
 
     auto* nodeLibraryConfigAction = configMenu->addAction(tr("节点库配置..."));
     connect(nodeLibraryConfigAction,
             &QAction::triggered,
             this,
-            &MainWindow::onPlaceholderActionTriggered);
+            &MainWindow::onActionConfigureNodeLibraryTriggered);
 
     auto* openCvConfigAction = configMenu->addAction(tr("图像/OpenCV 配置..."));
-    connect(openCvConfigAction, &QAction::triggered, this, &MainWindow::onPlaceholderActionTriggered);
+    connect(openCvConfigAction,
+            &QAction::triggered,
+            this,
+            &MainWindow::onActionConfigureOpenCvTriggered);
 
     auto* startupConfigAction = configMenu->addAction(tr("启动配置..."));
-    connect(startupConfigAction, &QAction::triggered, this, &MainWindow::onPlaceholderActionTriggered);
+    connect(startupConfigAction,
+            &QAction::triggered,
+            this,
+            &MainWindow::onActionConfigureStartupTriggered);
 
     configMenu->addSeparator();
 
@@ -338,7 +449,10 @@ void MainWindow::setupUi() {
     configMenu->addSeparator();
 
     auto* resetConfigAction = configMenu->addAction(tr("恢复默认配置"));
-    connect(resetConfigAction, &QAction::triggered, this, &MainWindow::onPlaceholderActionTriggered);
+    connect(resetConfigAction,
+            &QAction::triggered,
+            this,
+            &MainWindow::onActionResetDefaultConfigTriggered);
 
     auto* helpMenu = mainMenuBar->addMenu(tr("帮助"));
 
@@ -349,7 +463,7 @@ void MainWindow::setupUi() {
     connect(shortcutsAction, &QAction::triggered, this, &MainWindow::onActionShowShortcutsTriggered);
 
     auto* docsAction = helpMenu->addAction(tr("使用文档"));
-    connect(docsAction, &QAction::triggered, this, &MainWindow::onPlaceholderActionTriggered);
+    connect(docsAction, &QAction::triggered, this, &MainWindow::onActionOpenUserDocsTriggered);
 
     helpMenu->addSeparator();
 
@@ -385,6 +499,7 @@ void MainWindow::setupUi() {
     quickToolBar->setFloatable(true);
     quickToolBar->setAllowedAreas(Qt::AllToolBarAreas);
     quickToolBar->setIconSize(toolBarIconSize);
+    quickToolBar->setMinimumWidth(style.toolBarWidth);
     quickToolBar->setToolButtonStyle(Qt::ToolButtonIconOnly);
 
     quickToolBar->addAction(newAction);
@@ -398,7 +513,7 @@ void MainWindow::setupUi() {
     quickToolBar->addAction(fitSelectedAction);
     quickToolBar->addAction(centerSceneAction);
 
-    addToolBar(Qt::TopToolBarArea, quickToolBar);
+    addToolBar(Qt::LeftToolBarArea, quickToolBar);
     connect(quickToolBar, &QToolBar::topLevelChanged, this, [quickToolBar](bool) {
         AppStyle::applyWindowFrame(*quickToolBar);
     });
@@ -441,8 +556,103 @@ QWidget* MainWindow::createScenePanel(QWidget* parent) {
     return panel;
 }
 
+void MainWindow::initializeGraphModelAndScene(
+    const std::shared_ptr<QtNodes::NodeDelegateModelRegistry>& registers)
+{
+    if (!registers || !m_nodesTree || !m_graphicsView) {
+        return;
+    }
+
+    QtNodes::DataFlowGraphicsScene* oldScene = m_scene;
+
+    m_nodesTree->fillTreeWidget(registers);
+    m_model = new QtNodes::DataFlowGraphModel(registers);
+    m_scene = new QtNodes::DataFlowGraphicsScene(*m_model);
+    m_model->setParent(m_scene);
+
+    m_graphicsView->setMapGroupNames(m_nodesTree->getMapGroupNames());
+    m_graphicsView->setDataFlowScene(m_scene);
+    m_graphicsView->setScene(m_scene);
+
+    connect(m_scene, &QtNodes::DataFlowGraphicsScene::sceneLoaded, this, [this]() {
+        m_scene->undoStack().clear();
+        m_graphicsView->zoomFitAll();
+        statusBar()->showMessage(tr("已加载工作流"), 3000);
+    });
+
+    if (oldScene) {
+        oldScene->deleteLater();
+    }
+}
+
 void MainWindow::mouseMoveEvent(QMouseEvent* event) {
     QMainWindow::mouseMoveEvent(event);
+}
+
+void MainWindow::keyPressEvent(QKeyEvent* event) {
+    if (!event) {
+        QMainWindow::keyPressEvent(event);
+        return;
+    }
+
+    QWidget* focused = QApplication::focusWidget();
+    const bool editingText = focused && (qobject_cast<QLineEdit*>(focused)
+        || qobject_cast<QTextEdit*>(focused)
+        || qobject_cast<QPlainTextEdit*>(focused)
+        || qobject_cast<QAbstractSpinBox*>(focused)
+        || qobject_cast<QComboBox*>(focused));
+
+    if (editingText) {
+        QMainWindow::keyPressEvent(event);
+        return;
+    }
+
+    const bool ctrl = event->modifiers().testFlag(Qt::ControlModifier);
+    switch (event->key()) {
+    case Qt::Key_Delete:
+        onActionDeleteSelectionTriggered();
+        event->accept();
+        return;
+    case Qt::Key_Escape:
+        onActionClearSelectionTriggered();
+        event->accept();
+        return;
+    case Qt::Key_C:
+        if (ctrl) { onActionCopyTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_V:
+        if (ctrl) { onActionPasteTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_D:
+        if (ctrl) { onActionDuplicateTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_Z:
+        if (ctrl) { onActionUndoTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_Y:
+        if (ctrl) { onActionRedoTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_N:
+        if (ctrl) { onActionNewTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_O:
+        if (ctrl) { onActionLoadTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_S:
+        if (ctrl) { onActionSaveTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_Plus:
+    case Qt::Key_Equal:
+        if (ctrl) { onActionZoomInTriggered(); event->accept(); return; }
+        break;
+    case Qt::Key_Minus:
+        if (ctrl) { onActionZoomOutTriggered(); event->accept(); return; }
+        break;
+    default:
+        break;
+    }
+
+    QMainWindow::keyPressEvent(event);
 }
 
 void MainWindow::showEvent(QShowEvent* event) {
@@ -589,7 +799,9 @@ void MainWindow::onActionDuplicateTriggered() {
 }
 
 void MainWindow::onActionDeleteSelectionTriggered() {
-    if (m_graphicsView) {
+    if (m_scene) {
+        m_scene->onDeleteSelectedObjects();
+    } else if (m_graphicsView) {
         m_graphicsView->onDeleteSelectedObjects();
     }
 }
@@ -859,17 +1071,408 @@ void MainWindow::onActionConfigureCanvasTriggered() {
     statusBar()->showMessage(QStringLiteral(u"\u753b\u5e03\u6837\u5f0f\u5df2\u66f4\u65b0"), 3000);
 }
 
-void MainWindow::onPlaceholderActionTriggered() {
-    auto* action = qobject_cast<QAction*>(sender());
-    QString featureName = action ? action->text() : tr("该功能");
-    featureName.remove('&');
-    showPlaceholderMessage(featureName);
+void MainWindow::onActionReloadNodeLibraryTriggered()
+{
+    const bool hasSceneData = m_model && !m_model->allNodeIds().empty();
+    if (hasSceneData) {
+        const auto choice = QMessageBox::question(
+            this,
+            tr("重新加载节点库"),
+            tr("重新加载会重建当前场景对象并清空当前画布，是否继续？"));
+        if (choice != QMessageBox::Yes) {
+            return;
+        }
+    }
+
+    initializeGraphModelAndScene(registerDataModels());
+    statusBar()->showMessage(tr("节点库已重新加载"), 3000);
 }
 
-void MainWindow::showPlaceholderMessage(const QString& featureName) const {
-    QMessageBox::information(const_cast<MainWindow*>(this),
-                             tr("功能预留"),
-                             tr("%1 已在菜单中预留，后续可继续接入实际逻辑。").arg(featureName));
+void MainWindow::onActionRuntimeCheckTriggered()
+{
+    const QString stylePath = AppStyle::settingsFilePath();
+    const QString versionPath = AppVersion::versionFilePath();
+    const QString docsPath = docsFilePath();
+    const QString planPath = nodePlanFilePath();
+    const QString opencvPath = openCvConfigPath();
+    const QString logsPath = logsDirectoryPath();
+
+    const QFileInfo styleInfo(stylePath);
+    const QFileInfo versionInfo(versionPath);
+    const QFileInfo docsInfo(docsPath);
+    const QFileInfo planInfo(planPath);
+    const QFileInfo opencvInfo(opencvPath);
+
+    QDir logsDir(logsPath);
+    const bool logsReady = logsDir.exists() || QDir().mkpath(logsPath);
+
+    int categoryCount = 0;
+    int nodeCount = 0;
+    if (m_nodesTree) {
+        categoryCount = m_nodesTree->topLevelItemCount();
+        const auto groups = m_nodesTree->getMapGroupNames();
+        for (auto it = groups.begin(); it != groups.end(); ++it) {
+            nodeCount += it.value().size();
+        }
+    }
+
+    const QString ok = QStringLiteral(u"\u2705");
+    const QString fail = QStringLiteral(u"\u274c");
+    const QStringList lines{
+        tr("Qt 版本：%1").arg(qVersion()),
+        tr("OpenCV 版本：%1").arg(QStringLiteral(CV_VERSION)),
+        tr("%1 样式配置：%2").arg(styleInfo.exists() ? ok : fail, stylePath),
+        tr("%1 版本配置：%2").arg(versionInfo.exists() ? ok : fail, versionPath),
+        tr("%1 节点规划：%2").arg(planInfo.exists() ? ok : fail, planPath),
+        tr("%1 使用文档：%2").arg(docsInfo.exists() ? ok : fail, docsPath),
+        tr("%1 日志目录：%2").arg(logsReady ? ok : fail, logsPath),
+        tr("%1 OpenCV运行配置：%2").arg(opencvInfo.exists() ? ok : fail, opencvPath),
+        tr("节点分类数：%1").arg(categoryCount),
+        tr("节点总数：%1").arg(nodeCount)};
+
+    QMessageBox::information(this, tr("运行环境检查"), lines.join('\n'));
+}
+
+void MainWindow::onActionOpenLogDirectoryTriggered()
+{
+    const QString logsPath = logsDirectoryPath();
+    if (!QDir().mkpath(logsPath)) {
+        QMessageBox::warning(this, tr("打开日志目录"), tr("无法创建日志目录：\n%1").arg(logsPath));
+        return;
+    }
+
+    if (openLocalPath(this, logsPath, tr("打开日志目录"))) {
+        statusBar()->showMessage(tr("已打开日志目录"), 3000);
+    }
+}
+
+void MainWindow::onActionResetSystemStateTriggered()
+{
+    if (m_scene) {
+        m_scene->clearSelection();
+        m_scene->undoStack().clear();
+    }
+    if (m_nodesTree) {
+        m_nodesTree->filterNodes(QString());
+    }
+    if (m_graphicsView) {
+        m_graphicsView->centerScene();
+    }
+    statusBar()->showMessage(tr("系统状态已重置"), 3000);
+}
+
+void MainWindow::onActionConfigureGeneralTriggered()
+{
+    AppStyle::Settings updated = AppStyle::current();
+
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("常规配置"));
+    auto* form = new QFormLayout(&dialog);
+
+    auto* marginSpin = new QSpinBox(&dialog);
+    marginSpin->setRange(0, 32);
+    marginSpin->setValue(updated.mainWindowContentMargin);
+    form->addRow(tr("主窗口边距"), marginSpin);
+
+    auto* splitterSpin = new QSpinBox(&dialog);
+    splitterSpin->setRange(2, 16);
+    splitterSpin->setValue(updated.mainWindowSplitterHandleWidth);
+    form->addRow(tr("分割条宽度"), splitterSpin);
+
+    auto* leftWidthSpin = new QSpinBox(&dialog);
+    leftWidthSpin->setRange(160, 680);
+    leftWidthSpin->setValue(updated.mainWindowLeftPanelWidth);
+    form->addRow(tr("左侧面板宽度"), leftWidthSpin);
+
+    auto* rightWidthSpin = new QSpinBox(&dialog);
+    rightWidthSpin->setRange(360, 2200);
+    rightWidthSpin->setValue(updated.mainWindowRightPanelWidth);
+    form->addRow(tr("右侧画布宽度"), rightWidthSpin);
+
+    auto* searchWidthSpin = new QSpinBox(&dialog);
+    searchWidthSpin->setRange(220, 800);
+    searchWidthSpin->setValue(updated.titleBarSearchWidth);
+    form->addRow(tr("标题栏搜索框宽度"), searchWidthSpin);
+
+    auto* buttonBox = new QDialogButtonBox(
+        QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, &dialog);
+    form->addRow(buttonBox);
+    connect(buttonBox, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttonBox, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
+    }
+
+    updated.mainWindowContentMargin = marginSpin->value();
+    updated.mainWindowSplitterHandleWidth = splitterSpin->value();
+    updated.mainWindowLeftPanelWidth = leftWidthSpin->value();
+    updated.mainWindowRightPanelWidth = rightWidthSpin->value();
+    updated.titleBarSearchWidth = searchWidthSpin->value();
+
+    if (!AppStyle::save(updated)) {
+        QMessageBox::warning(this,
+                             tr("保存失败"),
+                             tr("无法写入样式配置文件：\n%1").arg(AppStyle::settingsFilePath()));
+        return;
+    }
+
+    AppStyle::apply(*qApp, updated);
+    applyDarkTitleBar();
+
+    if (auto* splitter = findChild<QSplitter*>(QStringLiteral("splitter"))) {
+        splitter->setHandleWidth(updated.mainWindowSplitterHandleWidth);
+        splitter->setSizes({updated.mainWindowLeftPanelWidth, updated.mainWindowRightPanelWidth});
+    }
+    if (auto* rootLayout = findChild<QVBoxLayout*>(QStringLiteral("rootLayout"))) {
+        rootLayout->setContentsMargins(updated.mainWindowContentMargin,
+                                       updated.mainWindowContentMargin,
+                                       updated.mainWindowContentMargin,
+                                       updated.mainWindowContentMargin);
+    }
+    statusBar()->showMessage(tr("常规配置已保存"), 3000);
+}
+
+void MainWindow::onActionConfigureNodeLibraryTriggered()
+{
+    AppStyle::Settings updated = AppStyle::current();
+
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("节点库配置"));
+    auto* form = new QFormLayout(&dialog);
+
+    auto* categoryWidthSpin = new QSpinBox(&dialog);
+    categoryWidthSpin->setRange(96, 300);
+    categoryWidthSpin->setValue(updated.nodeCategoryListWidth);
+    form->addRow(tr("分类列宽度"), categoryWidthSpin);
+
+    auto* categoryBgEdit = new QLineEdit(colorToHex(updated.nodeCategoryBackground), &dialog);
+    form->addRow(tr("分类背景色"), categoryBgEdit);
+
+    auto* entryBgEdit = new QLineEdit(colorToHex(updated.nodeEntryBackground), &dialog);
+    form->addRow(tr("节点背景色"), entryBgEdit);
+
+    auto* categoryTextEdit = new QLineEdit(colorToHex(updated.nodeCategoryText), &dialog);
+    form->addRow(tr("分类文字色"), categoryTextEdit);
+
+    auto* entryTextEdit = new QLineEdit(colorToHex(updated.nodeEntryText), &dialog);
+    form->addRow(tr("节点文字色"), entryTextEdit);
+
+    auto* buttonBox = new QDialogButtonBox(
+        QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, &dialog);
+    form->addRow(buttonBox);
+    connect(buttonBox, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttonBox, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
+    }
+
+    const QColor categoryBg(categoryBgEdit->text().trimmed());
+    const QColor entryBg(entryBgEdit->text().trimmed());
+    const QColor categoryText(categoryTextEdit->text().trimmed());
+    const QColor entryText(entryTextEdit->text().trimmed());
+    if (!categoryBg.isValid() || !entryBg.isValid() || !categoryText.isValid()
+        || !entryText.isValid()) {
+        QMessageBox::warning(this,
+                             tr("节点库配置"),
+                             tr("颜色格式无效，请使用 #RRGGBB 格式。"));
+        return;
+    }
+
+    updated.nodeCategoryListWidth = categoryWidthSpin->value();
+    updated.nodeCategoryBackground = categoryBg;
+    updated.nodeEntryBackground = entryBg;
+    updated.nodeCategoryText = categoryText;
+    updated.nodeEntryText = entryText;
+
+    if (!AppStyle::save(updated)) {
+        QMessageBox::warning(this,
+                             tr("保存失败"),
+                             tr("无法写入样式配置文件：\n%1").arg(AppStyle::settingsFilePath()));
+        return;
+    }
+
+    AppStyle::apply(*qApp, updated);
+    applyDarkTitleBar();
+
+    if (m_nodesTree) {
+        if (auto* categoryList = m_nodesTree->findChild<QListWidget*>(QStringLiteral("nodesCategoryList"))) {
+            categoryList->setFixedWidth(updated.nodeCategoryListWidth);
+        }
+    }
+    statusBar()->showMessage(tr("节点库配置已保存"), 3000);
+}
+
+void MainWindow::onActionConfigureOpenCvTriggered()
+{
+    const QString path = openCvConfigPath();
+    QJsonObject config = readJsonObject(path);
+    if (config.isEmpty()) {
+        config = defaultOpenCvConfig();
+    }
+
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("图像/OpenCV 配置"));
+    auto* form = new QFormLayout(&dialog);
+
+    auto* openClCheck = new QCheckBox(tr("启用 OpenCL"), &dialog);
+    openClCheck->setChecked(config.value("preferOpenCL").toBool(false));
+    form->addRow(openClCheck);
+
+    auto* threadSpin = new QSpinBox(&dialog);
+    threadSpin->setRange(-1, 128);
+    threadSpin->setValue(config.value("threadCount").toInt(-1));
+    threadSpin->setToolTip(tr("-1 表示使用 OpenCV 默认线程策略"));
+    form->addRow(tr("线程数"), threadSpin);
+
+    auto* cascadePathEdit
+        = new QLineEdit(config.value("faceCascadePath").toString(), &dialog);
+    form->addRow(tr("人脸级联路径"), cascadePathEdit);
+
+    auto* ocrPsmSpin = new QSpinBox(&dialog);
+    ocrPsmSpin->setRange(0, 13);
+    ocrPsmSpin->setValue(config.value("ocrPageSegMode").toInt(6));
+    form->addRow(tr("OCR 页面分割模式"), ocrPsmSpin);
+
+    auto* buttonBox = new QDialogButtonBox(
+        QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, &dialog);
+    form->addRow(buttonBox);
+    connect(buttonBox, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttonBox, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
+    }
+
+    QJsonObject updated;
+    updated["preferOpenCL"] = openClCheck->isChecked();
+    updated["threadCount"] = threadSpin->value();
+    updated["faceCascadePath"] = cascadePathEdit->text().trimmed();
+    updated["ocrPageSegMode"] = ocrPsmSpin->value();
+
+    if (!writeJsonObject(path, updated)) {
+        QMessageBox::warning(this, tr("保存失败"), tr("无法写入配置文件：\n%1").arg(path));
+        return;
+    }
+    statusBar()->showMessage(tr("图像/OpenCV 配置已保存"), 3000);
+}
+
+void MainWindow::onActionConfigureStartupTriggered()
+{
+    AppVersion::Info info = AppVersion::current();
+
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("启动配置"));
+    auto* form = new QFormLayout(&dialog);
+
+    auto* windowTitleEdit = new QLineEdit(info.windowTitle, &dialog);
+    form->addRow(tr("窗口标题"), windowTitleEdit);
+
+    auto* startupMessageEdit = new QLineEdit(info.startupMessage, &dialog);
+    form->addRow(tr("启动副标题"), startupMessageEdit);
+
+    auto* showVersionCheck = new QCheckBox(tr("标题显示版本号"), &dialog);
+    showVersionCheck->setChecked(info.showVersionInWindowTitle);
+    form->addRow(showVersionCheck);
+
+    auto* buttonBox = new QDialogButtonBox(
+        QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, &dialog);
+    form->addRow(buttonBox);
+    connect(buttonBox, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttonBox, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
+    }
+
+    info.windowTitle = windowTitleEdit->text().trimmed();
+    info.startupMessage = startupMessageEdit->text().trimmed();
+    info.showVersionInWindowTitle = showVersionCheck->isChecked();
+
+    if (!AppVersion::save(info)) {
+        QMessageBox::warning(this,
+                             tr("保存失败"),
+                             tr("无法写入启动配置文件：\n%1").arg(AppVersion::versionFilePath()));
+        return;
+    }
+
+    setWindowTitle(AppVersion::mainWindowTitle());
+    statusBar()->showMessage(tr("启动配置已保存"), 3000);
+}
+
+void MainWindow::onActionResetDefaultConfigTriggered()
+{
+    const auto ret = QMessageBox::question(
+        this,
+        tr("恢复默认配置"),
+        tr("将重置样式、启动和 OpenCV 配置。是否继续？"));
+    if (ret != QMessageBox::Yes) {
+        return;
+    }
+
+    const auto styleDefaults = AppStyle::defaultSettings();
+    if (!AppStyle::save(styleDefaults)) {
+        QMessageBox::warning(this,
+                             tr("恢复失败"),
+                             tr("无法重置样式配置：\n%1").arg(AppStyle::settingsFilePath()));
+        return;
+    }
+    AppStyle::apply(*qApp, styleDefaults);
+    applyDarkTitleBar();
+
+    auto versionDefaults = AppVersion::defaultInfo();
+    AppVersion::save(versionDefaults);
+    setWindowTitle(AppVersion::mainWindowTitle());
+
+    writeJsonObject(openCvConfigPath(), defaultOpenCvConfig());
+
+    if (auto* toolbar = findChild<QToolBar*>(QStringLiteral("mainToolBar"))) {
+        toolbar->setIconSize(QSize(styleDefaults.toolBarIconSize, styleDefaults.toolBarIconSize));
+        toolbar->setMinimumWidth(styleDefaults.toolBarWidth);
+    }
+
+    statusBar()->showMessage(tr("已恢复默认配置"), 3000);
+}
+
+void MainWindow::onActionOpenUserDocsTriggered()
+{
+    const QString path = docsFilePath();
+    if (!QFileInfo::exists(path)) {
+        QMessageBox::warning(
+            this,
+            tr("使用文档"),
+            tr("未找到使用文档：\n%1\n\n请检查 docs 目录是否存在。").arg(path));
+        return;
+    }
+
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QMessageBox::warning(this, tr("使用文档"), tr("无法读取文档文件：\n%1").arg(path));
+        return;
+    }
+
+    const QString markdown = QString::fromUtf8(file.readAll());
+
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("使用文档"));
+    dialog.resize(960, 680);
+
+    auto* layout = new QVBoxLayout(&dialog);
+    layout->setContentsMargins(10, 10, 10, 10);
+    layout->setSpacing(8);
+
+    auto* browser = new QTextBrowser(&dialog);
+    browser->setOpenExternalLinks(true);
+    browser->setMarkdown(markdown);
+    layout->addWidget(browser, 1);
+
+    auto* buttonBox = new QDialogButtonBox(QDialogButtonBox::Close, Qt::Horizontal, &dialog);
+    connect(buttonBox, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    layout->addWidget(buttonBox);
+
+    dialog.exec();
+    statusBar()->showMessage(tr("已打开使用文档"), 3000);
 }
 
 std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataModels() {
@@ -881,12 +1484,17 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<VideoSourceInputModel>(QStringLiteral(u"输入源"));
     ret->registerModel<ImageLoaderModel>(QStringLiteral(u"输入源"));
     ret->registerModel<ScreenSourceCaptureModel>(QStringLiteral(u"输入源"));
+    ret->registerModel<FolderWatchInputPlaceholderModel>(QStringLiteral(u"输入源"));
+    ret->registerModel<CsvTableInputPlaceholderModel>(QStringLiteral(u"输入源"));
+    ret->registerModel<PlcRegisterInputPlaceholderModel>(QStringLiteral(u"输入源"));
 
     // 4.2 输出源
     ret->registerModel<ImageInfoModel>(QStringLiteral(u"输出源"));
     ret->registerModel<ResultExportModel>(QStringLiteral(u"输出源"));
     ret->registerModel<NumberDisplayDataModel>(QStringLiteral(u"输出源"));
     ret->registerModel<ImageShowModel>(QStringLiteral(u"输出源"));
+    ret->registerModel<AlarmOutputPlaceholderModel>(QStringLiteral(u"输出源"));
+    ret->registerModel<CsvReportOutputPlaceholderModel>(QStringLiteral(u"输出源"));
 
     // 4.3 变量输入
     ret->registerModel<RectModel>(QStringLiteral(u"变量输入"));
@@ -894,9 +1502,14 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<SizeVarModel>(QStringLiteral(u"变量输入"));
     ret->registerModel<ScalarVariableModel>(QStringLiteral(u"变量输入"));
     ret->registerModel<StringVariableModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<ColorVariableModel>(QStringLiteral(u"变量输入"));
     ret->registerModel<BooleanVariableModel>(QStringLiteral(u"变量输入"));
     ret->registerModel<PointVariableModel>(QStringLiteral(u"变量输入"));
     ret->registerModel<ArrayVariableModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<DateTimeVariablePlaceholderModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<EnumVariablePlaceholderModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<JsonVariablePlaceholderModel>(QStringLiteral(u"变量输入"));
+    ret->registerModel<RangeVariablePlaceholderModel>(QStringLiteral(u"变量输入"));
 
     // 4.4 函数体
     ret->registerModel<LoopNodeModel>(QStringLiteral(u"函数体"));
@@ -904,6 +1517,9 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<SubflowExitModel>(QStringLiteral(u"函数体"));
     ret->registerModel<CallSubflowModel>(QStringLiteral(u"函数体"));
     ret->registerModel<ConditionalBranchModel>(QStringLiteral(u"函数体"));
+    ret->registerModel<SwitchBranchPlaceholderModel>(QStringLiteral(u"函数体"));
+    ret->registerModel<DelayNodePlaceholderModel>(QStringLiteral(u"函数体"));
+    ret->registerModel<RetryNodePlaceholderModel>(QStringLiteral(u"函数体"));
 
     // 4.5 图像转换
     ret->registerModel<CutImageModel>(QStringLiteral(u"图像转换"));
@@ -915,6 +1531,11 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<ConvertImageToModel>(QStringLiteral(u"图像转换"));
     ret->registerModel<GaussianBlurModel>(QStringLiteral(u"图像转换"));
     ret->registerModel<PerspectiveTransformModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<AffineTransformPlaceholderModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<FlipTransformPlaceholderModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<CenterCropPlaceholderModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<RemapUndistortPlaceholderModel>(QStringLiteral(u"图像转换"));
+    ret->registerModel<ImageStitchPlaceholderModel>(QStringLiteral(u"图像转换"));
 
     // 4.6 颜色操作
     ret->registerModel<EqualizeHistModel>(QStringLiteral(u"颜色操作"));
@@ -922,6 +1543,9 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<ColorCVModel>(QStringLiteral(u"颜色操作"));
     ret->registerModel<BinaryThresholdModel>(QStringLiteral(u"颜色操作"));
     ret->registerModel<ColorThresholdSegmentationModel>(QStringLiteral(u"颜色操作"));
+    ret->registerModel<WhiteBalancePlaceholderModel>(QStringLiteral(u"颜色操作"));
+    ret->registerModel<ClahePlaceholderModel>(QStringLiteral(u"颜色操作"));
+    ret->registerModel<ColorConstancyPlaceholderModel>(QStringLiteral(u"颜色操作"));
 
     // 4.7 形态学操作
     ret->registerModel<ErodeModel>(QStringLiteral(u"形态学操作"));
@@ -929,6 +1553,9 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<MorphOpenModel>(QStringLiteral(u"形态学操作"));
     ret->registerModel<MorphCloseModel>(QStringLiteral(u"形态学操作"));
     ret->registerModel<MorphGradientModel>(QStringLiteral(u"形态学操作"));
+    ret->registerModel<TopHatPlaceholderModel>(QStringLiteral(u"形态学操作"));
+    ret->registerModel<BlackHatPlaceholderModel>(QStringLiteral(u"形态学操作"));
+    ret->registerModel<HitMissPlaceholderModel>(QStringLiteral(u"形态学操作"));
 
     // 4.8 特征检测
     ret->registerModel<CannyModel>(QStringLiteral(u"特征检测"));
@@ -938,6 +1565,10 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<CornerDetectionModel>(QStringLiteral(u"特征检测"));
     ret->registerModel<ContourExtractionModel>(QStringLiteral(u"特征检测"));
     ret->registerModel<KeypointDescriptorModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<BlobDetectPlaceholderModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<CircleHoughPlaceholderModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<FeatureMatchPlaceholderModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<BarcodeDetectPlaceholderModel>(QStringLiteral(u"特征检测"));
 
     // 4.9 神经网络
     ret->registerModel<ModelLoadModel>(QStringLiteral(u"神经网络"));
@@ -945,18 +1576,27 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<InferenceExecuteModel>(QStringLiteral(u"神经网络"));
     ret->registerModel<PostprocessModel>(QStringLiteral(u"神经网络"));
     ret->registerModel<SegmentationInferenceModel>(QStringLiteral(u"神经网络"));
+    ret->registerModel<BatchInferPlaceholderModel>(QStringLiteral(u"神经网络"));
+    ret->registerModel<ClassifyPostprocessPlaceholderModel>(QStringLiteral(u"神经网络"));
+    ret->registerModel<EmbeddingExtractPlaceholderModel>(QStringLiteral(u"神经网络"));
 
     // 4.10 图像绘制与几何
     ret->registerModel<DrawLinesModel>(QStringLiteral(u"图像绘制与几何"));
     ret->registerModel<DrawRectsModel>(QStringLiteral(u"图像绘制与几何"));
     ret->registerModel<ScaleRects>(QStringLiteral(u"图像绘制与几何"));
     ret->registerModel<DrawRectArrayModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<DrawTextPlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<DrawPointsPlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<RectsToPointsBridgePlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<PointsToRectsBridgePlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
 
     // 4.11 视频处理
     ret->registerModel<CaptureModel>(QStringLiteral(u"视频处理"));
     ret->registerModel<VideoDecodeModel>(QStringLiteral(u"视频处理"));
     ret->registerModel<VideoEncodeOutputModel>(QStringLiteral(u"视频处理"));
     ret->registerModel<CameraModel>(QStringLiteral(u"视频处理"));
+    ret->registerModel<FrameRateConvertPlaceholderModel>(QStringLiteral(u"视频处理"));
+    ret->registerModel<BackgroundSubtractPlaceholderModel>(QStringLiteral(u"视频处理"));
 
     // 4.12 常量与基础运算
     ret->registerModel<PiModel>(QStringLiteral(u"常量与基础运算"));
@@ -965,6 +1605,38 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<MultiplicationModel>(QStringLiteral(u"常量与基础运算"));
     ret->registerModel<DivisionModel>(QStringLiteral(u"常量与基础运算"));
     ret->registerModel<LogicCompareModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<ClampValuePlaceholderModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<AbsValuePlaceholderModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<RandomValuePlaceholderModel>(QStringLiteral(u"常量与基础运算"));
+    ret->registerModel<VariantDecisionBridgePlaceholderModel>(QStringLiteral(u"常量与基础运算"));
+
+    // 4.13 人脸与姿态检测
+    ret->registerModel<FaceDetectionModel>(QStringLiteral(u"人脸与姿态检测"));
+    ret->registerModel<FaceLandmarkPlaceholderModel>(QStringLiteral(u"人脸与姿态检测"));
+
+    // 4.14 OCR 识别
+    ret->registerModel<OcrTextModel>(QStringLiteral(u"OCR 识别"));
+    ret->registerModel<OcrLayoutPlaceholderModel>(QStringLiteral(u"OCR 识别"));
+
+    // 4.15 模板匹配
+    ret->registerModel<TemplateMatchModel>(QStringLiteral(u"模板匹配"));
+    ret->registerModel<MultiTemplateMatchPlaceholderModel>(QStringLiteral(u"模板匹配"));
+
+    // 4.16 边缘增强与测量
+    ret->registerModel<SobelModel>(QStringLiteral(u"边缘增强与测量"));
+    ret->registerModel<LaplacianModel>(QStringLiteral(u"边缘增强与测量"));
+    ret->registerModel<MeanStdDevModel>(QStringLiteral(u"边缘增强与测量"));
+    ret->registerModel<MinMaxLocModel>(QStringLiteral(u"边缘增强与测量"));
+    ret->registerModel<HistogramModel>(QStringLiteral(u"边缘增强与测量"));
+    ret->registerModel<ScharrPlaceholderModel>(QStringLiteral(u"边缘增强与测量"));
+    ret->registerModel<IntegralImagePlaceholderModel>(QStringLiteral(u"边缘增强与测量"));
+    ret->registerModel<ConnectedComponentsPlaceholderModel>(QStringLiteral(u"边缘增强与测量"));
+
+    // 4.17 图像合成
+    ret->registerModel<AddWeightedModel>(QStringLiteral(u"图像合成"));
+    ret->registerModel<BitwiseModel>(QStringLiteral(u"图像合成"));
+    ret->registerModel<AlphaBlendPlaceholderModel>(QStringLiteral(u"图像合成"));
+    ret->registerModel<PipelineSinkBridgePlaceholderModel>(QStringLiteral(u"输出源"));
 
     return ret;
 }

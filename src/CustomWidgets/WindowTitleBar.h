@@ -1,6 +1,7 @@
 #ifndef WINDOWTITLEBAR_H
 #define WINDOWTITLEBAR_H
 
+#include <QString>
 #include <QWidget>
 
 class QLabel;
@@ -8,8 +9,13 @@ class QLineEdit;
 class QPushButton;
 
 class WindowTitleBar final : public QWidget {
+    Q_OBJECT
+
 public:
     explicit WindowTitleBar(QWidget* targetWindow, QWidget* parent = nullptr);
+
+signals:
+    void searchTextChanged(const QString& text);
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;

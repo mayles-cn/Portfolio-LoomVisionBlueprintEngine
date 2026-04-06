@@ -72,6 +72,7 @@ WindowTitleBar::WindowTitleBar(QWidget* targetWindow, QWidget* parent)
     m_searchEdit->setObjectName("windowTitleSearchEdit");
     m_searchEdit->setPlaceholderText(style.titleBarSearchPlaceholder);
     m_searchEdit->setClearButtonEnabled(true);
+    connect(m_searchEdit, &QLineEdit::textChanged, this, &WindowTitleBar::searchTextChanged);
     searchLayout->addWidget(m_searchEdit, 1);
 
     layout->addWidget(searchWrap, 0, Qt::AlignVCenter);

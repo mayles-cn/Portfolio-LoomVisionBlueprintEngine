@@ -256,6 +256,7 @@ Settings defaultSettings()
 
     settings.applicationFont = makeFont(QStringLiteral("Microsoft YaHei"), 10, QFont::Normal, false);
     settings.menuFont = makeFont(QStringLiteral("Microsoft YaHei"), 10, QFont::Medium, false);
+    settings.titleBarFont = makeFont(QStringLiteral("Microsoft YaHei"), 11, QFont::DemiBold, false);
     settings.panelTitleFont = makeFont(QStringLiteral("Microsoft YaHei"), 10, QFont::Bold, false);
     settings.statusBarFont = makeFont(QStringLiteral("Microsoft YaHei"), 9, QFont::Normal, false);
     settings.titleBarHeight = 30;
@@ -264,6 +265,7 @@ Settings defaultSettings()
     settings.titleBarIconSize = 12;
     settings.menuBarHeight = 24;
     settings.toolBarHeight = 28;
+    settings.toolBarWidth = 34;
     settings.toolBarButtonPadding = 2;
     settings.toolBarIconSize = 12;
     settings.mainWindowContentMargin = 8;
@@ -385,6 +387,7 @@ Settings load()
 
     settings.applicationFont = fontFromJson(fonts, "application", defaults.applicationFont);
     settings.menuFont = fontFromJson(fonts, "menu", defaults.menuFont);
+    settings.titleBarFont = fontFromJson(fonts, "titleBar", defaults.titleBarFont);
     settings.panelTitleFont = fontFromJson(fonts, "panelTitle", defaults.panelTitleFont);
     settings.statusBarFont = fontFromJson(fonts, "statusBar", defaults.statusBarFont);
     settings.titleBarHeight
@@ -397,10 +400,11 @@ Settings load()
         = intFromJson(metrics, "titleBarIconSize", defaults.titleBarIconSize, 10, 32);
     settings.menuBarHeight = intFromJson(metrics, "menuBarHeight", defaults.menuBarHeight, 20, 56);
     settings.toolBarHeight = intFromJson(metrics, "toolBarHeight", defaults.toolBarHeight, 22, 64);
+    settings.toolBarWidth = intFromJson(metrics, "toolBarWidth", defaults.toolBarWidth, 28, 120);
     settings.toolBarButtonPadding = intFromJson(
         metrics, "toolBarButtonPadding", defaults.toolBarButtonPadding, 0, 12);
     settings.toolBarIconSize
-        = intFromJson(metrics, "toolBarIconSize", defaults.toolBarIconSize, 10, 32);
+        = intFromJson(metrics, "toolBarIconSize", defaults.toolBarIconSize, 10, 40);
     settings.mainWindowContentMargin = intFromJson(
         mainWindow, "contentMargin", defaults.mainWindowContentMargin, 0, 32);
     settings.mainWindowSplitterHandleWidth = intFromJson(
@@ -495,8 +499,16 @@ bool save(const Settings& settings)
     QJsonObject fonts;
     fonts["application"] = fontToJson(settings.applicationFont);
     fonts["menu"] = fontToJson(settings.menuFont);
+    fonts["titleBar"] = fontToJson(settings.titleBarFont);
     fonts["panelTitle"] = fontToJson(settings.panelTitleFont);
     fonts["statusBar"] = fontToJson(settings.statusBarFont);
+
+    QJsonObject fontsComment;
+    fontsComment["application"] = QStringLiteral("应用全局字体（family/pointSize/weight/italic）");
+    fontsComment["menu"] = QStringLiteral("菜单字体（family/pointSize/weight/italic）");
+    fontsComment["titleBar"] = QStringLiteral("标题栏标题字体（family/pointSize/weight/italic）");
+    fontsComment["panelTitle"] = QStringLiteral("面板标题字体（family/pointSize/weight/italic）");
+    fontsComment["statusBar"] = QStringLiteral("状态栏字体（family/pointSize/weight/italic）");
 
     QJsonObject metrics;
     metrics["titleBarHeight"] = settings.titleBarHeight;
@@ -505,8 +517,24 @@ bool save(const Settings& settings)
     metrics["titleBarIconSize"] = settings.titleBarIconSize;
     metrics["menuBarHeight"] = settings.menuBarHeight;
     metrics["toolBarHeight"] = settings.toolBarHeight;
+    metrics["toolBarWidth"] = settings.toolBarWidth;
     metrics["toolBarButtonPadding"] = settings.toolBarButtonPadding;
     metrics["toolBarIconSize"] = settings.toolBarIconSize;
+
+    QJsonObject metricsComment;
+    metricsComment["titleBarHeight"] = QStringLiteral("标题栏高度");
+    metricsComment["titleBarButtonWidth"] = QStringLiteral("标题栏按钮宽度");
+    metricsComment["titleBarButtonHeight"] = QStringLiteral("标题栏按钮高度");
+    metricsComment["titleBarIconSize"] = QStringLiteral("标题栏按钮图标尺寸");
+    metricsComment["menuBarHeight"] = QStringLiteral("菜单栏高度");
+    metricsComment["toolBarHeight"] = QStringLiteral("工具栏按钮高度");
+    metricsComment["toolBarWidth"] = QStringLiteral("左侧工具栏宽度");
+    metricsComment["toolBarButtonPadding"] = QStringLiteral("工具栏按钮内边距");
+    metricsComment["toolBarIconSize"] = QStringLiteral("工具栏图标尺寸");
+
+    QJsonObject themeComment;
+    themeComment["titleBarBackground"] = QStringLiteral("标题栏背景色");
+    themeComment["titleBarText"] = QStringLiteral("标题栏标题文字颜色");
 
     QJsonObject toolbarIcons;
     toolbarIcons["top.newWorkflow"] = settings.topToolBarNewIconPath;
@@ -566,9 +594,12 @@ bool save(const Settings& settings)
 
     QJsonObject root;
     root["theme"] = theme;
+    root["themeComment"] = themeComment;
     root["canvas"] = canvas;
     root["fonts"] = fonts;
+    root["fontsComment"] = fontsComment;
     root["metrics"] = metrics;
+    root["metricsComment"] = metricsComment;
     root["toolbarIcons"] = toolbarIcons;
     root["toolbarIconComment"] = toolbarIconComment;
     root["mainWindow"] = mainWindow;
@@ -619,6 +650,9 @@ void apply(QApplication& app, const Settings& settings)
     applyNodeEditorStyles(settings);
     const int menuBarItemVPadding = std::clamp((settings.menuBarHeight - 16) / 2, 1, 8);
     const int toolBarPadding = std::clamp(settings.toolBarButtonPadding, 0, 12);
+    const int toolBarWidth = std::clamp(settings.toolBarWidth, 28, 160);
+    const int toolButtonExtent
+        = std::max(settings.toolBarIconSize + toolBarPadding * 2 + 8, settings.toolBarHeight - 4);
 
     const QString styleSheet = QStringLiteral(R"(
         QMainWindow#MainWindow,
@@ -644,9 +678,10 @@ void apply(QApplication& app, const Settings& settings)
         }
         QLabel#windowTitleLabel {
             color: %29;
-            font-family: "%10";
-            font-size: %11pt;
-            font-weight: %12;
+            font-family: "%42";
+            font-size: %43pt;
+            font-weight: %44;
+            font-style: %45;
         }
         QWidget#windowTitleSearchWrap {
             background-color: %15;
@@ -777,6 +812,7 @@ void apply(QApplication& app, const Settings& settings)
             border: 1px solid %4;
             spacing: 4px;
             min-height: %32px;
+            min-width: %46px;
             padding: %33px 6px;
         }
         QToolBar#mainToolBar QToolButton {
@@ -784,6 +820,8 @@ void apply(QApplication& app, const Settings& settings)
             color: %2;
             border: 1px solid transparent;
             border-radius: 4px;
+            min-width: %47px;
+            min-height: %47px;
             padding: %33px;
         }
         QToolBar#mainToolBar QToolButton:hover {
@@ -797,6 +835,7 @@ void apply(QApplication& app, const Settings& settings)
         QToolBar#mainToolBar::separator {
             background-color: %4;
             width: 1px;
+            height: 1px;
             margin: 4px 6px;
         }
         QStatusBar {
@@ -917,7 +956,13 @@ void apply(QApplication& app, const Settings& settings)
                                    .arg(colorToHex(settings.nodeCategorySelectedBackground))
                                    .arg(colorToHex(settings.nodeEntrySelectedBackground))
                                    .arg(colorToHex(settings.nodeCategorySelectedText))
-                                   .arg(colorToHex(settings.nodeEntrySelectedText));
+                                   .arg(colorToHex(settings.nodeEntrySelectedText))
+                                   .arg(settings.titleBarFont.family())
+                                   .arg(fontPointSize(settings.titleBarFont))
+                                   .arg(settings.titleBarFont.weight())
+                                   .arg(fontStyleValue(settings.titleBarFont))
+                                   .arg(toolBarWidth)
+                                   .arg(toolButtonExtent);
 
     app.setStyleSheet(styleSheet);
     refreshNodeEditorWidgets(app);

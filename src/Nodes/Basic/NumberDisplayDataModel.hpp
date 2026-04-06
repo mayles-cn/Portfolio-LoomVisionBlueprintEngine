@@ -7,6 +7,10 @@
 #include <iostream>
 
 #include "Nodes/Data/VariantData.h"
+#include "Nodes/Data/ImageData.h"
+#include "Nodes/Data/FileData.h"
+#include "Nodes/Data/RectsData.h"
+#include "Nodes/Data/PointsData.h"
 
 using QtNodes::NodeData;
 using QtNodes::NodeDataType;
@@ -33,6 +37,7 @@ public:
     bool captionVisible() const override { return false; }
 
     QString name() const override { return QStringLiteral("数值显示"); }
+    bool resizable() const override { return true; }
 
 public:
     unsigned int nPorts(PortType portType) const override;
@@ -46,7 +51,12 @@ public:
     QWidget *embeddedWidget() override;
 
 private:
-    std::weak_ptr<VariantData> _numberData;
+    std::weak_ptr<VariantData> _variantData;
+    std::weak_ptr<ImageData> _imageData;
+    std::weak_ptr<FileData> _fileData;
+    std::weak_ptr<RectsData> _rectsData;
+    std::weak_ptr<PointsData> _pointsData;
+    std::shared_ptr<VariantData> _outData;
 
     QLabel *_label;
 };

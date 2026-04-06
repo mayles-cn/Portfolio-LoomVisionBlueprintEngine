@@ -30,6 +30,7 @@
 #include "Nodes/Variables/RectModel.h"
 #include "Nodes/Variables/ScalarVariableModel.h"
 #include "Nodes/Variables/StringVariableModel.h"
+#include "Nodes/Variables/ColorVariableModel.h"
 
 // DataOperations
 #include "Nodes/DataOperations/ScaleRects.h"
@@ -64,6 +65,26 @@
 
 // Conversor
 #include "Nodes/Conversor/MatQt.h"
+
+// Detection
+#include "Nodes/Detection/FaceDetectionModel.h"
+
+// OCR
+#include "Nodes/OCR/OcrTextModel.h"
+
+// Matching
+#include "Nodes/Matching/TemplateMatchModel.h"
+
+// Measure
+#include "Nodes/Measure/SobelModel.h"
+#include "Nodes/Measure/LaplacianModel.h"
+#include "Nodes/Measure/MeanStdDevModel.h"
+#include "Nodes/Measure/MinMaxLocModel.h"
+#include "Nodes/Measure/HistogramModel.h"
+
+// Compose
+#include "Nodes/Compose/AddWeightedModel.h"
+#include "Nodes/Compose/BitwiseModel.h"
 
 // Planned placeholders
 #include "Nodes/Planned/PlannedPlaceholderModels.h"

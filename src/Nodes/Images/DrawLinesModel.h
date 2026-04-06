@@ -23,6 +23,7 @@ public:
     QString caption() const override;
 
     QString name() const override;
+    bool resizable() const override { return true; }
 
     unsigned nPorts(QtNodes::PortType portType) const override;
 

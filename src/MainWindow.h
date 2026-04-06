@@ -6,6 +6,7 @@
 
 class QAction;
 class QMouseEvent;
+class QKeyEvent;
 class QShowEvent;
 class QString;
 class QWidget;
@@ -28,6 +29,7 @@ public:
     ~MainWindow() override;
 
 protected:
+    void keyPressEvent(QKeyEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
     void showEvent(QShowEvent* event) override;
 
@@ -61,14 +63,24 @@ private slots:
     void onActionConfigureThemeTriggered();
     void onActionConfigureFontTriggered();
     void onActionConfigureCanvasTriggered();
-    void onPlaceholderActionTriggered();
+    void onActionReloadNodeLibraryTriggered();
+    void onActionRuntimeCheckTriggered();
+    void onActionOpenLogDirectoryTriggered();
+    void onActionResetSystemStateTriggered();
+    void onActionConfigureGeneralTriggered();
+    void onActionConfigureNodeLibraryTriggered();
+    void onActionConfigureOpenCvTriggered();
+    void onActionConfigureStartupTriggered();
+    void onActionResetDefaultConfigTriggered();
+    void onActionOpenUserDocsTriggered();
 
 private:
     void applyDarkTitleBar();
     void setupUi();
-    void showPlaceholderMessage(const QString& featureName) const;
     QWidget* createNodesPanel(QWidget* parent);
     QWidget* createScenePanel(QWidget* parent);
+    void initializeGraphModelAndScene(
+        const std::shared_ptr<QtNodes::NodeDelegateModelRegistry>& registers);
     std::shared_ptr<QtNodes::NodeDelegateModelRegistry> registerDataModels();
 
 private:

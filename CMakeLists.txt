@@ -137,6 +137,8 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/Variables/ScalarVariableModel.h
         src/Nodes/Variables/StringVariableModel.cpp
         src/Nodes/Variables/StringVariableModel.h
+        src/Nodes/Variables/ColorVariableModel.cpp
+        src/Nodes/Variables/ColorVariableModel.h
         src/Nodes/Data/PointData.h
         src/Nodes/Data/RectData.h
         src/Nodes/Images/ConvertImageToModel.cpp
@@ -170,6 +172,26 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/OpenCV/PyrUp.h
         src/Nodes/Variables/FileFromUrlModel.cpp
         src/Nodes/Variables/FileFromUrlModel.h
+        src/Nodes/Detection/FaceDetectionModel.cpp
+        src/Nodes/Detection/FaceDetectionModel.h
+        src/Nodes/OCR/OcrTextModel.cpp
+        src/Nodes/OCR/OcrTextModel.h
+        src/Nodes/Matching/TemplateMatchModel.cpp
+        src/Nodes/Matching/TemplateMatchModel.h
+        src/Nodes/Measure/SobelModel.cpp
+        src/Nodes/Measure/SobelModel.h
+        src/Nodes/Measure/LaplacianModel.cpp
+        src/Nodes/Measure/LaplacianModel.h
+        src/Nodes/Measure/MeanStdDevModel.cpp
+        src/Nodes/Measure/MeanStdDevModel.h
+        src/Nodes/Measure/MinMaxLocModel.cpp
+        src/Nodes/Measure/MinMaxLocModel.h
+        src/Nodes/Measure/HistogramModel.cpp
+        src/Nodes/Measure/HistogramModel.h
+        src/Nodes/Compose/AddWeightedModel.cpp
+        src/Nodes/Compose/AddWeightedModel.h
+        src/Nodes/Compose/BitwiseModel.cpp
+        src/Nodes/Compose/BitwiseModel.h
 )
 
 # 链接节点编辑器、OpenCV 与项目用到的 Qt 模块。

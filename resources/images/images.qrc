@@ -1,8 +1,16 @@
-<!DOCTYPE RCC><RCC version="1.0">
+<RCC version="1.0">
     <qresource prefix="/images">
         <file alias="logo.png">logo.png</file>
         <file alias="exit.png">exit.png</file>
         <file alias="minus.png">minus.png</file>
         <file alias="find.png">find.png</file>
+        <file>save.png</file>
+        <file>open.png</file>
+        <file>new.png</file>
+        <file>chongzuo.png</file>
+        <file>chexiao.png</file>
+        <file>changjing.png</file>
+        <file>quanlan.png</file>
+        <file>xuanzhong.png</file>
     </qresource>
 </RCC>

@@ -200,3 +200,53 @@ void DragableTreeOfNodes::showGroup(const QString& groupName)
         m_nodeList->setCurrentRow(0);
     }
 }
+
+void DragableTreeOfNodes::filterNodes(const QString& text)
+{
+    m_currentFilter = text.trimmed();
+    if (m_currentFilter.isEmpty()) {
+        QListWidgetItem* currentGroupItem = m_groupList->currentItem();
+        if (currentGroupItem) {
+            showGroup(currentGroupItem->data(Qt::UserRole).toString());
+        } else if (m_groupList->count() > 0) {
+            m_groupList->setCurrentRow(0);
+            showGroup(m_groupList->item(0)->data(Qt::UserRole).toString());
+        } else {
+            m_nodeList->clear();
+        }
+        return;
+    }
+
+    showFilteredResults(m_currentFilter);
+}
+
+void DragableTreeOfNodes::showFilteredResults(const QString& filter)
+{
+    m_nodeList->clear();
+
+    QCollator collator;
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    QStringList matchedGroups = m_mapGroupNames.keys();
+    std::sort(matchedGroups.begin(),
+              matchedGroups.end(),
+              [&collator](const QString& a, const QString& b) { return collator.compare(a, b) < 0; });
+
+    for (const QString& groupName : matchedGroups) {
+        const QStringList nodes = m_mapGroupNames.value(groupName);
+        for (const QString& nodeName : nodes) {
+            if (!nodeName.contains(filter, Qt::CaseInsensitive)
+                && !groupName.contains(filter, Qt::CaseInsensitive)) {
+                continue;
+            }
+
+            const QString label = QStringLiteral("[%1] %2").arg(groupName, nodeName);
+            auto* item = new QListWidgetItem(label, m_nodeList);
+            item->setData(Qt::UserRole, nodeName);
+            item->setToolTip(label);
+        }
+    }
+
+    if (m_nodeList->count() > 0) {
+        m_nodeList->setCurrentRow(0);
+    }
+}

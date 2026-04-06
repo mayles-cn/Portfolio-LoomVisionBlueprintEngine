@@ -41,6 +41,7 @@ struct Settings {
 
     QFont applicationFont;
     QFont menuFont;
+    QFont titleBarFont;
     QFont panelTitleFont;
     QFont statusBarFont;
 
@@ -50,6 +51,7 @@ struct Settings {
     int titleBarIconSize = 12;
     int menuBarHeight = 24;
     int toolBarHeight = 28;
+    int toolBarWidth = 34;
     int toolBarButtonPadding = 2;
     int toolBarIconSize = 12;
     int mainWindowContentMargin = 8;

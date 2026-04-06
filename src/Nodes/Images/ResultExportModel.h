@@ -23,6 +23,7 @@ public:
 
     QString caption() const override { return QStringLiteral("结果导出"); }
     QString name() const override { return QStringLiteral("结果导出"); }
+    bool resizable() const override { return true; }
 
     unsigned int nPorts(QtNodes::PortType portType) const override;
     QtNodes::NodeDataType dataType(QtNodes::PortType portType, QtNodes::PortIndex portIndex) const override;
@@ -47,5 +48,6 @@ private:
 
     std::weak_ptr<ImageData> m_imageIn;
     std::weak_ptr<VariantData> m_variantIn;
+    std::weak_ptr<FileData> m_fileIn;
     std::shared_ptr<FileData> m_outFile;
 };

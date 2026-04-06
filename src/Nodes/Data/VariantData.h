@@ -2,6 +2,7 @@
 #define VARIANTDATA_H
 
 #include <QtNodes/internal/NodeData.hpp>
+#include <QStringList>
 #include <QVariant>
 
 class VariantData final : public QtNodes::NodeData {
@@ -12,13 +13,7 @@ public:
     }
 
     QtNodes::NodeDataType type() const override {
-        QString typeName = m_variant.typeName();
-        // if the typename starts with Q or q, remove it
-        if (typeName.startsWith('Q') || typeName.startsWith('q')) {
-            typeName = typeName.mid(1);
-        }
-        // the string should have at least 10 characters, if not, fill with spaces
-        typeName = typeName.rightJustified(10, ' ');
+        QString typeName = normalizedTypeName();
         return QtNodes::NodeDataType{
             "variant",
             typeName
@@ -26,11 +21,7 @@ public:
     }
 
     QtNodes::NodeDataType typeIn() const {
-        QString typeName = m_variant.typeName();
-        if (typeName.startsWith('Q') || typeName.startsWith('q')) {
-            typeName = typeName.mid(1);
-        }
-        typeName = typeName.leftJustified(10, ' ');
+        QString typeName = normalizedTypeName();
         return QtNodes::NodeDataType{
             "variant",
             typeName
@@ -75,6 +66,67 @@ public:
     }
 
 private:
+    static QString mapTypeName(const QString& rawName) {
+        const QString name = rawName.trimmed();
+        if (name.isEmpty()) {
+            return QStringLiteral("Variant");
+        }
+
+        // Numeric
+        if (name == QStringLiteral("int")
+            || name == QStringLiteral("uint")
+            || name == QStringLiteral("short")
+            || name == QStringLiteral("ushort")
+            || name == QStringLiteral("long")
+            || name == QStringLiteral("ulong")
+            || name == QStringLiteral("qlonglong")
+            || name == QStringLiteral("qulonglong")
+            || name == QStringLiteral("float")
+            || name == QStringLiteral("double")) {
+            return QStringLiteral("Number");
+        }
+
+        // Common containers
+        if (name == QStringLiteral("VariantList") || name == QStringLiteral("List")) {
+            return QStringLiteral("List");
+        }
+        if (name == QStringLiteral("VariantMap") || name == QStringLiteral("Map")) {
+            return QStringLiteral("Map");
+        }
+        if (name == QStringLiteral("StringList")) {
+            return QStringLiteral("StringList");
+        }
+
+        // Common scalar/object aliases
+        if (name == QStringLiteral("bool")) return QStringLiteral("Bool");
+        if (name == QStringLiteral("string") || name == QStringLiteral("QString")) {
+            return QStringLiteral("Text");
+        }
+        if (name == QStringLiteral("DateTime")) return QStringLiteral("DateTime");
+        if (name == QStringLiteral("Size")) return QStringLiteral("Size");
+        if (name == QStringLiteral("Point")) return QStringLiteral("Point");
+        if (name == QStringLiteral("Rect")) return QStringLiteral("Rect");
+        if (name == QStringLiteral("JsonObject")) return QStringLiteral("JsonObject");
+        if (name == QStringLiteral("JsonArray")) return QStringLiteral("JsonArray");
+        if (name == QStringLiteral("ByteArray")) return QStringLiteral("Bytes");
+
+        return name;
+    }
+
+    QString normalizedTypeName() const {
+        QString typeName = QString::fromLatin1(m_variant.typeName());
+        if (typeName.isEmpty()) {
+            typeName = QStringLiteral("Variant");
+        }
+        if (typeName.startsWith('Q') || typeName.startsWith('q')) {
+            typeName = typeName.mid(1);
+        }
+        if (typeName.isEmpty()) {
+            typeName = QStringLiteral("Variant");
+        }
+        return mapTypeName(typeName);
+    }
+
     QVariant m_variant;
 };
 #endif //VARIANTDATA_H
