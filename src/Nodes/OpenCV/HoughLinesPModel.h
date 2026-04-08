@@ -4,6 +4,7 @@
 
 #include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
+#include <QtCore/QJsonObject>
 #include <opencv2/opencv.hpp>
 #include "Nodes/Data/LinesSegmentData.h"
 #include "Nodes/Data/ImageData.h"
@@ -35,6 +36,8 @@ public:
     std::shared_ptr<QtNodes::NodeData> outData(const QtNodes::PortIndex port) override;
 
     QWidget* embeddedWidget() override;
+    QJsonObject save() const override;
+    void load(const QJsonObject& json) override;
 
 private slots:
     void processFinished();

@@ -90,7 +90,7 @@ QJsonObject ScalarVariableModel::save() const
 {
     QJsonObject json = NodeDelegateModel::save();
     json["kind"] = static_cast<int>(m_kind);
-    json["text"] = m_lineEdit ? m_lineEdit->text() : QStringLiteral("0");
+    json["text"] = m_lineEdit ? m_lineEdit->text() : m_output->toString();
     return json;
 }
 

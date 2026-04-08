@@ -96,17 +96,16 @@ QWidget* SizeVarModel::embeddedWidget() {
 
 QJsonObject SizeVarModel::save() const {
     QJsonObject modelJson = NodeDelegateModel::save();
-    if (m_inSizeData.expired() && m_ui) {
-        modelJson["width"] = m_ui->sb_width->value();
-        modelJson["height"] = m_ui->sb_height->value();
-    }
+    modelJson["width"] = m_outSize.width();
+    modelJson["height"] = m_outSize.height();
     return modelJson;
 }
 
 void SizeVarModel::load(QJsonObject const& jsonObj) {
-    if (m_inSizeData.expired() && m_ui) {
-        setOutSize(QSize(jsonObj["width"].toInt(), jsonObj["height"].toInt()));
-    }
+    NodeDelegateModel::load(jsonObj);
+    const int width = jsonObj.value(QStringLiteral("width")).toInt(m_outSize.width());
+    const int height = jsonObj.value(QStringLiteral("height")).toInt(m_outSize.height());
+    setOutSize(QSize(width, height));
 }
 
 void SizeVarModel::setOutSize(const QSize& size) {

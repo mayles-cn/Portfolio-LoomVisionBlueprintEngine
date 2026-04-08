@@ -2,6 +2,7 @@
 
 #include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
+#include <QtCore/QJsonObject>
 
 #include "Nodes/Data/ImageData.h"
 #include "Nodes/Data/VariantData.h"
@@ -30,6 +31,8 @@ public:
     std::shared_ptr<QtNodes::NodeData> outData(QtNodes::PortIndex port) override;
 
     QWidget* embeddedWidget() override;
+    QJsonObject save() const override;
+    void load(const QJsonObject& json) override;
 
 private:
     struct OcrResult {
@@ -50,7 +53,6 @@ private:
     QSpinBox* m_threshSpin = nullptr;
     QSpinBox* m_minAreaSpin = nullptr;
     QCheckBox* m_showRegionsCheck = nullptr;
-    QLabel* m_resultLabel = nullptr;
     QLabel* m_statusLabel = nullptr;
 
     std::weak_ptr<ImageData> m_inImage;

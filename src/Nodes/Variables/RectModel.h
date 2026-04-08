@@ -4,6 +4,7 @@
 
 #include <opencv2/core/types.hpp>
 #include <QtNodes/internal/NodeDelegateModel.hpp>
+#include <QtCore/QJsonObject>
 #include "Nodes/Data/RectData.h"
 #include "Nodes/Data/PointData.h"
 #include "Nodes/Data/VariantData.h"
@@ -33,6 +34,10 @@ public:
     std::shared_ptr<QtNodes::NodeData> outData(const QtNodes::PortIndex port) override;
 
     QWidget* embeddedWidget() override;
+
+    QJsonObject save() const override;
+
+    void load(QJsonObject const& jsonObj) override;
 
     bool portCaptionVisible(QtNodes::PortType, QtNodes::PortIndex) const override;
 

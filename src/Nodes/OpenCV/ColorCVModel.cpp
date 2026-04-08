@@ -1,5 +1,6 @@
 #include "ColorCVModel.h"
 #include <QComboBox>
+#include <QDebug>
 
 #include "Nodes/Data/ImageData.h"
 #include "Nodes/Conversor/MatQt.h"
@@ -8,8 +9,6 @@ ColorCVModel::ColorCVModel() {
 }
 
 ColorCVModel::~ColorCVModel() {
-    delete m_comboBox;
-    m_comboBox = nullptr;
 }
 
 QString ColorCVModel::caption() const {
@@ -96,19 +95,57 @@ QImage ColorCVModel::processImage(QImage image, const int code) {
         return QImage();
     }
 
-    if ((code == cv::COLOR_HSV2BGR) && mat.channels() == 1) {
-        cv::cvtColor(mat, mat, cv::COLOR_GRAY2BGR);
-    }
-    if ((code == cv::COLOR_GRAY2BGR) && mat.channels() != 1) {
-        cv::cvtColor(mat, mat, cv::COLOR_BGR2GRAY);
-    }
-
-    cv::Mat out;
     try {
+        auto ensureChannelsForCode = [](cv::Mat& input, int cvtCode) -> bool {
+            switch (cvtCode) {
+                case cv::COLOR_BGR2GRAY:
+                case cv::COLOR_BGR2HSV:
+                case cv::COLOR_BGR2RGB:
+                    if (input.channels() == 1) {
+                        cv::cvtColor(input, input, cv::COLOR_GRAY2BGR);
+                    } else if (input.channels() == 4) {
+                        cv::cvtColor(input, input, cv::COLOR_BGRA2BGR);
+                    } else if (input.channels() != 3) {
+                        return false;
+                    }
+                    return true;
+                case cv::COLOR_GRAY2BGR:
+                    if (input.channels() == 3) {
+                        cv::cvtColor(input, input, cv::COLOR_BGR2GRAY);
+                    } else if (input.channels() == 4) {
+                        cv::cvtColor(input, input, cv::COLOR_BGRA2GRAY);
+                    } else if (input.channels() != 1) {
+                        return false;
+                    }
+                    return true;
+                case cv::COLOR_HSV2BGR:
+                    if (input.channels() == 1) {
+                        cv::cvtColor(input, input, cv::COLOR_GRAY2BGR);
+                    } else if (input.channels() == 4) {
+                        cv::cvtColor(input, input, cv::COLOR_BGRA2BGR);
+                    } else if (input.channels() != 3) {
+                        return false;
+                    }
+                    return true;
+                default:
+                    return input.channels() == 1 || input.channels() == 3 || input.channels() == 4;
+            }
+        };
+
+        if (!ensureChannelsForCode(mat, code)) {
+            qWarning() << "ColorCVModel: unsupported channel count for conversion"
+                       << mat.channels() << "code=" << code;
+            return QImage();
+        }
+
+        cv::Mat out;
         cv::cvtColor(mat, out, code);
+        return MatToQImage(out);
+    } catch (const cv::Exception& e) {
+        qWarning() << "ColorCVModel cv::Exception:" << e.what() << "code=" << code;
+        return QImage();
     } catch (...) {
+        qWarning() << "ColorCVModel unknown exception, code=" << code;
         return QImage();
     }
-
-    return MatToQImage(out);
 }

@@ -1,6 +1,9 @@
 #include "RectModel.h"
 #include "Nodes/ManualNodeForms.h"
 
+#include <QtCore/QJsonObject>
+#include <QtCore/QSignalBlocker>
+
 RectModel::RectModel() {
     m_outRect = QRect(0, 0, 0, 0);
     m_outRectsData = std::make_shared<RectData>(m_outRect);
@@ -116,6 +119,43 @@ QWidget* RectModel::embeddedWidget() {
         connect(m_ui->sb_height, QOverload<int>::of(&QSpinBox::valueChanged), this, &RectModel::updateRectFromUI);
     }
     return m_widget;
+}
+
+QJsonObject RectModel::save() const
+{
+    QJsonObject modelJson = NodeDelegateModel::save();
+    modelJson[QStringLiteral("x")] = m_outRect.x();
+    modelJson[QStringLiteral("y")] = m_outRect.y();
+    modelJson[QStringLiteral("width")] = m_outRect.width();
+    modelJson[QStringLiteral("height")] = m_outRect.height();
+    return modelJson;
+}
+
+void RectModel::load(QJsonObject const& jsonObj)
+{
+    NodeDelegateModel::load(jsonObj);
+
+    const int x = jsonObj.value(QStringLiteral("x")).toInt(m_outRect.x());
+    const int y = jsonObj.value(QStringLiteral("y")).toInt(m_outRect.y());
+    const int width = jsonObj.value(QStringLiteral("width")).toInt(m_outRect.width());
+    const int height = jsonObj.value(QStringLiteral("height")).toInt(m_outRect.height());
+
+    m_outRect = QRect(x, y, width, height);
+    m_outRectsData = std::make_shared<RectData>(m_outRect);
+
+    if (embeddedWidget()) {
+        QSignalBlocker blockerX(m_ui->sb_x);
+        QSignalBlocker blockerY(m_ui->sb_y);
+        QSignalBlocker blockerW(m_ui->sb_width);
+        QSignalBlocker blockerH(m_ui->sb_height);
+        m_ui->sb_x->setValue(m_outRect.x());
+        m_ui->sb_y->setValue(m_outRect.y());
+        m_ui->sb_width->setValue(m_outRect.width());
+        m_ui->sb_height->setValue(m_outRect.height());
+    }
+
+    emit dataUpdated(0);
+    updateCenter();
 }
 
 bool RectModel::portCaptionVisible(QtNodes::PortType port, QtNodes::PortIndex port_index) const {

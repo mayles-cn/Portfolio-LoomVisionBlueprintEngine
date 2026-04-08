@@ -38,6 +38,7 @@
 // opencv
 #include "Nodes/OpenCV/ColorCVModel.h"
 #include "Nodes/OpenCV/BinaryThresholdModel.h"
+#include "Nodes/OpenCV/BinaryColorInvertModel.h"
 #include "Nodes/OpenCV/ColorThresholdSegmentationModel.h"
 #include "Nodes/OpenCV/GammaCorrectionModel.h"
 #include "Nodes/OpenCV/BlurModel.h"

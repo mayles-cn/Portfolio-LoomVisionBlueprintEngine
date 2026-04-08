@@ -1,6 +1,7 @@
 #include "HoughLinesPModel.h"
 
 #include <opencv2/opencv.hpp>
+#include <algorithm>
 
 #include "Nodes/ManualNodeForms.h"
 
@@ -20,7 +21,7 @@ HoughLinesPModel::HoughLinesPModel() {
     cv::dilate(image, image, cv::Mat(), cv::Point(-1, -1), 2, 1, 1);
     cv::HoughLinesP(image, image, 1, CV_PI / 180, 50, 50, 10);
     */
-    connect(&m_watcher, &QFutureWatcher<std::tuple<QPixmap, quint64>>::finished, this, &HoughLinesPModel::processFinished);
+    connect(&m_watcher, &QFutureWatcher<std::tuple<LinesSegmentData, quint64>>::finished, this, &HoughLinesPModel::processFinished);
 }
 
 HoughLinesPModel::~HoughLinesPModel() {
@@ -69,6 +70,7 @@ QtNodes::NodeDataType HoughLinesPModel::dataType(QtNodes::PortType portType, QtN
 }
 
 void HoughLinesPModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData, const QtNodes::PortIndex portIndex) {
+    embeddedWidget();
     switch (portIndex) {
         case 0: {
             m_inPixmapData = std::dynamic_pointer_cast<ImageData>(nodeData);
@@ -83,7 +85,7 @@ void HoughLinesPModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData, co
         }
         case 1: {
             const auto decimalData = std::dynamic_pointer_cast<VariantData>(nodeData);
-            if (decimalData && decimalData->metaType() == QMetaType::Double) {
+            if (decimalData && decimalData->variant().canConvert<double>()) {
                 const double decimal = decimalData->variant().toDouble();
                 QSignalBlocker blocker(m_ui->sb_rho);
                 m_ui->sb_rho->setValue(decimal);
@@ -96,7 +98,7 @@ void HoughLinesPModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData, co
         }
         case 2: {
             const auto decimalData = std::dynamic_pointer_cast<VariantData>(nodeData);
-            if (decimalData) {
+            if (decimalData && decimalData->variant().canConvert<double>()) {
                 const double decimal = decimalData->variant().toDouble();
                 QSignalBlocker blocker(m_ui->sb_theta);
                 m_ui->sb_theta->setValue(decimal);
@@ -109,7 +111,7 @@ void HoughLinesPModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData, co
         }
         case 3: {
             const auto numericalData = std::dynamic_pointer_cast<VariantData>(nodeData);
-            if (numericalData && numericalData->metaType() == QMetaType::Int){
+            if (numericalData && numericalData->variant().canConvert<int>()){
                 const int number = numericalData->variant().toInt();
                 QSignalBlocker blocker(m_ui->sb_threshold);
                 m_ui->sb_threshold->setValue(number);
@@ -122,7 +124,7 @@ void HoughLinesPModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData, co
         }
         case 4: {
             const auto decimalData = std::dynamic_pointer_cast<VariantData>(nodeData);
-            if (decimalData && decimalData->metaType() == QMetaType::Double){
+            if (decimalData && decimalData->variant().canConvert<double>()){
                 const double decimal = decimalData->variant().toDouble();
                 QSignalBlocker blocker(m_ui->sb_minLineLength);
                 m_ui->sb_minLineLength->setValue(decimal);
@@ -135,7 +137,7 @@ void HoughLinesPModel::setInData(std::shared_ptr<QtNodes::NodeData> nodeData, co
         }
         case 5: {
             const auto decimalData = std::dynamic_pointer_cast<VariantData>(nodeData);
-            if (decimalData) {
+            if (decimalData && decimalData->variant().canConvert<double>()) {
                 const double decimal = decimalData->variant().toDouble();
                 QSignalBlocker blocker(m_ui->sb_maxLineGap);
                 m_ui->sb_maxLineGap->setValue(decimal);
@@ -191,6 +193,9 @@ QWidget* HoughLinesPModel::embeddedWidget() {
 }
 
 void HoughLinesPModel::processFinished() {
+    if (!m_ui) {
+        return;
+    }
     m_ui->cb_running->setChecked(false);
     const auto tuple = m_watcher.result();
     if (m_inPixmapData.expired()) {
@@ -205,6 +210,9 @@ void HoughLinesPModel::processFinished() {
 }
 
 void HoughLinesPModel::requestProcess() {
+    if (!m_ui) {
+        return;
+    }
     if (m_watcher.isRunning()) {
         return;
     }
@@ -243,4 +251,40 @@ QImage HoughLinesPModel::getPixmapToProcess() {
         return QImage();
     }
     return lock->image();
+}
+
+QJsonObject HoughLinesPModel::save() const
+{
+    QJsonObject json = NodeDelegateModel::save();
+    json[QStringLiteral("rho")] = m_rho;
+    json[QStringLiteral("theta")] = m_theta;
+    json[QStringLiteral("threshold")] = m_threshold;
+    json[QStringLiteral("minLineLength")] = m_minLineLength;
+    json[QStringLiteral("maxLineGap")] = m_maxLineGap;
+    return json;
+}
+
+void HoughLinesPModel::load(const QJsonObject& json)
+{
+    NodeDelegateModel::load(json);
+    m_rho = std::max(0.0, json.value(QStringLiteral("rho")).toDouble(m_rho));
+    m_theta = std::max(0.0, json.value(QStringLiteral("theta")).toDouble(m_theta));
+    m_threshold = std::max(0, json.value(QStringLiteral("threshold")).toInt(m_threshold));
+    m_minLineLength = std::max(0.0, json.value(QStringLiteral("minLineLength")).toDouble(m_minLineLength));
+    m_maxLineGap = std::max(0.0, json.value(QStringLiteral("maxLineGap")).toDouble(m_maxLineGap));
+
+    if (embeddedWidget() && m_ui) {
+        QSignalBlocker b1(m_ui->sb_rho);
+        QSignalBlocker b2(m_ui->sb_theta);
+        QSignalBlocker b3(m_ui->sb_threshold);
+        QSignalBlocker b4(m_ui->sb_minLineLength);
+        QSignalBlocker b5(m_ui->sb_maxLineGap);
+        m_ui->sb_rho->setValue(m_rho);
+        m_ui->sb_theta->setValue(m_theta);
+        m_ui->sb_threshold->setValue(m_threshold);
+        m_ui->sb_minLineLength->setValue(m_minLineLength);
+        m_ui->sb_maxLineGap->setValue(m_maxLineGap);
+    }
+    m_lastPixmapToProcess = getPixmapToProcess();
+    requestProcess();
 }

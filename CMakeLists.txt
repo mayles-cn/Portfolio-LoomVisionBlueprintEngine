@@ -105,6 +105,8 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/OpenCV/ColorCVModel.h
         src/Nodes/OpenCV/BinaryThresholdModel.cpp
         src/Nodes/OpenCV/BinaryThresholdModel.h
+        src/Nodes/OpenCV/BinaryColorInvertModel.cpp
+        src/Nodes/OpenCV/BinaryColorInvertModel.h
         src/Nodes/OpenCV/ColorThresholdSegmentationModel.cpp
         src/Nodes/OpenCV/ColorThresholdSegmentationModel.h
         src/Nodes/OpenCV/GammaCorrectionModel.cpp
@@ -193,6 +195,24 @@ add_executable(LoomVisionBlueprintEngine
         src/Nodes/Compose/BitwiseModel.cpp
         src/Nodes/Compose/BitwiseModel.h
 )
+
+# 人脸级联资源：随工程维护，并在构建后复制到程序目录（含 haarcascades 子目录）。
+set(FACE_CASCADE_RESOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources/haarcascades")
+set(FACE_CASCADE_RESOURCE_FILES
+        "${FACE_CASCADE_RESOURCE_DIR}/haarcascade_frontalface_c.xml"
+        "${FACE_CASCADE_RESOURCE_DIR}/haarcascade_frontalface_default.xml"
+)
+foreach (_cascade_file IN LISTS FACE_CASCADE_RESOURCE_FILES)
+    if (EXISTS "${_cascade_file}")
+        get_filename_component(_cascade_name "${_cascade_file}" NAME)
+        add_custom_command(TARGET LoomVisionBlueprintEngine POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:LoomVisionBlueprintEngine>/haarcascades"
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_cascade_file}" "$<TARGET_FILE_DIR:LoomVisionBlueprintEngine>/${_cascade_name}"
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_cascade_file}" "$<TARGET_FILE_DIR:LoomVisionBlueprintEngine>/haarcascades/${_cascade_name}"
+                COMMENT "Copying face cascade resource: ${_cascade_name}"
+        )
+    endif ()
+endforeach ()
 
 # 链接节点编辑器、OpenCV 与项目用到的 Qt 模块。
 target_link_libraries(LoomVisionBlueprintEngine PRIVATE

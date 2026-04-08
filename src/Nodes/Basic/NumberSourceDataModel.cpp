@@ -18,34 +18,36 @@ NumberSourceDataModel::NumberSourceDataModel()
 QJsonObject NumberSourceDataModel::save() const {
     QJsonObject modelJson = NodeDelegateModel::save();
 
-    modelJson["number"] = QString::number(m_number->variant().toDouble());
+    const QString numberText = _lineEdit ? _lineEdit->text() : m_number->toString();
+    modelJson["number"] = numberText;
+    modelJson["numberText"] = numberText;
     modelJson["numberKind"] = static_cast<int>(m_kind);
 
     return modelJson;
 }
 
 void NumberSourceDataModel::load(QJsonObject const& p) {
-    QJsonValue v = p["number"];
-
-    if (!v.isUndefined()) {
-        QString strNum = v.toString();
-
-        bool ok;
-        double d = strNum.toDouble(&ok);
-        if (ok) {
-            m_number = std::make_shared<VariantData>(d);
-
-            if (_lineEdit)
-                _lineEdit->setText(strNum);
-        }
-    }
-
     const int kindValue = p["numberKind"].toInt(static_cast<int>(NumberKind::Double));
     m_kind = static_cast<NumberKind>(std::clamp(kindValue, 0, 2));
+
+    const QString strNum = p.value("numberText").toString(p.value("number").toString());
+    if (!strNum.isEmpty()) {
+        bool ok = false;
+        const QVariant number = parseByKind(strNum, ok);
+        if (ok) {
+            m_number = std::make_shared<VariantData>(number);
+        }
+    }
 
     if (_typeCombo) {
         _typeCombo->setCurrentIndex(static_cast<int>(m_kind));
     }
+
+    if (_lineEdit) {
+        _lineEdit->setText(strNum.isEmpty() ? m_number->toString() : strNum);
+    }
+
+    Q_EMIT dataUpdated(0);
 }
 
 unsigned int NumberSourceDataModel::nPorts(PortType portType) const {

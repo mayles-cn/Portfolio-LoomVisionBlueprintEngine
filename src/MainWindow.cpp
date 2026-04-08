@@ -1542,6 +1542,7 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<GammaCorrectionModel>(QStringLiteral(u"颜色操作"));
     ret->registerModel<ColorCVModel>(QStringLiteral(u"颜色操作"));
     ret->registerModel<BinaryThresholdModel>(QStringLiteral(u"颜色操作"));
+    ret->registerModel<BinaryColorInvertModel>(QStringLiteral(u"颜色操作"));
     ret->registerModel<ColorThresholdSegmentationModel>(QStringLiteral(u"颜色操作"));
     ret->registerModel<WhiteBalancePlaceholderModel>(QStringLiteral(u"颜色操作"));
     ret->registerModel<ClahePlaceholderModel>(QStringLiteral(u"颜色操作"));
@@ -1566,7 +1567,7 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<ContourExtractionModel>(QStringLiteral(u"特征检测"));
     ret->registerModel<KeypointDescriptorModel>(QStringLiteral(u"特征检测"));
     ret->registerModel<BlobDetectPlaceholderModel>(QStringLiteral(u"特征检测"));
-    ret->registerModel<CircleHoughPlaceholderModel>(QStringLiteral(u"特征检测"));
+    ret->registerModel<CircleHoughModel>(QStringLiteral(u"特征检测"));
     ret->registerModel<FeatureMatchPlaceholderModel>(QStringLiteral(u"特征检测"));
     ret->registerModel<BarcodeDetectPlaceholderModel>(QStringLiteral(u"特征检测"));
 
@@ -1585,18 +1586,16 @@ std::shared_ptr<QtNodes::NodeDelegateModelRegistry> MainWindow::registerDataMode
     ret->registerModel<DrawRectsModel>(QStringLiteral(u"图像绘制与几何"));
     ret->registerModel<ScaleRects>(QStringLiteral(u"图像绘制与几何"));
     ret->registerModel<DrawRectArrayModel>(QStringLiteral(u"图像绘制与几何"));
-    ret->registerModel<DrawTextPlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
-    ret->registerModel<DrawPointsPlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
-    ret->registerModel<RectsToPointsBridgePlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
-    ret->registerModel<PointsToRectsBridgePlaceholderModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<DrawTextModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<DrawPointsModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<RectsToPointsBridgeModel>(QStringLiteral(u"图像绘制与几何"));
+    ret->registerModel<PointsToRectsBridgeModel>(QStringLiteral(u"图像绘制与几何"));
 
     // 4.11 视频处理
     ret->registerModel<CaptureModel>(QStringLiteral(u"视频处理"));
     ret->registerModel<VideoDecodeModel>(QStringLiteral(u"视频处理"));
-    ret->registerModel<VideoEncodeOutputModel>(QStringLiteral(u"视频处理"));
     ret->registerModel<CameraModel>(QStringLiteral(u"视频处理"));
     ret->registerModel<FrameRateConvertPlaceholderModel>(QStringLiteral(u"视频处理"));
-    ret->registerModel<BackgroundSubtractPlaceholderModel>(QStringLiteral(u"视频处理"));
 
     // 4.12 常量与基础运算
     ret->registerModel<PiModel>(QStringLiteral(u"常量与基础运算"));

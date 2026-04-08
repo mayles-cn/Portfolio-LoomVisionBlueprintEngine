@@ -626,7 +626,13 @@ private:
             clahe->apply(gray, gray);
             cv::cvtColor(gray, dst, cv::COLOR_GRAY2BGR);
         } else if (m_displayName.contains(QStringLiteral("颜色恒常化"))) {
-            cv::normalize(src, dst, 0, 255, cv::NORM_MINMAX);
+            cv::Mat normalizedSrc = src;
+            if (normalizedSrc.channels() == 1) {
+                cv::cvtColor(normalizedSrc, normalizedSrc, cv::COLOR_GRAY2BGR);
+            } else if (normalizedSrc.channels() == 4) {
+                cv::cvtColor(normalizedSrc, normalizedSrc, cv::COLOR_BGRA2BGR);
+            }
+            cv::normalize(normalizedSrc, dst, 0, 255, cv::NORM_MINMAX);
         } else if (m_displayName.contains(QStringLiteral("顶帽"))) {
             cv::morphologyEx(src,
                              dst,
@@ -868,6 +874,33 @@ private:
                     points.append(r.center());
                 }
             }
+        } else if (m_displayName.contains(QStringLiteral("人脸关键点"))) {
+            QList<QRect> faces;
+            if (m_inRects && !m_inRects->rects().isEmpty()) {
+                faces = m_inRects->rects();
+            } else {
+                cv::Mat src = inputImageOrDefault();
+                if (!src.empty()) {
+                    faces.append(QRect(src.cols / 4, src.rows / 4, src.cols / 2, src.rows / 2));
+                }
+            }
+
+            for (const QRect& face : faces) {
+                if (face.width() <= 0 || face.height() <= 0) {
+                    continue;
+                }
+                const int leftEyeX = face.x() + static_cast<int>(face.width() * 0.32);
+                const int rightEyeX = face.x() + static_cast<int>(face.width() * 0.68);
+                const int eyeY = face.y() + static_cast<int>(face.height() * 0.38);
+                const int noseX = face.x() + face.width() / 2;
+                const int noseY = face.y() + static_cast<int>(face.height() * 0.58);
+                const int mouthY = face.y() + static_cast<int>(face.height() * 0.76);
+                points.append(QPoint(leftEyeX, eyeY));
+                points.append(QPoint(rightEyeX, eyeY));
+                points.append(QPoint(noseX, noseY));
+                points.append(QPoint(face.x() + static_cast<int>(face.width() * 0.35), mouthY));
+                points.append(QPoint(face.x() + static_cast<int>(face.width() * 0.65), mouthY));
+            }
         } else if (m_inPoints) {
             points = m_inPoints->points();
         } else if (m_inRects && !m_inRects->rects().isEmpty()) {
@@ -879,18 +912,10 @@ private:
             cv::Mat gray;
             if (src.channels() == 1) gray = src; else cv::cvtColor(src, gray, cv::COLOR_BGR2GRAY);
 
-            if (m_displayName.contains(QStringLiteral("人脸关键点"))) {
-                points.append(QPoint(src.cols / 2, src.rows / 3));
-                points.append(QPoint(src.cols / 3, src.rows / 2));
-                points.append(QPoint(src.cols * 2 / 3, src.rows / 2));
-                points.append(QPoint(src.cols / 3, src.rows * 2 / 3));
-                points.append(QPoint(src.cols * 2 / 3, src.rows * 2 / 3));
-            } else {
-                std::vector<cv::Point2f> corners;
-                cv::goodFeaturesToTrack(gray, corners, 40, 0.01, 8.0);
-                for (const auto& c : corners) {
-                    points.append(QPoint(static_cast<int>(c.x), static_cast<int>(c.y)));
-                }
+            std::vector<cv::Point2f> corners;
+            cv::goodFeaturesToTrack(gray, corners, 40, 0.01, 8.0);
+            for (const auto& c : corners) {
+                points.append(QPoint(static_cast<int>(c.x), static_cast<int>(c.y)));
             }
         }
 

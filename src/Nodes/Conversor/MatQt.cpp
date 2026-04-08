@@ -36,44 +36,52 @@ QImage MatToQImage(const cv::Mat& mat) {
 
 
 cv::Mat QImageToMat(const QImage& image) {
-    cv::Mat mat;
+    if (image.isNull()) {
+        return cv::Mat();
+    }
+
     switch (image.format()) {
-        case QImage::Format_ARGB32:
-        case QImage::Format_ARGB32_Premultiplied: {
-            mat = cv::Mat(image.height(), image.width(), CV_8UC4,
-                          const_cast<uchar *>(image.bits()), image.bytesPerLine());
-            break;
-        }
-        case QImage::Format_RGB32: {
-            mat = cv::Mat(image.height(), image.width(), CV_8UC4,
-                          const_cast<uchar *>(image.bits()), image.bytesPerLine());
-            cv::cvtColor(mat, mat, cv::COLOR_BGRA2BGR);
-            break;
-        }
-        case QImage::Format_RGB888: {
-            QImage swapped = image.rgbSwapped();
-            mat = cv::Mat(swapped.height(), swapped.width(), CV_8UC3,
-                          const_cast<uchar *>(swapped.bits()), swapped.bytesPerLine());
-            break;
-        }
-        case QImage::Format_Grayscale8: {
-            mat = cv::Mat(image.height(), image.width(), CV_8UC1,
-                          const_cast<uchar *>(image.bits()), image.bytesPerLine());
-            break;
-        }
-        // Add other QImage formats if needed.
-        // QImage::Format_Indexed8
+        case QImage::Format_Grayscale8:
         case QImage::Format_Indexed8: {
-            mat = cv::Mat(image.height(), image.width(), CV_8UC1,
-                          const_cast<uchar *>(image.bits()), image.bytesPerLine());
-            break;
+            const QImage gray = image.convertToFormat(QImage::Format_Grayscale8);
+            cv::Mat mat(gray.height(),
+                        gray.width(),
+                        CV_8UC1,
+                        const_cast<uchar*>(gray.constBits()),
+                        gray.bytesPerLine());
+            return mat.clone();
         }
 
+        case QImage::Format_RGB888: {
+            cv::Mat rgb(image.height(),
+                        image.width(),
+                        CV_8UC3,
+                        const_cast<uchar*>(image.constBits()),
+                        image.bytesPerLine());
+            cv::Mat bgr;
+            cv::cvtColor(rgb, bgr, cv::COLOR_RGB2BGR);
+            return bgr;
+        }
+
+        case QImage::Format_ARGB32:
+        case QImage::Format_ARGB32_Premultiplied:
+        case QImage::Format_RGB32:
         default: {
-            qCritical() << "QImage format not handled in switch:" << image.format();
-            // Unsupported format
-            break;
+            if (image.format() != QImage::Format_ARGB32
+                && image.format() != QImage::Format_ARGB32_Premultiplied
+                && image.format() != QImage::Format_RGB32) {
+                qWarning() << "QImage format converted to RGB888 in QImageToMat:" << image.format();
+            }
+
+            const QImage rgb888 = image.convertToFormat(QImage::Format_RGB888);
+            cv::Mat rgb(rgb888.height(),
+                        rgb888.width(),
+                        CV_8UC3,
+                        const_cast<uchar*>(rgb888.constBits()),
+                        rgb888.bytesPerLine());
+            cv::Mat bgr;
+            cv::cvtColor(rgb, bgr, cv::COLOR_RGB2BGR);
+            return bgr;
         }
     }
-    return mat;
 }

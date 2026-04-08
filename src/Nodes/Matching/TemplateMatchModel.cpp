@@ -4,13 +4,89 @@
 
 #include <opencv2/imgproc.hpp>
 
+#include <algorithm>
+#include <cmath>
+#include <exception>
+#include <limits>
+
 #include <QComboBox>
 #include <QDoubleSpinBox>
 #include <QFormLayout>
+#include <QDebug>
+#include <QJsonObject>
 #include <QLabel>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrent>
+
+namespace {
+
+cv::Mat toGrayForTemplateMatch(const cv::Mat& mat) {
+    if (mat.empty()) return cv::Mat();
+
+    switch (mat.channels()) {
+        case 1:
+            return mat;
+        case 3: {
+            cv::Mat gray;
+            cv::cvtColor(mat, gray, cv::COLOR_BGR2GRAY);
+            return gray;
+        }
+        case 4: {
+            cv::Mat gray;
+            cv::cvtColor(mat, gray, cv::COLOR_BGRA2GRAY);
+            return gray;
+        }
+        default:
+            CV_Error(cv::Error::StsBadArg, "Unsupported channel count for template matching");
+    }
+}
+
+cv::Mat preprocessForTemplateMatch(const cv::Mat& mat)
+{
+    cv::Mat gray = toGrayForTemplateMatch(mat);
+    if (gray.empty()) {
+        return {};
+    }
+
+    cv::Mat eq;
+    cv::equalizeHist(gray, eq);
+    cv::GaussianBlur(eq, eq, cv::Size(3, 3), 0.0);
+    return eq;
+}
+
+cv::Mat buildScoreMap(const cv::Mat& matchMap, const int method)
+{
+    cv::Mat scoreMap;
+    switch (method) {
+        case cv::TM_SQDIFF_NORMED:
+            scoreMap = 1.0 - matchMap;
+            break;
+        case cv::TM_CCOEFF_NORMED:
+            scoreMap = (matchMap + 1.0) * 0.5;
+            break;
+        case cv::TM_CCORR_NORMED:
+            scoreMap = matchMap.clone();
+            break;
+        case cv::TM_SQDIFF: {
+            cv::normalize(matchMap, scoreMap, 0.0, 1.0, cv::NORM_MINMAX);
+            scoreMap = 1.0 - scoreMap;
+            break;
+        }
+        case cv::TM_CCORR:
+        case cv::TM_CCOEFF:
+        default:
+            cv::normalize(matchMap, scoreMap, 0.0, 1.0, cv::NORM_MINMAX);
+            break;
+    }
+
+    cv::min(scoreMap, 1.0, scoreMap);
+    cv::max(scoreMap, 0.0, scoreMap);
+    return scoreMap;
+}
+
+} // namespace
 
 TemplateMatchModel::TemplateMatchModel() {
     connect(&m_watcher, &QFutureWatcher<MatchResult>::finished,
@@ -165,88 +241,129 @@ TemplateMatchModel::MatchResult TemplateMatchModel::processImage(const QImage& s
         return result;
     }
 
-    // 确保尺寸合理
-    if (tpl.cols >= src.cols || tpl.rows >= src.rows) {
+    cv::Mat srcMatch = preprocessForTemplateMatch(src);
+    cv::Mat tplMatch = preprocessForTemplateMatch(tpl);
+    if (srcMatch.empty() || tplMatch.empty()) {
         result.annotated = source;
         return result;
     }
 
-    // 转换为相同通道数
-    cv::Mat srcGray, tplGray;
-    if (src.channels() != tpl.channels()) {
-        cv::cvtColor(src, srcGray, cv::COLOR_BGR2GRAY);
-        cv::cvtColor(tpl, tplGray, cv::COLOR_BGR2GRAY);
-    } else if (src.channels() == 1) {
-        srcGray = src;
-        tplGray = tpl;
-    } else {
-        srcGray = src;
-        tplGray = tpl;
+    // 确保模板尺寸不大于源图
+    if (tplMatch.cols > srcMatch.cols || tplMatch.rows > srcMatch.rows) {
+        result.annotated = source;
+        return result;
     }
 
-    cv::Mat matchMap;
-    cv::matchTemplate(srcGray, tplGray, matchMap, method);
+    try {
+        const int safeMethod = std::clamp(method,
+                                          static_cast<int>(cv::TM_SQDIFF),
+                                          static_cast<int>(cv::TM_CCOEFF_NORMED));
 
-    // 归一化到 [0,1] 便于统一阈值处理
-    cv::Mat normMap;
-    cv::normalize(matchMap, normMap, 0, 1, cv::NORM_MINMAX);
+        cv::Mat matchMap;
+        cv::matchTemplate(srcMatch, tplMatch, matchMap, safeMethod);
 
-    // 对于 SQDIFF 方法，最小值是最佳匹配；其余最大值是最佳匹配
-    bool isSqdiff = (method == cv::TM_SQDIFF || method == cv::TM_SQDIFF_NORMED);
+        cv::Mat scoreMap = buildScoreMap(matchMap, safeMethod);
 
-    cv::Mat annotated;
-    if (src.channels() == 1) {
-        cv::cvtColor(src, annotated, cv::COLOR_GRAY2BGR);
-    } else {
-        annotated = src.clone();
+        cv::Mat annotated;
+        if (src.channels() == 1) {
+            cv::cvtColor(src, annotated, cv::COLOR_GRAY2BGR);
+        } else {
+            annotated = src.clone();
+        }
+
+        double globalMin = 0.0;
+        double globalMax = 0.0;
+        cv::minMaxLoc(scoreMap, &globalMin, &globalMax);
+        Q_UNUSED(globalMin);
+        result.bestScore = globalMax;
+        if (!std::isfinite(result.bestScore)) result.bestScore = 0.0;
+
+        // NMS (非最大值抑制) 风格的多结果提取
+        cv::Mat searchMap = scoreMap.clone();
+        const int tw = tplMatch.cols;
+        const int th = tplMatch.rows;
+
+        for (int i = 0; i < maxResults; ++i) {
+            double maxVal = 0.0;
+            cv::Point maxLoc;
+            cv::minMaxLoc(searchMap, nullptr, &maxVal, nullptr, &maxLoc);
+            const cv::Point matchLoc = maxLoc;
+            const double score = maxVal;
+
+            if (!std::isfinite(score) || score < threshold) break;
+
+            result.matches.append(QRect(matchLoc.x, matchLoc.y, tw, th));
+
+            // 绘制匹配框（红色）
+            cv::rectangle(annotated,
+                          matchLoc,
+                          cv::Point(matchLoc.x + tw, matchLoc.y + th),
+                          cv::Scalar(0, 0, 220), 2);
+
+            // 显示分数
+            cv::putText(annotated,
+                        std::to_string(static_cast<int>(score * 100.0)) + "%",
+                        cv::Point(matchLoc.x, matchLoc.y - 4),
+                        cv::FONT_HERSHEY_SIMPLEX, 0.45,
+                        cv::Scalar(0, 220, 255), 1);
+
+            // 抑制已匹配区域，防止重叠
+            const int x1 = std::max(0, matchLoc.x - tw / 2);
+            const int y1 = std::max(0, matchLoc.y - th / 2);
+            const int x2 = std::min(searchMap.cols, matchLoc.x + tw + tw / 2);
+            const int y2 = std::min(searchMap.rows, matchLoc.y + th + th / 2);
+            const cv::Rect suppressRect(x1, y1, x2 - x1, y2 - y1);
+
+            if (suppressRect.width <= 0 || suppressRect.height <= 0) break;
+            searchMap(suppressRect).setTo(0.0f);
+        }
+
+        result.annotated = MatToQImage(annotated);
+    } catch (const cv::Exception& e) {
+        qWarning() << "TemplateMatchModel::processImage OpenCV error:" << e.what();
+        result.annotated = source;
+        result.matches.clear();
+        result.bestScore = 0.0;
+    } catch (const std::exception& e) {
+        qWarning() << "TemplateMatchModel::processImage error:" << e.what();
+        result.annotated = source;
+        result.matches.clear();
+        result.bestScore = 0.0;
+    } catch (...) {
+        qWarning() << "TemplateMatchModel::processImage unknown error";
+        result.annotated = source;
+        result.matches.clear();
+        result.bestScore = 0.0;
     }
 
-    double globalMin, globalMax;
-    cv::minMaxLoc(normMap, &globalMin, &globalMax);
-    result.bestScore = isSqdiff ? (1.0 - globalMin) : globalMax;
-
-    // NMS (非最大值抑制) 风格的多结果提取
-    cv::Mat searchMap = normMap.clone();
-    int tw = tpl.cols, th = tpl.rows;
-
-    for (int i = 0; i < maxResults; ++i) {
-        double minVal, maxVal;
-        cv::Point minLoc, maxLoc;
-        cv::minMaxLoc(searchMap, &minVal, &maxVal, &minLoc, &maxLoc);
-
-        cv::Point matchLoc = isSqdiff ? minLoc : maxLoc;
-        double score = isSqdiff ? (1.0 - minVal) : maxVal;
-
-        if (score < threshold) break;
-
-        result.matches.append(QRect(matchLoc.x, matchLoc.y, tw, th));
-
-        // 绘制匹配框（红色）
-        cv::rectangle(annotated,
-                      matchLoc,
-                      cv::Point(matchLoc.x + tw, matchLoc.y + th),
-                      cv::Scalar(0, 0, 220), 2);
-
-        // 显示分数
-        cv::putText(annotated,
-                    std::to_string((int)(score * 100)) + "%",
-                    cv::Point(matchLoc.x, matchLoc.y - 4),
-                    cv::FONT_HERSHEY_SIMPLEX, 0.45,
-                    cv::Scalar(0, 220, 255), 1);
-
-        // 抑制已匹配区域，防止重叠
-        int x1 = std::max(0, matchLoc.x - tw / 2);
-        int y1 = std::max(0, matchLoc.y - th / 2);
-        int x2 = std::min(searchMap.cols, matchLoc.x + tw + tw / 2);
-        int y2 = std::min(searchMap.rows, matchLoc.y + th + th / 2);
-        cv::Rect suppressRect(x1, y1, x2 - x1, y2 - y1);
-
-        if (isSqdiff)
-            searchMap(suppressRect).setTo(1.0);  // 最差值
-        else
-            searchMap(suppressRect).setTo(0.0);  // 最差值
-    }
-
-    result.annotated = MatToQImage(annotated);
     return result;
+}
+
+QJsonObject TemplateMatchModel::save() const
+{
+    QJsonObject json = NodeDelegateModel::save();
+    json[QStringLiteral("method")] = m_method;
+    json[QStringLiteral("threshold")] = m_threshold;
+    json[QStringLiteral("maxResults")] = m_maxResults;
+    return json;
+}
+
+void TemplateMatchModel::load(const QJsonObject& json)
+{
+    NodeDelegateModel::load(json);
+
+    m_method = std::clamp(json.value(QStringLiteral("method")).toInt(m_method),
+                          static_cast<int>(cv::TM_SQDIFF),
+                          static_cast<int>(cv::TM_CCOEFF_NORMED));
+    m_threshold = std::clamp(json.value(QStringLiteral("threshold")).toDouble(m_threshold), 0.01, 1.0);
+    m_maxResults = std::clamp(json.value(QStringLiteral("maxResults")).toInt(m_maxResults), 1, 100);
+
+    if (embeddedWidget()) {
+        QSignalBlocker b1(m_methodCombo);
+        QSignalBlocker b2(m_threshSpin);
+        QSignalBlocker b3(m_maxResultsSpin);
+        m_methodCombo->setCurrentIndex(m_method);
+        m_threshSpin->setValue(m_threshold);
+        m_maxResultsSpin->setValue(m_maxResults);
+    }
 }

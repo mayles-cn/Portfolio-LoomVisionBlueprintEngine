@@ -2,6 +2,7 @@
 
 #include <QtNodes/internal/NodeDelegateModel.hpp>
 #include <QFutureWatcher>
+#include <QtCore/QJsonObject>
 
 #include "Nodes/Data/ImageData.h"
 #include "Nodes/Data/RectsData.h"
@@ -30,6 +31,8 @@ public:
     std::shared_ptr<QtNodes::NodeData> outData(QtNodes::PortIndex port) override;
 
     QWidget* embeddedWidget() override;
+    QJsonObject save() const override;
+    void load(const QJsonObject& json) override;
 
 private:
     struct DetectResult {
